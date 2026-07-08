@@ -1,0 +1,142 @@
+/* ============================================================
+   Design tokens — minimal dark, editorial
+   ============================================================ */
+:root {
+  /* Surface ramp (OKLCH) */
+  --bg:        oklch(0.165 0.006 265);   /* near-black, faint cool tint */
+  --bg-2:      oklch(0.195 0.007 265);   /* raised surface */
+  --line:      oklch(0.30 0.008 265);    /* hairlines / borders */
+  --line-soft: oklch(0.245 0.007 265);
+
+  /* Ink ramp */
+  --ink:       oklch(0.965 0.004 265);   /* primary text */
+  --ink-2:     oklch(0.80 0.006 265);    /* secondary text */
+  --muted:     oklch(0.635 0.008 265);   /* meta / labels (>=4.5:1 on bg) */
+
+  /* Accent — one restrained warm signal */
+  --accent:    oklch(0.82 0.115 66);     /* soft amber/apricot */
+  --accent-ink: oklch(0.86 0.13 66);
+
+  /* Type */
+  --font-display: var(--font-serif);
+  --font-body: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-condensed: var(--font-condensed);
+
+  /* Motion */
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --page-x: clamp(1.25rem, 5vw, 6rem);
+  --maxw: 78rem;
+
+  /* Z-scale */
+  --z-nav: 100;
+  --z-overlay: 200;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+/* Subtle film grain + vignette so the dark reads as a material, not a void */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(120% 80% at 50% -10%, oklch(0.30 0.03 66 / 0.10), transparent 55%),
+    radial-gradient(100% 60% at 100% 100%, oklch(0.25 0.02 265 / 0.35), transparent 60%);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+a { color: inherit; text-decoration: none; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p { text-wrap: pretty; }
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Shared shell */
+.shell {
+  width: 100%;
+  max-width: var(--maxw);
+  margin-inline: auto;
+  padding-inline: var(--page-x);
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Link with animated underline */
+.link {
+  position: relative;
+  color: var(--ink-2);
+  transition: color 0.3s var(--ease-out-quint);
+}
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--ease-out-quint);
+}
+.link:hover { color: var(--ink); }
+.link:hover::after { transform: scaleX(1); transform-origin: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

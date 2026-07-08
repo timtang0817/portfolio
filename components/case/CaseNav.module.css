@@ -1,0 +1,107 @@
+/* Sits in the left gutter, just left of the 60rem reading column,
+   vertically centered. Hidden when there isn't room for it. */
+.nav {
+  position: fixed;
+  top: 50%;
+  left: calc(50% - 30rem - 2.5rem);
+  transform: translate(-100%, -50%);
+  z-index: 40;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.3s var(--ease-out-quint);
+  white-space: nowrap;
+}
+.hook {
+  color: var(--line);
+  transition: color 0.3s var(--ease-out-quint),
+    transform 0.3s var(--ease-out-quint);
+}
+.label {
+  position: relative;
+  transition: transform 0.3s var(--ease-out-quint);
+}
+
+.link:hover {
+  color: var(--ink-2);
+}
+.link:hover .hook {
+  color: var(--muted);
+}
+.link:hover .label {
+  transform: translateX(2px);
+}
+
+.active {
+  color: var(--ink);
+}
+.active .hook {
+  color: var(--accent-ink);
+  transform: translateX(2px);
+}
+.active .label {
+  transform: translateX(2px);
+}
+
+/* Not enough gutter to place the rail without hitting content */
+@media (max-width: 1280px) {
+  .nav { display: none; }
+}
+
+/* ---------- Back to top ---------- */
+.toTop {
+  position: fixed;
+  right: clamp(1.25rem, 3vw, 2.5rem);
+  bottom: clamp(1.25rem, 3vw, 2.5rem);
+  z-index: 45;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: oklch(0.185 0.006 265 / 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease-out-quint),
+    transform 0.4s var(--ease-out-quint),
+    border-color 0.3s var(--ease-out-quint),
+    background 0.3s var(--ease-out-quint);
+}
+.toTopVisible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.toTop:hover {
+  border-color: var(--accent);
+  background: oklch(0.82 0.115 66 / 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toTop { transition: opacity 0.2s linear; transform: none; }
+  .toTopVisible { transform: none; }
+}

@@ -1,0 +1,56 @@
+.marquee {
+  display: block;
+  overflow: hidden;
+  width: 100%;
+  padding-block: clamp(0.9rem, 2.6vh, 1.9rem);
+  border-block: 1px solid var(--line-soft);
+  background: linear-gradient(180deg, oklch(0.19 0.006 265), var(--bg));
+  user-select: none;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 26s linear infinite;
+}
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-condensed), var(--font-body);
+  font-size: clamp(3.2rem, 12vw, 10rem);
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding-right: 0.28em;
+  transition: color 0.4s var(--ease-out-quint);
+}
+.marquee:hover .item {
+  color: var(--accent-ink);
+}
+
+.sep {
+  color: var(--accent-ink);
+  font-size: 0.42em;
+  margin: 0 0.4em 0 0.16em;
+  transform: translateY(-0.35em);
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}

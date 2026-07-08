@@ -1,0 +1,275 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { Reveal } from "../Reveal";
+import styles from "./case.module.css";
+
+export function CaseHeader({
+  tag,
+  category,
+  title,
+  subtitle,
+  meta,
+}: {
+  tag: string;
+  category: string;
+  title: string;
+  subtitle: string;
+  meta: { label: string; value: string }[];
+}) {
+  return (
+    <header className={`${styles.col} ${styles.header}`}>
+      <Reveal as="span">
+        <a href="/#work" className={styles.back}>
+          <span aria-hidden="true">←</span> Back to work
+        </a>
+      </Reveal>
+      <Reveal delay={0.04}>
+        <div className={styles.kicker}>
+          <span className={styles.tag}>{tag}</span>
+          <span className={styles.cat}>{category}</span>
+        </div>
+      </Reveal>
+      <Reveal delay={0.08} as="span">
+        <h1 className={styles.title}>{title}</h1>
+      </Reveal>
+      <Reveal delay={0.12} as="span">
+        <p className={styles.subtitle}>{subtitle}</p>
+      </Reveal>
+      <Reveal delay={0.16}>
+        <dl className={styles.meta}>
+          {meta.map((m) => (
+            <div key={m.label}>
+              <dt>{m.label}</dt>
+              <dd>{m.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+    </header>
+  );
+}
+
+export function Section({
+  id,
+  num,
+  name,
+  children,
+}: {
+  id?: string;
+  num: string;
+  name: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} className={`${styles.col} ${styles.section}`}>
+      <Reveal>
+        <div className={styles.sectionLabel}>
+          <span className={styles.num}>{num}</span>
+          <span className={styles.name}>{name}</span>
+        </div>
+      </Reveal>
+      {children}
+    </section>
+  );
+}
+
+export function Heading({ children }: { children: ReactNode }) {
+  return (
+    <Reveal as="span">
+      <h2 className={styles.heading}>{children}</h2>
+    </Reveal>
+  );
+}
+
+export function Lead({ children }: { children: ReactNode }) {
+  return (
+    <Reveal as="span">
+      <p className={styles.lead}>{children}</p>
+    </Reveal>
+  );
+}
+
+export function Prose({ children }: { children: ReactNode }) {
+  return (
+    <Reveal>
+      <div className={styles.prose}>{children}</div>
+    </Reveal>
+  );
+}
+
+export function MediaFrame({
+  label,
+  caption,
+  ratio = "16 / 10",
+  bleed = false,
+}: {
+  label: string;
+  caption?: string;
+  ratio?: string;
+  bleed?: boolean;
+}) {
+  return (
+    <Reveal className={`${styles.media} ${bleed ? styles.bleed : ""}`}>
+      <div className={styles.mediaFrame} style={{ aspectRatio: ratio }}>
+        <div className={styles.mediaInner}>
+          <span className={styles.mediaTag}>Image</span>
+          <span className={styles.mediaLabel}>{label}</span>
+          <span className={styles.mediaSwap}>Replace with screenshot</span>
+        </div>
+      </div>
+      {caption && <p className={styles.caption}>{caption}</p>}
+    </Reveal>
+  );
+}
+
+export function MediaPair({
+  items,
+}: {
+  items: { label: string; ratio?: string }[];
+}) {
+  return (
+    <Reveal className={styles.pair}>
+      {items.map((it, i) => (
+        <div
+          key={i}
+          className={styles.mediaFrame}
+          style={{ aspectRatio: it.ratio ?? "3 / 4" }}
+        >
+          <div className={styles.mediaInner}>
+            <span className={styles.mediaTag}>Image</span>
+            <span className={styles.mediaLabel}>{it.label}</span>
+          </div>
+        </div>
+      ))}
+    </Reveal>
+  );
+}
+
+export function Metrics({
+  items,
+}: {
+  items: { value: ReactNode; label: string }[];
+}) {
+  return (
+    <div className={styles.metrics}>
+      {items.map((m, i) => (
+        <Reveal key={i} className={styles.metric} delay={i * 0.04}>
+          <span className={styles.metricValue}>{m.value}</span>
+          <span className={styles.metricLabel}>{m.label}</span>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+export function Callout({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <Reveal className={styles.callout}>
+      <span className={styles.calloutLabel}>{label}</span>
+      <p className={styles.calloutText}>{children}</p>
+    </Reveal>
+  );
+}
+
+export function Rows({
+  keyLabel,
+  valLabel,
+  items,
+}: {
+  keyLabel: string;
+  valLabel: string;
+  items: { key: string; val: ReactNode }[];
+}) {
+  return (
+    <Reveal className={styles.rows}>
+      {items.map((it, i) => (
+        <div key={i} className={styles.row2}>
+          <div className={styles.rowKey}>
+            {i === 0 && <span className={styles.rowHint}>{keyLabel}</span>}
+            {it.key}
+          </div>
+          <div className={styles.rowVal}>
+            {i === 0 && <span className={styles.rowHint}>{valLabel}</span>}
+            {it.val}
+          </div>
+        </div>
+      ))}
+    </Reveal>
+  );
+}
+
+export function Insights({ items }: { items: string[] }) {
+  return (
+    <div className={styles.insights}>
+      {items.map((t, i) => (
+        <Reveal key={i} className={styles.insight} delay={i * 0.04}>
+          <p>{t}</p>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+export function Compare({
+  items,
+}: {
+  items: { name: string; focus: string; strengths: string; gaps: string }[];
+}) {
+  return (
+    <div className={styles.compare}>
+      {items.map((c, i) => (
+        <Reveal key={i} className={styles.compareRow} delay={i * 0.03}>
+          <div className={styles.compareName}>{c.name}</div>
+          <div className={styles.compareCol}>
+            <span className={styles.colLabel}>Strengths</span>
+            <p>{c.strengths}</p>
+          </div>
+          <div className={`${styles.compareCol} ${styles.gap}`}>
+            <span className={styles.colLabel}>Gaps we target</span>
+            <p>{c.gaps}</p>
+          </div>
+        </Reveal>
+      ))}
+    </div>
+  );
+}
+
+export function Feature({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={styles.feature}>
+      <Reveal as="span">
+        <h3 className={styles.featureTitle}>{title}</h3>
+      </Reveal>
+      <Prose>{children}</Prose>
+    </div>
+  );
+}
+
+export function NextProject({
+  meta,
+  name,
+  href,
+}: {
+  meta: string;
+  name: string;
+  href: string;
+}) {
+  return (
+    <div className={`${styles.col} ${styles.next}`}>
+      <a href={href} className={styles.nextLink}>
+        <span>
+          <span className={styles.nextMeta}>{meta}</span>
+          <span className={styles.nextName}>{name}</span>
+        </span>
+        <span className={styles.nextArrow} aria-hidden="true">↗</span>
+      </a>
+    </div>
+  );
+}

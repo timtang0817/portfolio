@@ -1,0 +1,447 @@
+/* ============================================================
+   Case study — editorial single-column, dark theme
+   ============================================================ */
+
+.page {
+  position: relative;
+  z-index: 2;
+  padding-top: 9rem;
+}
+
+/* Reading column */
+.col {
+  width: 100%;
+  max-width: 60rem;
+  margin-inline: auto;
+  padding-inline: var(--page-x);
+}
+
+/* ---------- Header ---------- */
+.header {
+  padding-bottom: clamp(3rem, 8vh, 6rem);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2.6rem;
+  transition: gap 0.3s var(--ease-out-quint), color 0.3s var(--ease-out-quint);
+}
+.back:hover { color: var(--ink); gap: 0.75rem; }
+.back span { color: var(--accent-ink); }
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.6rem;
+}
+.kicker .tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  border: 1px solid oklch(0.82 0.115 66 / 0.35);
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+}
+.kicker .cat {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.title {
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.subtitle {
+  margin: 1.8rem 0 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  max-width: 40ch;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.4rem 2rem;
+  margin-top: 3rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--line-soft);
+}
+.meta dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.meta dd {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+/* ---------- Section ---------- */
+.section {
+  padding-block: clamp(3rem, 8vh, 6rem);
+  scroll-margin-top: 5.5rem;
+}
+.sectionLabel {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-bottom: 1.8rem;
+}
+.sectionLabel .num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-ink);
+  letter-spacing: 0.06em;
+}
+.sectionLabel .name {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sectionLabel::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-soft);
+  transform: translateY(-0.2em);
+}
+
+.heading {
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  letter-spacing: -0.025em;
+  margin: 0 0 1.6rem;
+  max-width: 22ch;
+}
+
+/* ---------- Prose ---------- */
+.prose {
+  max-width: 60ch;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+.prose p {
+  font-size: clamp(1.02rem, 1.5vw, 1.15rem);
+  line-height: 1.72;
+  color: var(--ink-2);
+  letter-spacing: -0.003em;
+}
+.prose strong { color: var(--ink); font-weight: 600; }
+
+.lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+  line-height: 1.34;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  max-width: 26ch;
+  margin: 0 0 2rem;
+}
+
+/* ---------- Media placeholder ---------- */
+.media {
+  margin-block: clamp(2rem, 5vh, 3.5rem);
+}
+.mediaFrame {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 140% at 30% 0%, oklch(0.24 0.02 200 / 0.5), transparent 60%),
+    linear-gradient(160deg, var(--bg-2), oklch(0.185 0.006 265));
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.mediaFrame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.25;
+  mask-image: radial-gradient(120% 120% at 50% 50%, #000, transparent 75%);
+}
+.mediaInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  padding: 2rem;
+}
+.mediaTag {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  border: 1px solid oklch(0.82 0.115 66 / 0.3);
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+}
+.mediaLabel {
+  font-size: 0.92rem;
+  color: var(--ink-2);
+  max-width: 34ch;
+}
+.mediaSwap {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--muted);
+}
+.caption {
+  margin-top: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+/* Full-bleed media breaks out of the reading column.
+   margin-left calc keeps it aligned to the viewport with no transform,
+   so it never adds phantom horizontal scroll width. */
+.bleed {
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-inline: var(--page-x);
+}
+.bleed .mediaFrame { max-width: 90rem; margin-inline: auto; }
+.bleed .caption { max-width: 90rem; margin-inline: auto; }
+
+/* ---------- Media pair (side by side) ---------- */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-block: clamp(2rem, 5vh, 3.5rem);
+}
+@media (max-width: 640px) {
+  .pair { grid-template-columns: 1fr; }
+}
+
+/* ---------- Metrics ---------- */
+.metrics {
+  display: flex;
+  flex-direction: column;
+}
+.metric {
+  display: grid;
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr);
+  gap: 1rem 2.5rem;
+  align-items: baseline;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+.metrics .metric:last-child { border-bottom: 1px solid var(--line-soft); }
+.metricValue {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.metricValue em {
+  font-style: normal;
+  color: var(--accent-ink);
+}
+.metricLabel {
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+@media (max-width: 560px) {
+  .metric { grid-template-columns: 1fr; gap: 0.6rem; padding: 1.5rem 0; }
+}
+
+/* ---------- Callout / HMW ---------- */
+.callout {
+  margin-block: clamp(2rem, 6vh, 4rem);
+  padding: clamp(2rem, 5vw, 3.5rem);
+  border: 1px solid var(--line-soft);
+  border-radius: 18px;
+  background: linear-gradient(160deg, oklch(0.2 0.008 265), var(--bg));
+}
+.calloutLabel {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 1rem;
+  display: block;
+}
+.calloutText {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4.5vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-style: italic;
+  margin: 0;
+}
+
+/* ---------- Definition list / needs-offers ---------- */
+.rows {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line-soft);
+}
+.row2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 1rem 2.5rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--line-soft);
+  align-items: start;
+}
+.row2 .rowKey {
+  font-size: 1rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+.row2 .rowVal {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.rowHint {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 0.6rem;
+}
+@media (max-width: 560px) {
+  .row2 { grid-template-columns: 1fr; gap: 0.5rem; }
+}
+
+/* ---------- Insight list ---------- */
+.insights {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+  counter-reset: ins;
+}
+.insight {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  gap: 1.2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+.insight::before {
+  counter-increment: ins;
+  content: counter(ins, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-ink);
+  padding-top: 0.2rem;
+}
+.insight p {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* ---------- Competitor table ---------- */
+.compare {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.compareRow {
+  display: grid;
+  grid-template-columns: minmax(0, 0.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.2rem 2rem;
+  padding: 1.6rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+.compare .compareRow:last-child { border-bottom: 1px solid var(--line-soft); }
+.compareName {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.compareCol .colLabel {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.compareCol p { margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--ink-2); }
+.compareCol.gap p { color: var(--ink-2); }
+@media (max-width: 720px) {
+  .compareRow { grid-template-columns: 1fr; gap: 0.9rem; }
+}
+
+/* ---------- Feature blocks (prototype) ---------- */
+.feature {
+  padding-block: clamp(2rem, 5vh, 3rem);
+}
+.featureTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 0.8rem;
+}
+
+/* ---------- Next project ---------- */
+.next {
+  margin-top: clamp(4rem, 10vh, 7rem);
+  border-top: 1px solid var(--line-soft);
+}
+.nextLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: clamp(2.5rem, 6vh, 4rem);
+  transition: padding-inline 0.4s var(--ease-out-quint);
+}
+.nextLink:hover { padding-inline: 0.8rem; }
+.nextMeta { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.7rem; display: block; }
+.nextName {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.nextArrow { font-size: 2rem; color: var(--accent-ink); transition: transform 0.4s var(--ease-out-quint); }
+.nextLink:hover .nextArrow { transform: translate(6px, -6px); }

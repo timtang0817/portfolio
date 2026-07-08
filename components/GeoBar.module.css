@@ -1,0 +1,52 @@
+.geo {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 2vw, 2rem);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: oklch(0.78 0.15 155);
+  box-shadow: 0 0 8px 1px oklch(0.78 0.15 155 / 0.7);
+  animation: geoPulse 3s var(--ease-out-quint) infinite;
+}
+@keyframes geoPulse {
+  0% { box-shadow: 0 0 0 0 oklch(0.78 0.15 155 / 0.6); }
+  70% { box-shadow: 0 0 0 5px oklch(0.78 0.15 155 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.78 0.15 155 / 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot { animation: none; }
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+  min-width: 4.7em;
+}
+
+/* Progressive disclosure — drop the least-critical bits on smaller screens */
+@media (max-width: 1080px) {
+  .coords { display: none; }
+}
+@media (max-width: 820px) {
+  .offset { display: none; }
+}
+@media (max-width: 600px) {
+  .time { display: none; }
+  .geo { gap: 0.7rem; }
+}

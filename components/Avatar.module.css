@@ -1,0 +1,69 @@
+.avatar {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  border-radius: 50%;
+}
+
+.ring {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 0 0 3px oklch(0.165 0.006 265 / 0.9),
+    0 6px 18px oklch(0 0 0 / 0.35);
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+  color: var(--ink-2);
+  background: linear-gradient(160deg, var(--bg-2), oklch(0.2 0.01 200));
+}
+
+/* Presence badge (bottom-right) */
+.status {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 32%;
+  height: 32%;
+  border-radius: 50%;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+}
+.statusDot {
+  width: 62%;
+  height: 62%;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px 1px oklch(0.82 0.115 66 / 0.75);
+  animation: avatarPulse 3.2s var(--ease-out-quint) infinite;
+}
+@keyframes avatarPulse {
+  0% { box-shadow: 0 0 0 0 oklch(0.82 0.115 66 / 0.6); }
+  70% { box-shadow: 0 0 0 5px oklch(0.82 0.115 66 / 0); }
+  100% { box-shadow: 0 0 0 0 oklch(0.82 0.115 66 / 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statusDot { animation: none; }
+}
