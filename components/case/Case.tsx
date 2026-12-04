@@ -105,6 +105,7 @@ export function MediaFrame({
   caption,
   ratio = "16 / 10",
   bleed = false,
+  narrow = false,
 }: {
   src?: string;
   alt?: string;
@@ -112,9 +113,12 @@ export function MediaFrame({
   caption?: string;
   ratio?: string;
   bleed?: boolean;
+  narrow?: boolean;
 }) {
   return (
-    <Reveal className={`${styles.media} ${bleed ? styles.bleed : ""}`}>
+    <Reveal
+      className={`${styles.media} ${bleed ? styles.bleed : ""} ${narrow ? styles.narrow : ""}`}
+    >
       <div
         className={`${styles.mediaFrame} ${src ? styles.hasImage : ""}`}
         style={src ? undefined : { aspectRatio: ratio }}

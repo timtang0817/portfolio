@@ -9,30 +9,29 @@ import {
   Lead,
   Prose,
   MediaFrame,
-  MediaPair,
   Callout,
   Rows,
   Insights,
-  Compare,
   Feature,
   NextProject,
 } from "@/components/case/Case";
 import { CaseNav } from "@/components/case/CaseNav";
 
 const sections = [
-  { id: "overview", label: "Overview" },
-  { id: "challenge", label: "Challenge" },
-  { id: "research", label: "Research" },
-  { id: "strategy", label: "Strategy" },
-  { id: "solution", label: "Solution" },
+  { id: "context", label: "Context" },
+  { id: "research", label: "What we learned" },
+  { id: "navigation", label: "Decision 1" },
+  { id: "dashboard", label: "Decision 2" },
+  { id: "onboarding", label: "Decision 3" },
+  { id: "not-built", label: "Not built" },
   { id: "validation", label: "Validation" },
-  { id: "learnings", label: "Learnings" },
+  { id: "reflection", label: "Reflection" },
 ];
 
 export const metadata: Metadata = {
   title: "Spendifique — Case Study · Tim Tang",
   description:
-    "Designing an approachable expense-management experience for small business owners and founders — research, strategy, and hi-fi product design.",
+    "Redesigning navigation, the dashboard, and onboarding of an expense-management MVP so founders without accounting training know what to do next.",
 };
 
 export default function Spendifique() {
@@ -43,420 +42,293 @@ export default function Spendifique() {
       <main className={caseStyles.page}>
         <CaseHeader
           tag="Case Study"
-          category="Fintech · Product Design"
+          category="Fintech · Product Design · Shipped"
           title="Spendifique"
-          subtitle="An expense-management tool by Fingarde that helps founders and small-business owners understand and manage their money — without needing formal accounting knowledge."
+          subtitle="Helping founders understand their money without an accounting degree. Early users could see their numbers but didn’t know what to do with them, so I redesigned navigation, the dashboard, and onboarding around one question: what does a non-expert need to decide next?"
           meta={[
-            { label: "Role", value: "Product Designer · Research → Product" },
-            { label: "Duration", value: "5 weeks" },
-            { label: "Team", value: "Designer, UI, Engineer + CEO" },
-            { label: "Focus", value: "Research · Strategy · UX" },
+            { label: "Role", value: "Product Designer" },
+            { label: "Timeline", value: "2 months · 2025" },
+            { label: "Team", value: "Designer (me), researcher, engineer, CEO" },
+            { label: "Client", value: "Fingarde" },
           ]}
         />
 
         <MediaFrame
-          src="/spendifique/cover.png"
-          alt="Spendifique analytics dashboard — summary metrics, expense breakdown, and plain-language financial signals"
-          label="Spendifique dashboard"
-          caption="The redesigned analytics dashboard — decision-critical metrics up top, an expense breakdown at a glance, and plain-language financial signals below."
+          src="/spendifique/hero.jpg"
+          label="Redesigned Spendifique analytics dashboard with summary cards, expense categories, and Financial Signals"
+          caption="The shipped dashboard: key numbers first, then plain-language signals, then charts."
           bleed
         />
 
-        {/* ---------- 01 · Overview / Context ---------- */}
-        <Section id="overview" num="01" name="Overview">
-          <Lead>
-            “Simplifying accounting workflows for founders.” Small-business
-            owners make high-stakes financial decisions every day — but most
-            tools are built for accountants, not for them.
-          </Lead>
-          <Prose>
-            <p>
-              Spendifique is an expense-management MVP developed by Fingarde,
-              built to become an intelligent business assistant that automates
-              repetitive financial tasks for small-business owners. At the time
-              of this project it had a working product and early beta users, but
-              its direction was guided almost entirely by internal CPA
-              expertise.
-            </p>
-            <p>
-              That created a clear opening: introduce{" "}
-              <strong>user-centered research</strong> to validate assumptions and
-              shape the experience before public launch — improving onboarding
-              and dashboard usability without losing the simple, modern,
-              non-intimidating design language.
-            </p>
-          </Prose>
+        <Section id="tldr" num="00" name="TL;DR">
           <Rows
-            keyLabel="Focus"
-            valLabel="What we did"
+            keyLabel="Decision"
+            valLabel="What changed"
             items={[
               {
-                key: "A dashboard that overwhelmed",
-                val: "Simplified it to surface only decision-critical metrics.",
+                key: "Organize navigation by what people do most",
+                val: "Daily actions on top, setup tools grouped below, and an Add Expense button on every screen.",
               },
               {
-                key: "A steep first-run experience",
-                val: "Redesigned onboarding to guide first-time users step by step.",
+                key: "Explain the numbers, not just chart them",
+                val: "Summary cards and Financial Signals that say what changed and why.",
               },
               {
-                key: "Repetitive daily logging",
-                val: "Reduced friction with a fast, one-tap expense-logging path.",
+                key: "Ask for less during onboarding",
+                val: "Four required steps, everything else optional, customization held for later.",
+              },
+              {
+                key: "Chose not to build",
+                val: "An in-app founder community, despite user and client interest.",
               },
             ]}
           />
-          <Prose>
-            <p>
-              I worked as the product designer bridging research and product
-              decisions across a small team — a UI designer, an engineer, and the
-              CEO. I synthesized interviews and surveys, prioritized features by
-              user impact and feasibility, and defined the onboarding and
-              dashboard direction through weekly cross-functional check-ins.
-            </p>
-          </Prose>
         </Section>
 
-        {/* ---------- 02 · Challenge ---------- */}
-        <Section id="challenge" num="02" name="The Challenge">
+        <Section id="context" num="01" name="Context">
           <Heading>
-            Financial tools built for accountants overwhelm the people actually
-            running the business.
+            Founders make financial decisions every day. Their tools were built
+            for accountants.
           </Heading>
           <Prose>
             <p>
-              Founders and small-business owners often manage expenses without
-              any formal accounting training, which makes jargon-heavy financial
-              tools intimidating and slow to use. Many pour effort into
-              repetitive tracking without ever gaining a meaningful read on their
-              finances.
+              Spendifique is an expense-management MVP by Fingarde. When I
+              joined, it had a working product and early beta users, but no UX
+              research behind it. Product decisions came from the team’s CPA
+              expertise.
             </p>
             <p>
-              At the same time, Fingarde needed to validate its assumptions about
-              user needs while preparing for a beta launch — sharpening onboarding
-              and dashboard usability while keeping the whole experience
-              approachable.
+              Our job was to find where non-experts got stuck before the public
+              launch, and fix the parts of the product they touched most.
             </p>
           </Prose>
         </Section>
 
-        {/* ---------- 03 · Research ---------- */}
-        <Section id="research" num="03" name="Research">
-          <Lead>
-            Our users are early-stage founders and small-business owners without
-            accounting expertise — people who need tools that translate complex
-            bookkeeping into clear, actionable insight.
-          </Lead>
-
-          <Heading>Where existing tools leave founders behind.</Heading>
+        <Section id="research" num="02" name="What we learned">
+          <Heading>Plenty of data, very little guidance.</Heading>
           <Prose>
             <p>
-              I mapped the landscape against Spendifique’s core promise: framing
-              the product as <strong>“money management”</strong> rather than
-              “financial management” to lower the entry barrier for owners with
-              limited accounting knowledge, for whom outside accounting services
-              are too costly.
+              We interviewed <strong>5 founders</strong> and reviewed tools like
+              Expensify, Brex, and Xero. The same pattern showed up in both.
             </p>
           </Prose>
-          <MediaFrame
-            src="/spendifique/competitor.png"
-            alt="Competitor dashboards from professional finance tools, dense and feature-heavy"
-            label="Competitor analysis"
-            caption="Competitor scan — powerful, but built for professionals: dense dashboards, feature-heavy workflows, and a high onboarding barrier."
-          />
-          <Compare
+          <Callout label="Founder interview">
+            “There’s a lot of data, but I don’t know what I’m supposed to do
+            with it.”
+          </Callout>
+          <Callout label="Founder interview">
+            “There were so many options on the screen. I wasn’t sure where to
+            start.”
+          </Callout>
+          <Prose>
+            <p>Competitors shared four gaps:</p>
+          </Prose>
+          <Insights
             items={[
-              {
-                name: "Expensify",
-                focus: "Expense reporting",
-                strengths:
-                  "Strong automation for receipts and reimbursements; widely adopted.",
-                gaps:
-                  "Dense, workflow-heavy interface with little guidance on interpreting spending.",
-              },
-              {
-                name: "Bill",
-                focus: "Accounts payable",
-                strengths: "Robust controls and compliance for finance teams.",
-                gaps:
-                  "Built for accountants; steep learning curve for non-expert owners.",
-              },
-              {
-                name: "Brex",
-                focus: "Corporate card & spend",
-                strengths: "Clean UI and real-time spend visibility.",
-                gaps:
-                  "Insights focus on tracking and control, not reflection or decisions.",
-              },
-              {
-                name: "Xero",
-                focus: "Cloud accounting",
-                strengths: "Comprehensive accounting features and reports.",
-                gaps:
-                  "Data-heavy dashboards assume financial literacy; little contextual guidance.",
-              },
+              "Dashboards designed for finance professionals.",
+              "Feature-heavy workflows that add cognitive load.",
+              "Data without interpretation or next steps.",
+              "A high onboarding barrier for first-time users.",
             ]}
           />
+          <MediaFrame
+            src="/spendifique/research-original-dashboard.jpg"
+            label="The original Spendifique dashboard: a pie chart and two trend charts with no interpretation"
+            caption="Before: the original dashboard opened on charts with no explanation."
+          />
+        </Section>
 
-          <Heading>What founders actually told us.</Heading>
-          <Callout label="From the interviews">
-            “There’s a lot of data, but I don’t know what I’m supposed to do with
-            it.” · “There were so many options on the screen — I wasn’t sure where
-            to start.” · “Sometimes I just wish I knew how other founders handle
-            this. It feels like I’m figuring everything out alone.”
+        <Section id="navigation" num="03" name="Decision 1">
+          <Heading>Organize navigation by what people do most.</Heading>
+          <Feature title="Problem">
+            <p>
+              The sidebar was grouped by system structure, so users had to scan
+              a long list to find the few things they used daily.
+            </p>
+          </Feature>
+          <Callout label="Founder interview">
+            “I only use a few of these sections regularly. The rest just make it
+            feel overwhelming.”
+          </Callout>
+          <Feature title="What I did">
+            <p>
+              I reordered the sidebar by frequency. Expenses and Analytics sit
+              at the top. Operations and Configuration are grouped and pushed
+              down.
+            </p>
+            <p>
+              A persistent <strong>Add Expense</strong> button is available from
+              every major screen, with upload, manual entry, and email
+              forwarding in one menu. Required fields are minimal, and details
+              expand only when needed.
+            </p>
+          </Feature>
+          <MediaFrame
+            src="/spendifique/nav-before-after.jpg"
+            label="Sidebar before and after: system-based list versus behavior-based groups"
+            caption="Before (left) and after (right): grouped by how often people use each area."
+          />
+          <Feature title="Why">
+            <p>
+              Logging is the habit the whole product depends on, and it was the
+              step people put off.
+            </p>
+          </Feature>
+          <Callout label="Founder interview">
+            “Sometimes I postpone logging expenses because it feels like too
+            many steps.”
+          </Callout>
+          <MediaFrame
+            src="/spendifique/add-expense.jpg"
+            label="Add Expense button and its menu: upload, manual entry, or copy forwarding email"
+            caption="One entry point, three ways to log."
+            narrow
+          />
+        </Section>
+
+        <Section id="dashboard" num="04" name="Decision 2">
+          <Heading>Explain the numbers, not just chart them.</Heading>
+          <Feature title="Problem">
+            <p>
+              The original dashboard opened on a pie chart and two trend graphs.
+              Users could read them but couldn’t tell if the numbers were good
+              or bad.
+            </p>
+          </Feature>
+          <Callout label="Founder interview">
+            “I can see the numbers, but I’m not always sure what they mean for
+            my business.”
+          </Callout>
+          <Feature title="What I did">
+            <p>
+              I moved four decision-critical numbers to the top as summary
+              cards. Below them, I added <strong>Financial Signals</strong>:
+              short cards that say what changed and why, such as “Marketing
+              expenses increased by 18% this month, driven by the campaign
+              launch on Feb 5.” The charts stay, but lower on the page.
+            </p>
+          </Feature>
+          <MediaFrame
+            src="/spendifique/dashboard-before-after.jpg"
+            label="Dashboard before and after: charts only versus summary cards and Financial Signals"
+            caption="Before (left) and after (right)."
+            bleed
+          />
+          <Callout label="Founder interview">
+            “I don’t read the whole report… I just need a quick snapshot.”
+          </Callout>
+          <MediaFrame
+            src="/spendifique/financial-signals.jpg"
+            label="Financial Signals: Spending Alert, Cash Flow Warning, and Recurring Expense Insight cards"
+            caption="Each signal pairs a change with its likely cause."
+          />
+        </Section>
+
+        <Section id="onboarding" num="05" name="Decision 3">
+          <Heading>Ask for less during onboarding.</Heading>
+          <Feature title="Problem">
+            <p>
+              Early users were overwhelmed by setup. The team wanted to add
+              customization questions (role, industry, input habits) to tailor
+              the product.
+            </p>
+          </Feature>
+          <Feature title="Trade-off">
+            <p>
+              Customization would make the product feel more personal, but it
+              adds questions before users see any value. I recommended shipping
+              clear defaults first and holding customization for later.
+            </p>
+          </Feature>
+          <Feature title="What I did">
+            <p>
+              I split setup into two layers. Required configuration has a
+              progress bar and only four steps. Optional features sit in a
+              second layer, and anything skipped comes back later as a small
+              prompt in the corner, not a blocker.
+            </p>
+          </Feature>
+          <MediaFrame
+            src="/spendifique/setup-required.jpg"
+            label="Setup guide with four required steps and a progress bar"
+            caption="Layer 1: four required steps with visible progress."
+          />
+          <MediaFrame
+            src="/spendifique/setup-optional.jpg"
+            label="Optional setup features and the reminder that appears after skipping them"
+            caption="Layer 2: optional features, with a quiet reminder if skipped."
+          />
+        </Section>
+
+        <Section id="not-built" num="06" name="What we chose not to build">
+          <Heading>A founder community, for now.</Heading>
+          <Prose>
+            <p>
+              Users were interested in learning from other founders, and the
+              client liked the idea of an in-app community where owners could
+              create profiles, share opinions, and learn from peers.
+            </p>
+          </Prose>
+          <Callout label="Founder interview">
+            “Sometimes I just wish I knew how other founders handle this. It
+            feels like I’m figuring out everything alone.”
           </Callout>
           <Prose>
             <p>
-              Those conversations turned three recurring needs into a design
-              direction — the backbone for everything that followed.
+              We didn’t build it for this release. It was too large for the
+              scope we had, and sharing financial information between businesses
+              raises privacy risks we couldn’t design around in time.
+            </p>
+          </Prose>
+          <MediaFrame
+            src="/spendifique/community-concept.jpg"
+            label="Explored concept: an industry community page for café and bakery owners"
+            caption="Explored, not shipped."
+          />
+        </Section>
+
+        <Section id="validation" num="07" name="Validation">
+          <Heading>Shipped, not yet measured.</Heading>
+          <Prose>
+            <p>
+              The redesign shipped to Spendifique’s users. We didn’t run a
+              formal usability study before launch, so I can’t claim measured
+              results yet. Here is how I’d judge whether each decision worked:
             </p>
           </Prose>
           <Rows
-            keyLabel="User need"
-            valLabel="Design response"
+            keyLabel="Decision"
+            valLabel="What I’d track"
             items={[
               {
-                key: "Clear, step-by-step guidance without jargon",
-                val: "Onboarding with explanation — persona-based tutorials in plain language, paired with visual icons.",
+                key: "Navigation: less friction in daily logging",
+                val: "Time to log an expense, weekly logging frequency, 30-day retention.",
               },
               {
-                key: "Not just numbers, but suggestions for decisions",
-                val: "Actionable insights — decision-critical metrics and plain-language financial signals.",
+                key: "Dashboard: better interpretation",
+                val: "Whether users can explain a signal correctly, and what they do after reading one.",
               },
               {
-                key: "Feeling supported while managing finances",
-                val: "Motivation & support — fast, peer-based community help inside the product.",
+                key: "Onboarding: faster activation",
+                val: "Completion rate, time to first expense, drop-off by step.",
               },
             ]}
           />
         </Section>
 
-        {/* ---------- 04 · Strategy / Trade-offs ---------- */}
-        <Section id="strategy" num="04" name="Strategy">
-          <Heading>Choosing focus over features.</Heading>
-          <Prose>
-            <p>
-              Using an STP lens, I anchored on{" "}
-              <strong>small-business finance users</strong> as the primary group:
-              people who make financial decisions daily but rarely have the time,
-              tools, or expertise to interpret expense data and act on it. Getting
-              there meant saying no to appealing ideas that didn’t serve activation
-              and clarity.
-            </p>
-          </Prose>
-
-          <Feature title="Trade-off — peer benchmarking in analytics">
-            <p>
-              There was strong user interest in peer support, and the client was
-              enthusiastic: profiles, shared opinions, and peer learning. We{" "}
-              <strong>chose not to pursue it</strong> for launch — the scope was
-              large, and benchmarking on sensitive financial data carried real
-              privacy risk. It stayed on the roadmap as a considered “later,” not
-              a reflexive “yes.”
-            </p>
-          </Feature>
-          <MediaFrame
-            src="/spendifique/community.png"
-            alt="Industry community concept — café and bakery owners sharing posts and benchmarks"
-            label="Peer benchmarking concept"
-            caption="The peer-benchmarking / community concept — high interest, but deferred over scope and the privacy sensitivity of financial data."
-          />
-
-          <Feature title="Trade-off — customization settings">
-            <p>
-              Early users were overwhelmed by setup complexity. Adding
-              customization up front would have increased cognitive load and
-              delayed activation, so we{" "}
-              <strong>chose clarity and sensible defaults over early
-              flexibility</strong> — guiding users first, and letting them adjust
-              later.
-            </p>
-          </Feature>
-          <MediaFrame
-            src="/spendifique/customization.png"
-            alt="Customization setting step during onboarding, deferred to reduce setup complexity"
-            label="Customization settings"
-            caption="Customization was scoped down to a light, optional step — clarity first, configuration later."
-          />
-        </Section>
-
-        {/* ---------- 05 · Solution ---------- */}
-        <Section id="solution" num="05" name="The Solution">
-          <Heading>A product that guides rather than overwhelms.</Heading>
-          <Prose>
-            <p>
-              The high-fidelity prototype reworks navigation, logging, the
-              dashboard, and onboarding around one idea: reduce cognitive load,
-              and turn data into decisions. The tone stays light and approachable,
-              so even first-time users can get started without feeling out of
-              their depth.
-            </p>
-          </Prose>
-
-          <Feature title="Behavior-based navigation">
-            <p>
-              <em>
-                “I only use a few of these sections regularly — the rest just make
-                it feel overwhelming.”
-              </em>{" "}
-              I shifted the navigation from a system-based structure to a
-              behavior-based hierarchy: high-frequency actions like expense
-              logging move to the top, while operational and configuration tools
-              are grouped and deprioritized — less to scan, faster to act.
-            </p>
-          </Feature>
-          <MediaFrame
-            src="/spendifique/behavior-nav.png"
-            alt="Navigation redesign — before as a flat system-based list, after grouped by behavior"
-            label="Behavior-based navigation"
-            caption="Before → after: a flat system-based menu becomes a behavior-based hierarchy grouped by how often owners actually use each area."
-          />
-
-          <Feature title="One-tap expense logging">
-            <p>
-              <em>
-                “Sometimes I postpone logging expenses because it feels like too
-                many steps.”
-              </em>{" "}
-              A persistent “Add Expense” quick action lives on every major screen —
-              upload a receipt, add a manual entry, or copy your invoice email
-              address. One-tap entry, minimal required fields, and progressive
-              detail keep logging effortless.
-            </p>
-          </Feature>
-          <MediaFrame
-            src="/spendifique/add-expense.png"
-            alt="Persistent Add Expense quick action with upload, manual entry, and copy-email options"
-            label="Add Expense quick action"
-            caption="A persistent quick action for logging — upload, manual entry, or a forwarding email — reachable from anywhere."
-          />
-
-          <Feature title="From data to decisions">
-            <p>
-              <em>
-                “I don’t read the whole report — I just need a quick snapshot,”
-              </em>{" "}
-              and <em>“I can see the numbers, but I’m not always sure what they
-              mean for my business.”</em> The dashboard now surfaces glanceable
-              summary cards first, and <strong>Financial Signals</strong>{" "}
-              translate raw data into plain-language, decision-ready
-              interpretation.
-            </p>
-          </Feature>
-          <MediaFrame
-            src="/spendifique/dashboard-signals.png"
-            alt="Financial Signals cards — spending alert, cash-flow warning, and recurring-expense insight"
-            label="Financial Signals"
-            caption="Financial Signals turn trends into interpretation — a spending alert, a cash-flow warning, and a recurring-expense insight, each in plain language."
-          />
-
-          <Feature title="Smart receipt recognition">
-            <p>
-              <em>
-                “Typing everything again after uploading the receipt feels
-                unnecessary.”
-              </em>{" "}
-              Receipt scanning with automatic content recognition removes the
-              double-entry — and validates uploads, flagging anything that isn’t a
-              valid invoice so records stay clean.
-            </p>
-          </Feature>
-          <MediaFrame
-            src="/spendifique/receipt-scan.png"
-            alt="Receipt upload and automatic recognition flow, with validation of invalid files"
-            label="Smart receipt recognition"
-            caption="Upload a receipt and let recognition fill in the details — with validation to catch anything that isn’t an invoice."
-          />
-
-          <Feature title="Onboarding that builds confidence">
-            <p>
-              A friendly welcome tutorial introduces the core functions with a
-              light, encouraging tone. Short feature cards highlight each area,
-              and a setup guide with a clear progress bar gives users a sense of
-              achievement. Additional features sit in a secondary layer, and any
-              skipped step quietly resurfaces as a subtle pop-out — nudging
-              without nagging.
-            </p>
-          </Feature>
-          <MediaPair
-            items={[
-              {
-                src: "/spendifique/onboarding.png",
-                alt: "Welcome to Spendifique onboarding modal with a friendly tone",
-                label: "Welcome tutorial",
-              },
-              {
-                src: "/spendifique/short-cards.png",
-                alt: "Short feature cards introducing navigation, analytics, community, and expenses",
-                label: "Feature cards",
-              },
-            ]}
-          />
-          <MediaPair
-            items={[
-              {
-                src: "/spendifique/setup-required.png",
-                alt: "Setup guide — required configuration with a progress bar and completed steps",
-                label: "Setup guide — required",
-              },
-              {
-                src: "/spendifique/setup-additional.png",
-                alt: "Setup guide — additional, optional features in a secondary layer",
-                label: "Setup guide — additional",
-              },
-            ]}
-          />
-        </Section>
-
-        {/* ---------- 06 · Validation ---------- */}
-        <Section id="validation" num="06" name="Validation">
+        <Section id="reflection" num="08" name="Reflection">
           <Lead>
-            Spendifique shipped as a validated hi-fi direction. If development
-            continued, here’s how I’d measure whether each bet actually worked.
+            [Reflection placeholder: 2–3 sentences on what you actually learned,
+            for example how you convinced the client to hold off on the
+            community feature.]
           </Lead>
-          <Rows
-            keyLabel="Goal"
-            valLabel="How I’d measure it"
-            items={[
-              {
-                key: "Onboarding — reduce cognitive overload, improve activation",
-                val: "Onboarding completion rate · time to first successful expense · step-level abandonment · usability task completion & confusion points.",
-              },
-              {
-                key: "Automation — reduce repetitive friction",
-                val: "Reduction in manual fields entered · time to log an expense · weekly logging frequency · 30-day retention.",
-              },
-              {
-                key: "Dashboard — improve interpretation & decision confidence",
-                val: "Engagement with Financial Signals (CTR / expansion) · follow-up actions after viewing insights · return rate · can users explain an insight correctly?",
-              },
-            ]}
-          />
         </Section>
 
-        {/* ---------- 07 · Learnings ---------- */}
-        <Section id="learnings" num="07" name="Learnings">
-          <Lead>
-            Good strategy isn’t about maximizing features — it’s about aligning
-            user needs, business goals, and technical constraints into one
-            focused direction.
-          </Lead>
-          <Insights
-            items={[
-              "Strategic prioritization — balancing clarity, scope, and activation under real-world constraints, and being willing to defer good ideas that don’t serve the core.",
-              "Iterative validation — refining the experience through feedback and usability testing rather than internal assumptions.",
-              "Cross-functional alignment — keeping user needs, technical constraints, and product priorities in sync through regular collaboration.",
-            ]}
-          />
-          <Prose>
-            <p>
-              Leading this work sharpened how I translate research into focused
-              design priorities — helping the team move with clarity while keeping
-              the client aligned on scope and goals, and communicating the
-              rationale behind each decision with empathy.
-            </p>
-          </Prose>
-        </Section>
-
-        <NextProject meta="Next project" name="HTC Creative Labs" href="/#work" />
+        <NextProject
+          meta="Next project"
+          name="HTC Creative Labs"
+          href="/#work"
+        />
       </main>
       <Footer />
     </>

@@ -461,3 +461,6 @@
 }
 .nextArrow { font-size: 2rem; color: var(--accent-ink); transition: transform 0.4s var(--ease-out-quint); }
 .nextLink:hover .nextArrow { transform: translate(6px, -6px); }
+
+/* Narrow media, e.g. a small menu screenshot. */
+.narrow { max-width: 30rem; margin-inline: auto; }
