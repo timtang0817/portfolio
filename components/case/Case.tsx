@@ -99,24 +99,40 @@ export function Prose({ children }: { children: ReactNode }) {
 }
 
 export function MediaFrame({
+  src,
+  alt,
   label,
   caption,
   ratio = "16 / 10",
   bleed = false,
+  narrow = false,
 }: {
+  src?: string;
+  alt?: string;
   label: string;
   caption?: string;
   ratio?: string;
   bleed?: boolean;
+  narrow?: boolean;
 }) {
   return (
-    <Reveal className={`${styles.media} ${bleed ? styles.bleed : ""}`}>
-      <div className={styles.mediaFrame} style={{ aspectRatio: ratio }}>
-        <div className={styles.mediaInner}>
-          <span className={styles.mediaTag}>Image</span>
-          <span className={styles.mediaLabel}>{label}</span>
-          <span className={styles.mediaSwap}>Replace with screenshot</span>
-        </div>
+    <Reveal
+      className={`${styles.media} ${bleed ? styles.bleed : ""} ${narrow ? styles.narrow : ""}`}
+    >
+      <div
+        className={`${styles.mediaFrame} ${src ? styles.hasImage : ""}`}
+        style={src ? undefined : { aspectRatio: ratio }}
+      >
+        {src ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={src} alt={alt ?? label} className={styles.img} loading="lazy" />
+        ) : (
+          <div className={styles.mediaInner}>
+            <span className={styles.mediaTag}>Image</span>
+            <span className={styles.mediaLabel}>{label}</span>
+            <span className={styles.mediaSwap}>Replace with screenshot</span>
+          </div>
+        )}
       </div>
       {caption && <p className={styles.caption}>{caption}</p>}
     </Reveal>
@@ -126,20 +142,25 @@ export function MediaFrame({
 export function MediaPair({
   items,
 }: {
-  items: { label: string; ratio?: string }[];
+  items: { src?: string; alt?: string; label: string; ratio?: string }[];
 }) {
   return (
     <Reveal className={styles.pair}>
       {items.map((it, i) => (
         <div
           key={i}
-          className={styles.mediaFrame}
-          style={{ aspectRatio: it.ratio ?? "3 / 4" }}
+          className={`${styles.mediaFrame} ${it.src ? styles.hasImage : ""}`}
+          style={it.src ? undefined : { aspectRatio: it.ratio ?? "3 / 4" }}
         >
-          <div className={styles.mediaInner}>
-            <span className={styles.mediaTag}>Image</span>
-            <span className={styles.mediaLabel}>{it.label}</span>
-          </div>
+          {it.src ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={it.src} alt={it.alt ?? it.label} className={styles.img} loading="lazy" />
+          ) : (
+            <div className={styles.mediaInner}>
+              <span className={styles.mediaTag}>Image</span>
+              <span className={styles.mediaLabel}>{it.label}</span>
+            </div>
+          )}
         </div>
       ))}
     </Reveal>

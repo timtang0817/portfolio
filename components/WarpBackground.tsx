@@ -25,12 +25,12 @@ export function WarpBackground() {
         shapeScale={0.1}
         scale={1}
         rotation={0}
-        speed={reduce ? 0 : 0.28}
+        speed={reduce ? 0 : 0.22}
         colors={[
-          "hsl(200, 90%, 12%)",
-          "hsl(170, 80%, 55%)",
-          "hsl(185, 85%, 22%)",
-          "hsl(165, 90%, 62%)",
+          "hsl(0, 0%, 7%)",
+          "hsl(0, 0%, 44%)",
+          "hsl(0, 0%, 15%)",
+          "hsl(0, 0%, 56%)",
         ]}
       />
       <div className={styles.blur} />

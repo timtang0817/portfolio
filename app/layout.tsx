@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif, JetBrains_Mono, Anton } from "next/font/google";
+import { Inter, Archivo, JetBrains_Mono, Anton } from "next/font/google";
 import "./globals.css";
 
 const sans = Inter({
@@ -8,11 +8,11 @@ const sans = Inter({
   display: "swap",
 });
 
-const serif = Instrument_Serif({
+// Heavy neutral grotesque for display type (name / statement headings)
+const grotesque = Archivo({
   subsets: ["latin"],
-  weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-serif",
+  variable: "--font-grotesque",
   display: "swap",
 });
 
@@ -49,7 +49,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${serif.variable} ${mono.variable} ${anton.variable}`}
+      className={`${sans.variable} ${grotesque.variable} ${mono.variable} ${anton.variable}`}
     >
       <head>
         <noscript>
