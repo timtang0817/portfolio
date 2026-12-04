@@ -170,8 +170,8 @@
   border: 1px solid var(--line);
   border-radius: 16px;
   background:
-    radial-gradient(120% 140% at 30% 0%, oklch(0.24 0.02 200 / 0.5), transparent 60%),
-    linear-gradient(160deg, var(--bg-2), oklch(0.185 0.006 265));
+    radial-gradient(120% 140% at 30% 0%, oklch(0.78 0.05 45 / 0.06), transparent 60%),
+    linear-gradient(160deg, var(--bg-2), oklch(0.93 0.003 85));
   overflow: hidden;
   display: grid;
   place-items: center;
@@ -216,6 +216,22 @@
   font-size: 0.66rem;
   color: var(--muted);
 }
+/* Real screenshot frames: neutral surface, no grid overlay, image sets height */
+.hasImage {
+  aspect-ratio: auto;
+  display: block;
+  background: oklch(0.975 0.001 90);
+  border-color: var(--line);
+  box-shadow: 0 24px 60px -30px oklch(0.3 0.02 60 / 0.28);
+}
+.hasImage::before { content: none; }
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pair .hasImage { align-self: start; }
+
 .caption {
   margin-top: 0.9rem;
   font-family: var(--font-mono);
@@ -288,7 +304,7 @@
   padding: clamp(2rem, 5vw, 3.5rem);
   border: 1px solid var(--line-soft);
   border-radius: 18px;
-  background: linear-gradient(160deg, oklch(0.2 0.008 265), var(--bg));
+  background: linear-gradient(160deg, oklch(0.985 0.001 90), oklch(0.945 0.006 55));
 }
 .calloutLabel {
   font-family: var(--font-mono);

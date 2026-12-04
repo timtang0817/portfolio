@@ -11,6 +11,26 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "find-me",
+    title: "FindMe",
+    year: "2026",
+    role: "Product Design",
+    summary:
+      "A digital business-card redesign that pulls the card above the fold and turns onboarding into a 3-second first impression — distilled into a scalable design system.",
+    tags: ["Internship", "Product Design", "Design System"],
+    href: "/find-me",
+  },
+  {
+    id: "parallel",
+    title: "Parallel",
+    year: "2026",
+    role: "UX Research · Product Design",
+    summary:
+      "An accountability-driven body-doubling app that helps people with ADHD start tasks and stay focused through structured, reliable virtual co-working.",
+    tags: ["UX Research", "Accessibility", "Mobile"],
+    href: "/parallel",
+  },
+  {
     id: "spendifique",
     title: "Spendifique",
     year: "2025",
