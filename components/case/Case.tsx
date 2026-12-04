@@ -103,12 +103,29 @@ export function MediaFrame({
   caption,
   ratio = "16 / 10",
   bleed = false,
+  src,
+  narrow = false,
 }: {
   label: string;
   caption?: string;
   ratio?: string;
   bleed?: boolean;
+  src?: string;
+  narrow?: boolean;
 }) {
+  if (src) {
+    return (
+      <Reveal
+        className={`${styles.media} ${bleed ? styles.bleed : ""} ${narrow ? styles.narrow : ""}`}
+      >
+        <div className={`${styles.mediaFrame} ${styles.mediaImage}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={label} loading="lazy" />
+        </div>
+        {caption && <p className={styles.caption}>{caption}</p>}
+      </Reveal>
+    );
+  }
   return (
     <Reveal className={`${styles.media} ${bleed ? styles.bleed : ""}`}>
       <div className={styles.mediaFrame} style={{ aspectRatio: ratio }}>

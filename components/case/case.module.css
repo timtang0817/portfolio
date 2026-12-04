@@ -445,3 +445,9 @@
 }
 .nextArrow { font-size: 2rem; color: var(--accent-ink); transition: transform 0.4s var(--ease-out-quint); }
 .nextLink:hover .nextArrow { transform: translate(6px, -6px); }
+
+/* Real screenshots: no placeholder grid, image sets the height. */
+.mediaImage { display: block; background: #fff; }
+.mediaImage::before { display: none; }
+.mediaImage img { display: block; width: 100%; height: auto; }
+.narrow { max-width: 30rem; margin-inline: auto; }
