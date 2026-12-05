@@ -5,28 +5,10 @@ import { animate, motion, useDragControls, useMotionValue, useReducedMotion } fr
 import { caseStudies, type CaseStudy } from "@/lib/desktop";
 import { Dock } from "./Dock";
 import { Intro } from "./Intro";
+import { MenuBar } from "./MenuBar";
 import styles from "./Desktop.module.css";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-
-function Clock() {
-  const [now, setNow] = useState<string>("");
-  useEffect(() => {
-    const fmt = () =>
-      new Date().toLocaleString("en-US", {
-        weekday: "short",
-        month: "short",
-        day: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-        timeZone: "America/New_York",
-      });
-    setNow(fmt());
-    const t = setInterval(() => setNow(fmt()), 30_000);
-    return () => clearInterval(t);
-  }, []);
-  return <span suppressHydrationWarning>{now}</span>;
-}
 
 function TrafficLights() {
   return (
@@ -195,24 +177,7 @@ export function Desktop() {
   return (
     <div className={styles.screen}>
       <Intro onDone={() => setReady(true)} />
-      <div className={styles.menubar}>
-        <span className={styles.menuName}>Tim Tang</span>
-        <a href="#work">Work</a>
-        <a
-          href="https://drive.google.com/file/d/1nJ_cswhpZr2LMx86PCvLeYIpsVRl-HBA/view?usp=drive_link"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Résumé
-        </a>
-        <span className={styles.menuRight}>
-          <span className={styles.status}>
-            <span className={styles.dot} aria-hidden="true" />
-            Open to Product Design roles
-          </span>
-          <Clock />
-        </span>
-      </div>
+      <MenuBar onFocusWindow={focus} />
 
       <main className={styles.desktop} ref={bounds} id="work">
         <h1 className={styles.srOnly}>Tim Tang, product designer: selected case studies</h1>
