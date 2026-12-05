@@ -65,7 +65,7 @@ export const contactItems: DockItem[] = [
   {
     label: "Résumé",
     icon: "/dock/resume.svg",
-    href: "https://drive.google.com/file/d/1nJ_cswhpZr2LMx86PCvLeYIpsVRl-HBA/view?usp=drive_link",
+    href: "https://drive.google.com/file/d/1A3wY18nXhb0ccTkU8NvYhoKiXsI0VSEM/view?usp=sharing",
   },
 ];
 
