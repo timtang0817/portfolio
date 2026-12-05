@@ -44,9 +44,7 @@ export function Intro({ onDone }: { onDone: () => void }) {
 
   useEffect(() => {
     if (sessionStorage.getItem(SEEN_KEY)) {
-      setInstant(true);
-      setShow(false);
-      onDone();
+      setInstant(true); // hide on the next render, with no exit animation
       return;
     }
     let cancelled = false;
@@ -85,6 +83,13 @@ export function Intro({ onDone }: { onDone: () => void }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    if (!instant) return;
+    setShow(false);
+    onDone();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [instant]);
+
   const finish = () => {
     sessionStorage.setItem(SEEN_KEY, "1");
     setShow(false);
@@ -97,7 +102,13 @@ export function Intro({ onDone }: { onDone: () => void }) {
         <motion.div
           className={styles.screen}
           onClick={finish}
-          exit={reduce ? { opacity: 0 } : { opacity: 0, y: "-6%" }}
+          exit={
+            instant
+              ? { opacity: 0, transition: { duration: 0 } }
+              : reduce
+                ? { opacity: 0 }
+                : { opacity: 0, y: "-6%" }
+          }
           transition={{ duration: instant ? 0 : 0.6, ease: [0.65, 0, 0.35, 1] }}
           role="status"
           aria-live="polite"
