@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
@@ -12,18 +12,35 @@ import {
 import { contactItems, toolGroups, type DockItem } from "@/lib/desktop";
 import styles from "./Dock.module.css";
 
-const BASE = 50; // px, resting icon size
-const MAX = 74; // px, size right under the pointer
-const RANGE = 150; // px, how far the magnification reaches
+const RANGE = 140; // px, how far the magnification reaches
+
+// Resting icon size shrinks so the whole dock fits the window.
+function useBaseSize() {
+  const [base, setBase] = useState(44);
+  useEffect(() => {
+    const count =
+      toolGroups.reduce((n, g) => n + g.items.length, 0) + contactItems.length;
+    const fit = () => {
+      const room = window.innerWidth - 80 - toolGroups.length * 12 - 30;
+      setBase(Math.max(32, Math.min(46, Math.floor(room / count) - 5)));
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, []);
+  return base;
+}
 
 function DockIcon({
   item,
   mouseX,
   magnify,
+  base,
 }: {
   item: DockItem;
   mouseX: MotionValue<number>;
   magnify: boolean;
+  base: number;
 }) {
   const ref = useRef<HTMLElement>(null);
 
@@ -32,10 +49,10 @@ function DockIcon({
     if (!r || x === Infinity) return RANGE + 1;
     return x - (r.left + r.width / 2);
   });
-  const target = useTransform(distance, [-RANGE, 0, RANGE], [BASE, MAX, BASE]);
+  const target = useTransform(distance, [-RANGE, 0, RANGE], [base, base * 1.6, base]);
   const size = useSpring(target, { mass: 0.1, stiffness: 170, damping: 14 });
 
-  const style = magnify ? { width: size, height: size } : undefined;
+  const style = magnify ? { width: size, height: size } : { width: base, height: base };
   const img = (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={item.icon} alt="" className={styles.img} draggable={false} />
@@ -77,18 +94,20 @@ export function Dock() {
   const mouseX = useMotionValue(Infinity);
   const reduce = useReducedMotion();
   const magnify = !reduce;
+  const base = useBaseSize();
 
   return (
     <nav className={styles.wrap} aria-label="Tools and contact">
       <motion.div
         className={styles.dock}
+        style={{ height: base + 20 }}
         onMouseMove={(e) => mouseX.set(e.clientX)}
         onMouseLeave={() => mouseX.set(Infinity)}
       >
         {toolGroups.map((g) => (
           <ul key={g.name} className={`${styles.group} ${styles.tools}`} aria-label={g.name}>
             {g.items.map((it) => (
-              <DockIcon key={it.label} item={it} mouseX={mouseX} magnify={magnify} />
+              <DockIcon key={it.label} item={it} mouseX={mouseX} magnify={magnify} base={base} />
             ))}
           </ul>
         ))}
@@ -98,7 +117,7 @@ export function Dock() {
         <ul className={styles.group} aria-label="Contact">
           {contactItems.map((it) => (
             <li key={it.label} className={styles.contactSlot}>
-              <DockIcon item={it} mouseX={mouseX} magnify={magnify} />
+              <DockIcon item={it} mouseX={mouseX} magnify={magnify} base={base} />
             </li>
           ))}
         </ul>

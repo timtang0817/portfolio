@@ -19,25 +19,44 @@ export const toolGroups: DockGroup[] = [
     items: [
       { label: "Figma", icon: "/dock/figma.svg" },
       { label: "Framer", icon: "/dock/framer.svg" },
+      { label: "ProtoPie", icon: "/dock/protopie.svg" },
+      { label: "Lottie", icon: "/dock/lottie.svg" },
       { label: "Photoshop", icon: "/dock/photoshop.svg" },
       { label: "Illustrator", icon: "/dock/illustrator.svg" },
+      { label: "Mobbin", icon: "/dock/mobbin.svg" },
     ],
   },
   {
     name: "Build",
     items: [
+      { label: "Lovable", icon: "/dock/lovable.svg" },
+      { label: "Cursor", icon: "/dock/cursor.svg" },
       { label: "Claude Code", icon: "/dock/claude-code.svg" },
       { label: "VS Code", icon: "/dock/vscode.svg" },
       { label: "GitHub", icon: "/dock/github.svg" },
       { label: "Vercel", icon: "/dock/vercel.svg" },
+      { label: "Unity", icon: "/dock/unity.svg" },
     ],
   },
   {
-    name: "Research",
+    name: "AI",
     items: [
+      { label: "Claude", icon: "/dock/claude.svg" },
+      { label: "ChatGPT", icon: "/dock/chatgpt.svg" },
+    ],
+  },
+  {
+    name: "Research & data",
+    items: [
+      { label: "Maze", icon: "/dock/maze.svg" },
+      { label: "Qualtrics", icon: "/dock/qualtrics.svg" },
+      { label: "Dovetail", icon: "/dock/dovetail.svg" },
+      { label: "Google Analytics 4", icon: "/dock/ga4.svg" },
+      { label: "Python", icon: "/dock/python.svg" },
+      { label: "R", icon: "/dock/r.svg" },
       { label: "Notion", icon: "/dock/notion.svg" },
       { label: "Miro", icon: "/dock/miro.svg" },
-      { label: "Dovetail", icon: "/dock/dovetail.svg" },
+      { label: "Jira", icon: "/dock/jira.svg" },
     ],
   },
 ];

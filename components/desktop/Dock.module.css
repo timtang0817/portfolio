@@ -15,8 +15,8 @@
   align-items: flex-end;
   gap: 0;
   height: 70px;
-  padding: 0 10px 9px;
-  border-radius: 24px;
+  padding: 0 10px 10px;
+  border-radius: 22px;
   background: rgba(250, 248, 244, 0.55);
   -webkit-backdrop-filter: blur(24px) saturate(1.6);
   backdrop-filter: blur(24px) saturate(1.6);
@@ -29,7 +29,7 @@
 .group {
   display: flex;
   align-items: flex-end;
-  gap: 6px;
+  gap: 5px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -37,14 +37,14 @@
 
 /* breathing room between tool groups (Design / Build / Research) */
 .tools + .tools {
-  margin-left: 18px;
+  margin-left: 12px;
 }
 
 .divider {
   align-self: center;
   width: 1px;
-  height: 44px;
-  margin: 0 12px;
+  height: 70%;
+  margin: 0 10px;
   transform: translateY(4px);
   background: rgba(0, 0, 0, 0.18);
 }
@@ -115,7 +115,7 @@ a.icon {
   .dock {
     max-width: 100%;
     overflow-x: auto;
-    height: 62px;
+    height: 62px !important;
     padding: 0 8px 8px;
     scrollbar-width: none;
     align-items: center;
