@@ -18,9 +18,7 @@ export const toolGroups: DockGroup[] = [
     name: "Design",
     items: [
       { label: "Figma", icon: "/dock/figma.svg" },
-      { label: "Framer", icon: "/dock/framer.svg" },
       { label: "ProtoPie", icon: "/dock/protopie.svg" },
-      { label: "Lottie", icon: "/dock/lottie.svg" },
       { label: "Photoshop", icon: "/dock/photoshop.svg" },
       { label: "Illustrator", icon: "/dock/illustrator.svg" },
       { label: "Mobbin", icon: "/dock/mobbin.svg" },
@@ -49,14 +47,11 @@ export const toolGroups: DockGroup[] = [
     name: "Research & data",
     items: [
       { label: "Maze", icon: "/dock/maze.svg" },
-      { label: "Qualtrics", icon: "/dock/qualtrics.svg" },
-      { label: "Dovetail", icon: "/dock/dovetail.svg" },
       { label: "Google Analytics 4", icon: "/dock/ga4.svg" },
       { label: "Python", icon: "/dock/python.svg" },
       { label: "R", icon: "/dock/r.svg" },
       { label: "Notion", icon: "/dock/notion.svg" },
       { label: "Miro", icon: "/dock/miro.svg" },
-      { label: "Jira", icon: "/dock/jira.svg" },
     ],
   },
 ];
