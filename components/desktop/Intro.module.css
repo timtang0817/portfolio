@@ -66,3 +66,24 @@
   font-variant-numeric: tabular-nums;
   color: #4a4a4d;
 }
+
+/* typewriter */
+.typed { display: grid; }
+.ghost, .live { grid-area: 1 / 1; }
+.ghost { visibility: hidden; }
+.caret {
+  display: inline-block;
+  width: 0.08em;
+  min-width: 2px;
+  height: 0.95em;
+  margin-left: 0.06em;
+  vertical-align: -0.1em;
+  background: currentColor;
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+.srOnly {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
