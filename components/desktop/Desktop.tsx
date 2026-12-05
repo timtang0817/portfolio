@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useDragControls, useReducedMotion } from "framer-motion";
 import { caseStudies, type CaseStudy } from "@/lib/desktop";
 import { Dock } from "./Dock";
+import { Intro } from "./Intro";
 import styles from "./Desktop.module.css";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -44,7 +45,9 @@ function CaseWindow({
   z,
   onFocus,
   bounds,
+  ready,
 }: {
+  ready: boolean;
   cs: CaseStudy;
   featured: boolean;
   order: number;
@@ -90,8 +93,8 @@ function CaseWindow({
       dragElastic={0.04}
       onPointerDown={onFocus}
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.7, ease: EASE, delay: 0.15 + order * 0.08 }}
+      animate={ready ? { opacity: 1, y: 0, scale: 1 } : undefined}
+      transition={{ duration: 0.7, ease: EASE, delay: 0.05 + order * 0.08 }}
       aria-labelledby={`${cs.id}-title`}
     >
       <header
@@ -144,6 +147,7 @@ function CaseWindow({
 
 export function Desktop() {
   const bounds = useRef<HTMLDivElement>(null);
+  const [ready, setReady] = useState(false);
   // window stacking: last focused is on top
   const [stack, setStack] = useState<string[]>(caseStudies.map((c) => c.id).reverse());
   const focus = (id: string) =>
@@ -151,6 +155,7 @@ export function Desktop() {
 
   return (
     <div className={styles.screen}>
+      <Intro onDone={() => setReady(true)} />
       <div className={styles.menubar}>
         <span className={styles.menuName}>Tim Tang</span>
         <a href="#work">Work</a>
@@ -182,6 +187,7 @@ export function Desktop() {
               z={10 + stack.indexOf(cs.id)}
               onFocus={() => focus(cs.id)}
               bounds={bounds}
+              ready={ready}
             />
           ))}
         </div>

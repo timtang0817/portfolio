@@ -146,3 +146,11 @@ export const caseStudies: CaseStudy[] = [
     accentInk: "#1F4E6E",
   },
 ];
+
+// Boot screen shown once per visit before the desktop appears.
+export const intro = {
+  hello: "Hi! I'm Tim Tang.",
+  // TODO(Tim): adjust to your own words
+  slogan:
+    "A product designer who turns research into accessible, human-centered products that make everyday life a little easier.",
+};

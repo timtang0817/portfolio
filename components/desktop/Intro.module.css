@@ -1,0 +1,68 @@
+.screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: #F4F1EC;
+  color: #1d1d1f;
+  font-family: var(--font-sans), -apple-system, system-ui, sans-serif;
+  cursor: default;
+}
+
+.inner {
+  width: min(640px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.hello {
+  margin: 0;
+  font-family: var(--font-grotesque), var(--font-sans), sans-serif;
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.slogan {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.45;
+  color: #4a4a4d;
+  text-wrap: pretty;
+}
+
+.barRow {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #1d1d1f;
+}
+
+.pct {
+  min-width: 4ch;
+  text-align: right;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: #4a4a4d;
+}
