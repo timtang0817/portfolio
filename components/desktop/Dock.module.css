@@ -107,6 +107,14 @@ a.icon {
   transform: translate(-50%, 0);
 }
 
+/* Narrow windows: dock scrolls sideways instead of overflowing */
+@media (max-width: 1099px) {
+  .wrap { padding: 0 12px; }
+  .dock { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .dock::-webkit-scrollbar { display: none; }
+  .label { display: none; }
+}
+
 @media (max-width: 760px) {
   .wrap {
     bottom: 10px;

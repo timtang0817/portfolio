@@ -17,18 +17,20 @@ const RANGE = 140; // px, how far the magnification reaches
 // Resting icon size shrinks so the whole dock fits the window.
 function useBaseSize() {
   const [base, setBase] = useState(44);
+  const [narrow, setNarrow] = useState(false);
   useEffect(() => {
     const count =
       toolGroups.reduce((n, g) => n + g.items.length, 0) + contactItems.length;
     const fit = () => {
       const room = window.innerWidth - 80 - toolGroups.length * 12 - 30;
-      setBase(Math.max(32, Math.min(46, Math.floor(room / count) - 5)));
+      setNarrow(window.innerWidth < 1100);
+      setBase(Math.max(28, Math.min(46, Math.floor(room / count) - 5)));
     };
     fit();
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
   }, []);
-  return base;
+  return { base, narrow };
 }
 
 function DockIcon({
@@ -93,8 +95,8 @@ function DockIcon({
 export function Dock() {
   const mouseX = useMotionValue(Infinity);
   const reduce = useReducedMotion();
-  const magnify = !reduce;
-  const base = useBaseSize();
+  const { base, narrow } = useBaseSize();
+  const magnify = !reduce && !narrow;
 
   return (
     <nav className={styles.wrap} aria-label="Tools and contact">
