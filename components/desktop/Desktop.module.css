@@ -42,7 +42,7 @@
 
 .stage {
   display: grid;
-  grid-template-columns: minmax(0, 620px) minmax(0, 400px);
+  grid-template-columns: minmax(0, 620px) minmax(0, 380px);
   grid-template-rows: auto auto 1fr;
   gap: 18px 28px;
   justify-content: center;
@@ -54,6 +54,7 @@
 /* ---------- window chrome ---------- */
 .window {
   position: relative;
+  min-width: 0;
   background: #fff;
   border-radius: 12px;
   overflow: hidden;
@@ -117,7 +118,8 @@
   letter-spacing: -0.03em;
 }
 
-.featured .cover { aspect-ratio: 16 / 9; }
+.featured .cover { height: clamp(180px, calc(100dvh - 520px), 350px); }
+@media (max-width: 760px) { .featured .cover { height: auto; aspect-ratio: 16 / 9; } }
 .featured .coverMark { font-size: 44px; }
 
 .text { display: flex; flex-direction: column; gap: 10px; padding: 22px 26px 26px; }
