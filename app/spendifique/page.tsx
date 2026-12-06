@@ -59,7 +59,7 @@ export default function Spendifique() {
             { value: "Shipped", label: "Redesign launched to production" },
             { value: "3", label: "Core areas redesigned: navigation, dashboard and onboarding" },
             { value: "5", label: "Founder interviews behind every decision" },
-            { value: "1 wk → 2 days", label: "Prototyping time, using Lovable and ChatGPT" },
+            { value: "3.5× faster", label: "Prototyping: 1 week down to 2 days with Lovable and ChatGPT" },
           ]}
           note="No usability study before launch, so there are no measured outcomes yet. See Validation for what I’d track."
         />
