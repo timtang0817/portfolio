@@ -71,7 +71,7 @@
   line-height: 1.45;
   letter-spacing: -0.01em;
   color: var(--ink-2);
-  max-width: 40ch;
+  max-width: none;
 }
 
 .meta {
@@ -132,12 +132,12 @@
   font-size: clamp(1.7rem, 4vw, 2.6rem);
   letter-spacing: -0.025em;
   margin: 0 0 1.6rem;
-  max-width: 22ch;
+  max-width: none;
 }
 
 /* ---------- Prose ---------- */
 .prose {
-  max-width: 60ch;
+  max-width: none;
   display: flex;
   flex-direction: column;
   gap: 1.3rem;
@@ -156,7 +156,7 @@
   line-height: 1.34;
   letter-spacing: -0.015em;
   color: var(--ink);
-  max-width: 26ch;
+  max-width: none;
   margin: 0 0 2rem;
 }
 
@@ -238,7 +238,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.02em;
   color: var(--muted);
-  max-width: 60ch;
+  max-width: none;
 }
 
 /* "Bleed" media used to break out of the reading column, but wide images ran
