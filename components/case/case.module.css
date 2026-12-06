@@ -462,3 +462,41 @@
 
 /* Narrow media, e.g. a small menu screenshot. */
 .narrow { max-width: 30rem; margin-inline: auto; }
+
+/* ---------- Impact strip (top of every case study) ---------- */
+.impact { padding-bottom: clamp(2rem, 5vh, 3.5rem); }
+.impactGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.impactGrid[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.impactItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.6rem 1.4rem 1.6rem 0;
+}
+.impactItem + .impactItem { padding-left: 1.4rem; border-left: 1px solid var(--line-soft); }
+.impactValue {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.impactLabel { font-size: 0.9rem; line-height: 1.45; color: var(--ink-2); }
+.impactNote {
+  margin: 1rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+@media (max-width: 720px) {
+  .impactGrid, .impactGrid[data-count="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .impactItem:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .impactItem:nth-child(n + 3) { border-top: 1px solid var(--line-soft); }
+}

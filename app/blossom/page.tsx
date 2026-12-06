@@ -16,6 +16,7 @@ import {
   Insights,
   Feature,
   NextProject,
+  Impact,
 } from "@/components/case/Case";
 import { CaseNav } from "@/components/case/CaseNav";
 
@@ -27,7 +28,6 @@ const sections = [
   { id: "research", label: "What we learned" },
   { id: "concept", label: "Concept" },
   { id: "mechanism", label: "Mechanism" },
-  { id: "outcome", label: "Outcome" },
   { id: "reflection", label: "Reflection" },
 ];
 
@@ -54,6 +54,15 @@ export default function Blossom() {
             { label: "Team", value: "3 researchers, 3 product designers" },
             { label: "Built with", value: "Arduino, heart-rate sensor, LED, motor" },
           ]}
+        />
+
+        <Impact
+          items={[
+            { value: "Best Overall", label: "Award at an exhibition with 2,000+ visitors, who could try Blossom freely" },
+            { value: "CSCW 2022", label: "Poster at the ACM CSCW conference" },
+            { value: "TAICHI 2022", label: "Live demo at the TAICHI conference" },
+          ]}
+          note="Visitors described the interaction as calming and poetic."
         />
 
         <MediaFrame
@@ -196,26 +205,8 @@ export default function Blossom() {
           />
         </Section>
 
-        <Section id="outcome" num="05" name="Outcome">
-          <Heading>Best Overall, then on to TAICHI and CSCW.</Heading>
-          <Prose>
-            <p>
-              We showed Blossom at an exhibition with more than 2,000 visitors,
-              where people could play with it freely. It won the{" "}
-              <strong>Best Overall Award</strong>, and we were invited to demo
-              it at <strong>TAICHI 2022</strong> and present a poster at{" "}
-              <strong>CSCW 2022</strong>.
-            </p>
-          </Prose>
-          <Insights
-            items={[
-              "Visitors described the interaction as calming and poetic.",
-              "It showed how tangible biofeedback can support emotional regulation during everyday work.",
-            ]}
-          />
-        </Section>
 
-        <Section id="reflection" num="06" name="Reflection">
+        <Section id="reflection" num="05" name="Reflection">
           <Lead>
             [Reflection placeholder: 2–3 sentences on what Blossom taught you,
             for example how a physical prototype changed the way your team

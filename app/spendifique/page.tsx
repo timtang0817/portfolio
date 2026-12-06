@@ -14,6 +14,7 @@ import {
   Insights,
   Feature,
   NextProject,
+  Impact,
 } from "@/components/case/Case";
 import { CaseNav } from "@/components/case/CaseNav";
 
@@ -51,6 +52,16 @@ export default function Spendifique() {
             { label: "Team", value: "Designer (me), researcher, engineer, CEO" },
             { label: "Client", value: "Fingarde" },
           ]}
+        />
+
+        <Impact
+          items={[
+            { value: "Shipped", label: "Redesign launched to production" },
+            { value: "3", label: "Core areas redesigned: navigation, dashboard and onboarding" },
+            { value: "5", label: "Founder interviews behind every decision" },
+            { value: "1 wk → 2 days", label: "Prototyping time, using Lovable and ChatGPT" },
+          ]}
+          note="No usability study before launch, so there are no measured outcomes yet. See Validation for what I’d track."
         />
 
         <MediaFrame

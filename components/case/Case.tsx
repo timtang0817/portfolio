@@ -294,3 +294,32 @@ export function NextProject({
     </div>
   );
 }
+
+// Headline results, shown right under the case header.
+export function Impact({
+  items,
+  note,
+}: {
+  items: { value: ReactNode; label: string }[];
+  note?: ReactNode;
+}) {
+  return (
+    <section className={`${styles.col} ${styles.impact}`} aria-label="Impact">
+      <Reveal>
+        <div className={styles.sectionLabel}>
+          <span className={styles.num}>★</span>
+          <span className={styles.name}>Impact</span>
+        </div>
+      </Reveal>
+      <div className={styles.impactGrid} data-count={items.length}>
+        {items.map((m, i) => (
+          <Reveal key={i} className={styles.impactItem} delay={i * 0.04}>
+            <span className={styles.impactValue}>{m.value}</span>
+            <span className={styles.impactLabel}>{m.label}</span>
+          </Reveal>
+        ))}
+      </div>
+      {note && <p className={styles.impactNote}>{note}</p>}
+    </section>
+  );
+}

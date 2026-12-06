@@ -9,12 +9,12 @@ import {
   Lead,
   Prose,
   MediaFrame,
-  Metrics,
   Callout,
   Rows,
   Insights,
   Feature,
   NextProject,
+  Impact,
 } from "@/components/case/Case";
 import { CaseNav } from "@/components/case/CaseNav";
 
@@ -26,7 +26,6 @@ const sections = [
   { id: "accessibility", label: "Decision 1" },
   { id: "communication", label: "Decision 2" },
   { id: "community", label: "Decision 3" },
-  { id: "impact", label: "Impact" },
   { id: "reflection", label: "Reflection" },
 ];
 
@@ -52,6 +51,15 @@ export default function DentedPuck() {
             { label: "Timeline", value: "Sep 2026 – Present" },
             { label: "Team", value: "2 PMs, 3 designers (incl. me), 10 engineers" },
             { label: "Status", value: "[Launched / launching on …]" },
+          ]}
+        />
+
+        <Impact
+          items={[
+            { value: "200", label: "Active players supported at launch" },
+            { value: "80+", label: "Screens annotated for screen readers, built directly by engineers" },
+            { value: "6", label: "Flows designed from scratch" },
+            { value: "[XX]", label: "Teams supported, and growing" },
           ]}
         />
 
@@ -212,19 +220,8 @@ export default function DentedPuck() {
           />
         </Section>
 
-        <Section id="impact" num="07" name="Impact">
-          <Heading>[One-line summary of impact]</Heading>
-          <Metrics
-            items={[
-              { value: "200", label: "active players supported at launch" },
-              { value: "80+", label: "screens annotated for screen readers across 6 flows" },
-              { value: "4+", label: "sprints refining flows from client feedback" },
-              { value: "[XX]", label: "teams supported, and growing" },
-            ]}
-          />
-        </Section>
 
-        <Section id="reflection" num="08" name="Reflection">
+        <Section id="reflection" num="07" name="Reflection">
           <Lead>
             [Reflection placeholder: 2–3 sentences on what designing for screen
             reader users taught you, for example something you assumed that

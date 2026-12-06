@@ -9,11 +9,11 @@ import {
   Lead,
   Prose,
   MediaFrame,
-  Metrics,
   Rows,
   Insights,
   Feature,
   NextProject,
+  Impact,
 } from "@/components/case/Case";
 import { CaseNav } from "@/components/case/CaseNav";
 
@@ -22,8 +22,7 @@ const img = (file: string) => `https://framerusercontent.com/images/${file}`;
 
 const sections = [
   { id: "context", label: "Context" },
-  { id: "at-a-glance", label: "At a glance" },
-  { id: "impact", label: "Impact" },
+  { id: "what-changed", label: "What changed" },
   { id: "process", label: "Process" },
   { id: "reflection", label: "Reflection" },
 ];
@@ -53,6 +52,15 @@ export default function HTC() {
               label: "Methods",
               value: "Surveys, interviews, usability testing, competitive analysis",
             },
+          ]}
+        />
+
+        <Impact
+          items={[
+            { value: "6+", label: "XR research projects across headsets, platforms and AI wearables" },
+            { value: "1,000+", label: "Users reached through surveys, interviews and usability tests" },
+            { value: "4+", label: "Usability studies on multimodal XR interaction" },
+            { value: "7+", label: "Competitive studies of XR platforms, creator tools and AI devices" },
           ]}
         />
 
@@ -100,20 +108,8 @@ export default function HTC() {
           </Prose>
         </Section>
 
-        <Section id="at-a-glance" num="02" name="At a glance">
-          <Heading>Two years, six projects, more than a thousand users.</Heading>
-          <Metrics
-            items={[
-              { value: "6+", label: "XR research projects across VR headsets, metaverse platforms and AI wearables" },
-              { value: "1,000+", label: "users reached through surveys, interviews and usability tests" },
-              { value: "4+", label: "usability studies on multimodal XR interaction" },
-              { value: "7+", label: "competitive studies of XR platforms, creator tools and AI devices" },
-              { value: "15+", label: "internal events and workshops for knowledge sharing" },
-            ]}
-          />
-        </Section>
 
-        <Section id="impact" num="03" name="Impact">
+        <Section id="what-changed" num="02" name="What changed">
           <Heading>From scattered complaints to evidence teams could act on.</Heading>
           <Feature title="Post-launch feedback became priorities">
             <p>
@@ -159,7 +155,7 @@ export default function HTC() {
           </Feature>
         </Section>
 
-        <Section id="process" num="04" name="Process">
+        <Section id="process" num="03" name="Process">
           <Heading>Research run like a product, not a one-off.</Heading>
           <Prose>
             <p>
@@ -179,7 +175,7 @@ export default function HTC() {
           />
         </Section>
 
-        <Section id="reflection" num="05" name="Reflection">
+        <Section id="reflection" num="04" name="Reflection">
           <Lead>
             [Reflection placeholder: 2–3 sentences on what two years of XR
             research taught you, for example how you got hardware and software
