@@ -188,7 +188,7 @@ export const playground: PlaygroundItem[] = [
     ink: "#18324a",
     ratio: "4 / 3",
     x: 3,
-    y: 8,
+    y: 12,
     w: 30,
   },
   {
@@ -200,7 +200,7 @@ export const playground: PlaygroundItem[] = [
     ink: "#3b2a6b",
     ratio: "3 / 4",
     x: 38,
-    y: 3,
+    y: 6,
     w: 15,
   },
   {
@@ -212,12 +212,12 @@ export const playground: PlaygroundItem[] = [
     ink: "#1f4a2f",
     ratio: "1 / 1",
     x: 59,
-    y: 12,
+    y: 16,
     w: 17,
   },
   // TODO(Tim): replace these two with real side projects.
-  { id: "p6", title: "[Project]", tag: "[Type · year]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", ratio: "1 / 1", x: 42, y: 55, w: 16, placeholder: true },
-  { id: "p7", title: "[Project]", tag: "[Type · year]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", ratio: "3 / 4", x: 82, y: 5, w: 14, placeholder: true },
+  { id: "p6", title: "[Project]", tag: "[Type · year]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", ratio: "1 / 1", x: 42, y: 64, w: 16, placeholder: true },
+  { id: "p7", title: "[Project]", tag: "[Type · year]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", ratio: "3 / 4", x: 82, y: 9, w: 14, placeholder: true },
 ];
 
 // Three albums on repeat, on a shelf. Covers hotlinked from Spotify (i.scdn.co, 640px).
@@ -229,5 +229,5 @@ export const albums: Album[] = [
   { title: "Sweet Boy", artist: "Malcolm Todd", cover: spotify("2c1f34ecc1929fb59908aad1"), tint: "#efe6d6", ink: "#3b2f22" },
 ];
 // Where the two shelves sit (same units as playground items).
-export const albumShelf = { x: 3, y: 66, w: 32 };
-export const coffeeShelf = { x: 66, y: 52, w: 22 };
+export const albumShelf = { x: 3, y: 78, w: 32 };
+export const coffeeShelf = { x: 66, y: 64, w: 22 };
