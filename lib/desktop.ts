@@ -228,5 +228,5 @@ export const albums: Album[] = [
   { title: "Sweet Boy", artist: "Malcolm Todd", tint: "#efe6d6", ink: "#3b2f22" },
 ];
 // Where the two shelves sit (same units as playground items).
-export const albumShelf = { x: 4, y: 72, w: 26 };
-export const coffeeShelf = { x: 78, y: 4, w: 19 };
+export const albumShelf = { x: 3, y: 66, w: 30 };
+export const coffeeShelf = { x: 79, y: 3, w: 21 };
