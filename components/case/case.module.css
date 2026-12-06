@@ -5,7 +5,7 @@
 .page {
   position: relative;
   z-index: 2;
-  padding-top: 9rem;
+  padding-top: clamp(3rem, 8vh, 5rem);
 }
 
 /* Reading column */

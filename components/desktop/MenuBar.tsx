@@ -44,7 +44,9 @@ function Clock() {
   return <span suppressHydrationWarning>{now}</span>;
 }
 
-export function MenuBar({ onFocusWindow }: { onFocusWindow: (id: string) => void }) {
+// On the desktop home page, onFocusWindow raises a case-study window. On other
+// pages (case studies) it is omitted and the Window menu navigates instead.
+export function MenuBar({ onFocusWindow }: { onFocusWindow?: (id: string) => void }) {
   const [open, setOpen] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -55,6 +57,7 @@ export function MenuBar({ onFocusWindow }: { onFocusWindow: (id: string) => void
   };
 
   const showWindow = (id: string) => {
+    if (!onFocusWindow) return;
     onFocusWindow(id);
     document.getElementById(`${id}-title`)?.closest("article")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   };
@@ -79,7 +82,7 @@ export function MenuBar({ onFocusWindow }: { onFocusWindow: (id: string) => void
       items: [
         { kind: "item", label: "About Tim", href: "/#about", disabled: true },
         { kind: "sep" },
-        { kind: "item", label: "Replay Intro", onSelect: () => { sessionStorage.removeItem("tt-intro-seen"); location.reload(); } },
+        { kind: "item", label: "Replay Intro", onSelect: () => { sessionStorage.removeItem("tt-intro-seen"); if (onFocusWindow) location.reload(); else location.href = "/"; } },
       ],
     },
     {
@@ -114,7 +117,18 @@ export function MenuBar({ onFocusWindow }: { onFocusWindow: (id: string) => void
       id: "window",
       label: "Window",
       aria: "Window menu",
-      items: caseStudies.map<Item>((c) => ({ kind: "item", label: c.file, onSelect: () => showWindow(c.id) })),
+      items: onFocusWindow
+        ? caseStudies.map<Item>((c) => ({ kind: "item", label: c.file, onSelect: () => showWindow(c.id) }))
+        : [
+            { kind: "item", label: "Desktop", shortcut: "⌘D", href: "/" },
+            { kind: "sep" },
+            ...caseStudies.map<Item>((c) => ({
+              kind: "item",
+              label: c.file,
+              href: c.href ?? undefined,
+              disabled: !c.href,
+            })),
+          ],
     },
     {
       id: "help",
