@@ -110,12 +110,12 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(6, minmax(0, 1fr));
   grid-template-areas:
-    "htc taipei p6"
-    "htc taipei p6"
-    "htc meanwhile p6"
-    "blossom meanwhile p7"
-    "blossom lauguguei p7"
-    "blossom lauguguei p7";
+    "taipei lauguguei p6"
+    "taipei lauguguei p6"
+    "taipei p8 p6"
+    "meanwhile p8 p7"
+    "meanwhile p9 p7"
+    "meanwhile p9 p7";
   gap: 32px;
 }
 .stageWrap[data-view="cases"] .bento,
@@ -308,11 +308,10 @@
     grid-template-rows: none;
     grid-auto-rows: 170px;
     grid-template-areas:
-      "htc htc"
-      "blossom taipei"
-      "blossom meanwhile"
-      "lauguguei p6"
-      "p7 p7";
+      "taipei taipei"
+      "meanwhile lauguguei"
+      "p6 p7"
+      "p8 p9";
     gap: 18px;
   }
   .stageWrap[data-view="cases"] .bento,

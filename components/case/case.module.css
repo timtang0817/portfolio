@@ -241,17 +241,15 @@
   max-width: 60ch;
 }
 
-/* Full-bleed media breaks out of the reading column.
-   margin-left calc keeps it aligned to the viewport with no transform,
-   so it never adds phantom horizontal scroll width. */
+/* "Bleed" media used to break out of the reading column, but wide images ran
+   under the side menu. It now matches the text column width. */
 .bleed {
-  width: 100vw;
-  max-width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: 100%;
+  max-width: 60rem;
+  margin-inline: auto;
   padding-inline: var(--page-x);
 }
-.bleed .mediaFrame { max-width: 90rem; margin-inline: auto; }
-.bleed .caption { max-width: 90rem; margin-inline: auto; }
+.col .bleed { padding-inline: 0; }
 
 /* ---------- Media pair (side by side) ---------- */
 .pair {

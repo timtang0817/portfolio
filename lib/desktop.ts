@@ -84,6 +84,9 @@ export type CaseStudy = {
   accentInk: string;
 };
 
+// Tim's images hosted on his Framer site
+const framer = (file: string) => `https://framerusercontent.com/images/${file}?scale-down-to=1024`;
+
 // First item is the featured (large) window.
 export const caseStudies: CaseStudy[] = [
   {
@@ -115,30 +118,32 @@ export const caseStudies: CaseStudy[] = [
     accentInk: "#FFFFFF",
   },
   {
-    id: "pff",
-    file: "PFF.case",
+    id: "htc",
+    file: "HTC.case",
     index: "03",
-    title: "PFF",
-    kicker: "[Type]",
-    headline: "[One-line problem → outcome]",
-    summary: "[One sentence on what changed]",
-    meta: ["[Role]"],
-    href: null,
-    accent: "#E9E6F2",
-    accentInk: "#3B3561",
+    title: "HTC Creative Labs",
+    kicker: "XR research · 2 years",
+    headline: "How people really use VR headsets, XR platforms and AI wearables",
+    summary: "6+ research projects, 1,000+ users, turned into product decisions across software, UX and hardware.",
+    meta: ["UX Researcher", "Jul 2023 – Jun 2025"],
+    href: "/htc",
+    cover: framer("ONJ6RCs1kzmpC305mfGmVcDGWAY.jpg"),
+    accent: "#1b2440",
+    accentInk: "#FFFFFF",
   },
   {
-    id: "find-me",
-    file: "FindMe.case",
+    id: "blossom",
+    file: "Blossom.case",
     index: "04",
-    title: "FindMe",
-    kicker: "Internship · Design system",
-    headline: "A business card that makes its first impression in 3 seconds",
-    summary: "Pulled the card above the fold and turned onboarding into a scalable design system.",
-    meta: ["Product Design", "2026"],
-    href: "/find-me",
-    accent: "#DCEBF5",
-    accentInk: "#1F4E6E",
+    title: "Blossom",
+    kicker: "Interactive installation · CSCW 2022",
+    headline: "A flower pot that wilts as stress builds and blooms when you rest",
+    summary: "An Arduino prototype that turns heart-rate signals into a flower remote workers can see and touch.",
+    meta: ["Lead Designer", "Jul – Nov 2022"],
+    href: "/blossom",
+    cover: framer("3M43xO7JNDGvd7CQizp193zAcw.jpg"),
+    accent: "#f3e6e1",
+    accentInk: "#5a2e22",
   },
 ];
 
@@ -165,29 +170,8 @@ export type PlaygroundItem = {
   placeholder?: boolean;
 };
 
-const framer = (file: string) => `https://framerusercontent.com/images/${file}?scale-down-to=1024`;
 
 export const playground: PlaygroundItem[] = [
-  {
-    id: "htc",
-    title: "HTC Creative Labs",
-    tag: "XR research",
-    line: "Two years researching how people really use VR headsets, XR platforms and AI wearables.",
-    image: framer("U2Pvi9UobnCf4iHbsNB1uz5JwU.png"),
-    tint: "#1b2440",
-    ink: "#fff",
-    area: "htc",
-  },
-  {
-    id: "blossom",
-    title: "Blossom",
-    tag: "Interactive installation",
-    line: "A flower pot that wilts as stress builds and blooms again when you rest. Shown as a CSCW 2022 poster.",
-    image: framer("3M43xO7JNDGvd7CQizp193zAcw.jpg"),
-    tint: "#f3e6e1",
-    ink: "#5a2e22",
-    area: "blossom",
-  },
   {
     id: "travel-taipei",
     title: "Travel Taipei",
@@ -217,7 +201,9 @@ export const playground: PlaygroundItem[] = [
     ink: "#1f4a2f",
     area: "lauguguei",
   },
-  // TODO(Tim): replace these two with real side projects.
+  // TODO(Tim): replace these four with real side projects.
   { id: "p6", title: "[Project]", tag: "[Type]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", area: "p6", placeholder: true },
+  { id: "p8", title: "[Project]", tag: "[Type]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", area: "p8", placeholder: true },
+  { id: "p9", title: "[Project]", tag: "[Type]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", area: "p9", placeholder: true },
   { id: "p7", title: "[Project]", tag: "[Type]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", area: "p7", placeholder: true },
 ];
