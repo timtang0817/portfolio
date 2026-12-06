@@ -99,7 +99,7 @@ export const caseStudies: CaseStudy[] = [
     summary:
       "6 flows and 80+ screens, each annotated with screen reader tags and reading order that engineers built from directly.",
     meta: ["UX Designer", "Sep 2026 – Present", "2 PMs · 3 designers · 10 engineers"],
-    href: null,
+    href: "/dented-puck",
     accent: "#111111",
     accentInk: "#FFD101",
   },
