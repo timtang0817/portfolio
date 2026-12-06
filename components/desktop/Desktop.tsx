@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useDragControls, useMotionValue, useReducedMotion } from "framer-motion";
-import { caseStudies, playground, type CaseStudy, type PlaygroundItem } from "@/lib/desktop";
+import { albums, albumShelf, caseStudies, coffeeShelf, playground, type CaseStudy, type PlaygroundItem } from "@/lib/desktop";
 import { Dock } from "./Dock";
 import { Intro } from "./Intro";
 import { MenuBar } from "./MenuBar";
@@ -184,56 +184,158 @@ function CaseWindow({
   );
 }
 
-function PlaygroundTile({
-  item,
+type Spot = { x: number; y: number; w: number };
+const spot = (p: Spot) =>
+  ({ "--x": `${p.x}%`, "--y": `${p.y}%`, "--w": `${p.w}%` }) as React.CSSProperties;
+
+// A piece on the Playground wall that flies in and out of the Playground folder.
+function WallPiece({
   order,
   ready,
   shown,
   folder,
   lead,
+  pos,
+  className,
+  label,
+  children,
 }: {
-  item: PlaygroundItem;
   order: number;
   ready: boolean;
   shown: boolean;
   folder: FolderRef;
   lead: number;
+  pos: Spot;
+  className?: string;
+  label?: string;
+  children: React.ReactNode;
 }) {
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const { x, y, scale, opacity } = useFolderFly(ref, folder, shown, ready, order, lead);
   return (
-    <motion.article
+    <motion.div
       ref={ref}
-      className={`${styles.tile} ${item.placeholder ? styles.tilePlaceholder : ""}`}
-      style={{ gridArea: item.area, x, y, scale, opacity, background: item.tint, color: item.ink }}
+      className={`${styles.piece} ${className ?? ""}`}
+      style={{ ...spot(pos), x, y, scale, opacity }}
+      role={label ? "group" : undefined}
+      aria-label={label}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+function FramedWork({ item }: { item: PlaygroundItem }) {
+  return (
+    <figure
+      className={`${styles.framed} ${item.placeholder ? styles.framedEmpty : ""}`}
       tabIndex={0}
       aria-labelledby={`pg-${item.id}`}
       aria-describedby={`pg-${item.id}-line`}
     >
-      {item.image ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={item.image}
-          alt=""
-          className={styles.tileImg}
-          style={item.imagePosition ? { objectPosition: item.imagePosition } : undefined}
-          loading="lazy"
-        />
-      ) : (
-        <span className={styles.tileMark} aria-hidden="true">
+      <div className={styles.frame}>
+        <div className={styles.art} style={{ aspectRatio: item.ratio, background: item.tint, color: item.ink }}>
+          {item.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={item.image}
+              alt=""
+              className={styles.artImg}
+              style={item.imagePosition ? { objectPosition: item.imagePosition } : undefined}
+              loading="lazy"
+            />
+          ) : (
+            <span className={styles.artMark} aria-hidden="true">
+              {item.title}
+            </span>
+          )}
+        </div>
+      </div>
+      <figcaption className={styles.plaque}>
+        <span id={`pg-${item.id}`} className={styles.plaqueTitle}>
           {item.title}
         </span>
-      )}
-      <div className={styles.tileCaption}>
-        <p className={styles.tileTag}>{item.tag}</p>
-        <h3 id={`pg-${item.id}`} className={styles.tileTitle}>
-          {item.title}
-        </h3>
-        <p id={`pg-${item.id}-line`} className={styles.tileLine}>
+        <span className={styles.plaqueMeta}>{item.tag}</span>
+        <span id={`pg-${item.id}-line`} className={styles.plaqueLine}>
           {item.line}
-        </p>
-      </div>
-    </motion.article>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+function Shelf() {
+  return <div className={styles.shelf} aria-hidden="true" />;
+}
+
+function AlbumShelf() {
+  return (
+    <>
+      <ul className={styles.albums}>
+        {albums.map((al, i) => (
+          <li key={i} className={styles.album} style={{ background: al.tint, color: al.ink }} tabIndex={0}>
+            {al.cover ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={al.cover} alt="" className={styles.artImg} />
+            ) : (
+              <span className={styles.albumMark} aria-hidden="true">
+                <span>{al.artist}</span>
+                <span>{al.title}</span>
+              </span>
+            )}
+            <span className={styles.albumTip}>
+              <strong>{al.title}</strong> {al.artist}
+            </span>
+            <span className={styles.srOnly}>
+              {al.title} by {al.artist}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <Shelf />
+    </>
+  );
+}
+
+// A small espresso machine and cup, drawn in SVG.
+function CoffeeMachine() {
+  return (
+    <>
+      <svg viewBox="0 0 200 150" className={styles.coffee} aria-hidden="true">
+        <defs>
+          <linearGradient id="cm-body" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#d9d7d2" />
+            <stop offset=".45" stopColor="#f4f3f0" />
+            <stop offset="1" stopColor="#c9c6c0" />
+          </linearGradient>
+          <linearGradient id="cm-dark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#3a3a3a" />
+            <stop offset="1" stopColor="#1c1c1c" />
+          </linearGradient>
+        </defs>
+        {/* body */}
+        <rect x="34" y="8" width="118" height="134" rx="14" fill="url(#cm-body)" />
+        <rect x="34" y="8" width="118" height="30" rx="14" fill="#e9e7e2" />
+        <rect x="34" y="30" width="118" height="2" fill="rgba(0,0,0,.06)" />
+        {/* dial + buttons */}
+        <circle cx="93" cy="56" r="13" fill="#fafafa" stroke="#bdbab4" />
+        <line x1="93" y1="56" x2="100" y2="50" stroke="#2a2a2a" strokeWidth="2" strokeLinecap="round" />
+        <circle cx="62" cy="56" r="5" fill="#e4572e" />
+        <circle cx="124" cy="56" r="5" fill="#3a3a3a" />
+        {/* group head + portafilter */}
+        <rect x="74" y="76" width="38" height="12" rx="3" fill="url(#cm-dark)" />
+        <rect x="80" y="88" width="26" height="7" rx="2" fill="#2a2a2a" />
+        <rect x="104" y="89" width="46" height="5" rx="2.5" fill="#1f1f1f" />
+        {/* drip tray */}
+        <rect x="58" y="128" width="70" height="8" rx="3" fill="#2a2a2a" />
+        {/* cup */}
+        <path d="M80 108h26v10a8 8 0 0 1-8 8h-10a8 8 0 0 1-8-8z" fill="#fafafa" stroke="#cfcac2" />
+        <path d="M106 111h4a4 4 0 0 1 0 8h-4" fill="none" stroke="#cfcac2" strokeWidth="2" />
+        {/* steam */}
+        <path d="M89 104c-3-4 3-6 0-10M97 104c-3-4 3-6 0-10" fill="none" stroke="rgba(255,255,255,.9)" strokeWidth="1.6" strokeLinecap="round" className={styles.steam} />
+      </svg>
+      <Shelf />
+    </>
   );
 }
 
@@ -379,22 +481,48 @@ export function Desktop() {
             ))}
           </div>
           <section
-            className={styles.bento}
+            className={styles.gallery}
             inert={view !== "playground"}
             aria-hidden={view !== "playground"}
             aria-label="Playground"
           >
             {playground.map((item, i) => (
-              <PlaygroundTile
+              <WallPiece
                 key={item.id}
-                item={item}
                 order={i}
                 ready={ready}
                 shown={view === "playground"}
                 folder={playFolder}
                 lead={lead}
-              />
+                pos={item}
+              >
+                <FramedWork item={item} />
+              </WallPiece>
             ))}
+            <WallPiece
+              order={playground.length}
+              ready={ready}
+              shown={view === "playground"}
+              folder={playFolder}
+              lead={lead}
+              pos={albumShelf}
+              className={styles.shelfPiece}
+              label="Albums on repeat"
+            >
+              <AlbumShelf />
+            </WallPiece>
+            <WallPiece
+              order={playground.length + 1}
+              ready={ready}
+              shown={view === "playground"}
+              folder={playFolder}
+              lead={lead}
+              pos={coffeeShelf}
+              className={styles.shelfPiece}
+              label="Coffee machine"
+            >
+              <CoffeeMachine />
+            </WallPiece>
           </section>
         </div>
       </main>

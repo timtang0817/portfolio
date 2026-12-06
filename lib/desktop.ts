@@ -161,17 +161,21 @@ export const intro = {
 export type PlaygroundItem = {
   id: string;
   title: string;
-  tag: string; // short label, e.g. "XR research"
+  tag: string; // shown under the frame, e.g. "Game design · Unity"
   line: string; // one sentence shown on hover
   image?: string;
   imagePosition?: string; // CSS object-position
-  tint: string; // background when there is no image
+  tint: string; // artwork background when there is no image
   ink: string;
-  area: string;
+  ratio: string; // artwork aspect ratio, e.g. "4 / 3"
+  // Position on the wall, in % of the gallery (which is 1000 x 650 units).
+  x: number;
+  y: number;
+  w: number;
   placeholder?: boolean;
 };
 
-
+// Framed pieces hung on the Playground wall.
 export const playground: PlaygroundItem[] = [
   {
     id: "travel-taipei",
@@ -179,32 +183,50 @@ export const playground: PlaygroundItem[] = [
     tag: "Redesign · WIP",
     line: "A tourism site redesign that makes visitor information clearer and easier to navigate.",
     image: framer("CRzsGSphGIf8tZ8XhViHK0ui8.png"),
-    imagePosition: "38% 50%",
+    imagePosition: "30% 50%",
     tint: "#e6eef4",
     ink: "#18324a",
-    area: "taipei",
+    ratio: "4 / 3",
+    x: 2,
+    y: 9,
+    w: 28,
   },
   {
     id: "meanwhile",
     title: "Meanwhile",
-    tag: "Hackathon",
+    tag: "Design hackathon · Honorable Mention",
     line: "Honorable Mention at the SVSD Design Hackathon.",
     tint: "#E8E1F5",
     ink: "#3b2a6b",
-    area: "meanwhile",
+    ratio: "3 / 4",
+    x: 35,
+    y: 2,
+    w: 15,
   },
   {
     id: "lauguguei",
     title: "Lauguguei",
-    tag: "Game design",
+    tag: "Game design · Unity",
     line: "A game I designed and built in Unity.",
     tint: "#DDEFE3",
     ink: "#1f4a2f",
-    area: "lauguguei",
+    ratio: "1 / 1",
+    x: 56,
+    y: 14,
+    w: 19,
   },
-  // TODO(Tim): replace these four with real side projects.
-  { id: "p6", title: "[Project]", tag: "[Type]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", area: "p6", placeholder: true },
-  { id: "p8", title: "[Project]", tag: "[Type]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", area: "p8", placeholder: true },
-  { id: "p9", title: "[Project]", tag: "[Type]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", area: "p9", placeholder: true },
-  { id: "p7", title: "[Project]", tag: "[Type]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", area: "p7", placeholder: true },
+  // TODO(Tim): replace these two with real side projects.
+  { id: "p6", title: "[Project]", tag: "[Type · year]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", ratio: "1 / 1", x: 35, y: 53, w: 16, placeholder: true },
+  { id: "p7", title: "[Project]", tag: "[Type · year]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", ratio: "3 / 4", x: 82, y: 42, w: 14, placeholder: true },
 ];
+
+// Three albums on repeat, on a shelf. TODO(Tim): add cover images (cover: "/albums/…").
+export type Album = { title: string; artist: string; cover?: string; tint: string; ink: string };
+export const albums: Album[] = [
+  { title: "Power Andre 99", artist: "Silica Gel", tint: "#1f1f22", ink: "#f2f2f2" },
+  { title: "Blue Valentine", artist: "NMIXX", tint: "#bcd3ea", ink: "#1d3557" },
+  { title: "Sweet Boy", artist: "Malcolm Todd", tint: "#efe6d6", ink: "#3b2f22" },
+];
+// Where the two shelves sit (same units as playground items).
+export const albumShelf = { x: 4, y: 72, w: 26 };
+export const coffeeShelf = { x: 78, y: 4, w: 19 };
