@@ -149,3 +149,75 @@ export const intro = {
   slogan:
     "A product designer who turns research into accessible, human-centered products that make everyday life a little easier.",
 };
+
+// Playground: smaller side projects, shown as a bento grid that flies out of
+// the "Playground" desktop folder. `area` places the tile in the grid.
+export type PlaygroundItem = {
+  id: string;
+  title: string;
+  tag: string; // short label, e.g. "XR research"
+  line: string; // one sentence shown on hover
+  image?: string;
+  imagePosition?: string; // CSS object-position
+  tint: string; // background when there is no image
+  ink: string;
+  area: string;
+  placeholder?: boolean;
+};
+
+const framer = (file: string) => `https://framerusercontent.com/images/${file}?scale-down-to=1024`;
+
+export const playground: PlaygroundItem[] = [
+  {
+    id: "htc",
+    title: "HTC Creative Labs",
+    tag: "XR research",
+    line: "Two years researching how people really use VR headsets, XR platforms and AI wearables.",
+    image: framer("U2Pvi9UobnCf4iHbsNB1uz5JwU.png"),
+    tint: "#1b2440",
+    ink: "#fff",
+    area: "htc",
+  },
+  {
+    id: "blossom",
+    title: "Blossom",
+    tag: "Interactive installation",
+    line: "A flower pot that wilts as stress builds and blooms again when you rest. Shown as a CSCW 2022 poster.",
+    image: framer("3M43xO7JNDGvd7CQizp193zAcw.jpg"),
+    tint: "#f3e6e1",
+    ink: "#5a2e22",
+    area: "blossom",
+  },
+  {
+    id: "travel-taipei",
+    title: "Travel Taipei",
+    tag: "Redesign · WIP",
+    line: "A tourism site redesign that makes visitor information clearer and easier to navigate.",
+    image: framer("CRzsGSphGIf8tZ8XhViHK0ui8.png"),
+    tint: "#e6eef4",
+    ink: "#18324a",
+    area: "taipei",
+  },
+  {
+    id: "meanwhile",
+    title: "Meanwhile",
+    tag: "Hackathon",
+    line: "Honorable Mention at the SVSD Design Hackathon.",
+    tint: "#E8E1F5",
+    ink: "#3b2a6b",
+    area: "meanwhile",
+  },
+  {
+    id: "lauguguei",
+    title: "Lauguguei",
+    tag: "Game design",
+    line: "A game I designed and built in Unity.",
+    tint: "#DDEFE3",
+    ink: "#1f4a2f",
+    area: "lauguguei",
+  },
+  // TODO(Tim): replace these three with real side projects.
+  { id: "p6", title: "[Project]", tag: "[Type]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", area: "p6", placeholder: true },
+  { id: "p7", title: "[Project]", tag: "[Type]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", area: "p7", placeholder: true },
+  { id: "p8", title: "[Project]", tag: "[Type]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", area: "p8", placeholder: true },
+];
