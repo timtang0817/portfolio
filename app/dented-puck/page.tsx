@@ -56,8 +56,9 @@ export default function DentedPuck() {
         />
 
         <MediaFrame
-          label="Hero: the Home screen and an event screen side by side, high resolution"
-          ratio="16 / 9"
+          src="/dented-puck/hero.png"
+          label="Home, Event Details and team chat screens in the high-contrast black and yellow app"
+          caption="Home, an event, and team chat: high contrast, large targets, one clear action per screen."
           bleed
         />
 
@@ -90,9 +91,9 @@ export default function DentedPuck() {
           <Heading>A hockey community that had outgrown its group chats.</Heading>
           <Prose>
             <p>
-              Dented Puck is a hockey community for players who are visually
-              impaired. [One or two sentences on who Dented Puck is: a
-              nonprofit, a league, how many teams, where.]
+              The Dented Puck Foundation runs hockey for players who are
+              visually impaired. [One or two sentences more: how many teams,
+              where, who plays.]
             </p>
             <p>
               As the community grew, coaches and players were coordinating
@@ -155,14 +156,9 @@ export default function DentedPuck() {
             </p>
           </Feature>
           <MediaFrame
-            src="/dented-puck/screens.png"
-            label="Find a team and Event Details screens in the high-contrast black and yellow palette"
-            caption="Find a team and Event Details: high contrast, large targets, one clear action per screen."
-            narrow
-          />
-          <MediaFrame
-            label="An annotated screen: screen reader labels, reading order numbers and touch target sizes"
-            caption="[Caption: what an engineer sees in the annotation.]"
+            src="/dented-puck/annotation.png"
+            label="Find a team screen annotated with numbered reading order, screen reader labels and roles, and live region announcements for iOS and Android"
+            caption="Find a team, annotated: reading order, label and role for each element, and how the result count is announced on iOS and Android."
           />
           <Feature title="Why">
             <p>
@@ -187,8 +183,10 @@ export default function DentedPuck() {
             </p>
           </Feature>
           <MediaFrame
-            label="Chat and announcement screens"
-            caption="[Caption]"
+            src="/dented-puck/communication.png"
+            label="Team chat channel with a coach message, and an event RSVP set to Going with a note from the coach"
+            caption="Team chat with coach badges, and RSVP with a note from the coach in the same place."
+            narrow
           />
           <Feature title="Trade-off">
             <p>
@@ -207,8 +205,10 @@ export default function DentedPuck() {
             </p>
           </Feature>
           <MediaFrame
-            label="Discover teams and events nearby, and the Follow button"
-            caption="[Caption]"
+            src="/dented-puck/community.png"
+            label="Discover tab with upcoming events and teams nearby, and the Find a team list"
+            caption="Discover events and teams nearby, or search for a team by name or city."
+            narrow
           />
         </Section>
 
