@@ -194,6 +194,7 @@ export const playground: PlaygroundItem[] = [
     tag: "Redesign · WIP",
     line: "A tourism site redesign that makes visitor information clearer and easier to navigate.",
     image: framer("CRzsGSphGIf8tZ8XhViHK0ui8.png"),
+    imagePosition: "38% 50%",
     tint: "#e6eef4",
     ink: "#18324a",
     area: "taipei",
