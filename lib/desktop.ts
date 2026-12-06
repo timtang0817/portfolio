@@ -187,9 +187,9 @@ export const playground: PlaygroundItem[] = [
     tint: "#e6eef4",
     ink: "#18324a",
     ratio: "4 / 3",
-    x: 2,
-    y: 9,
-    w: 28,
+    x: 3,
+    y: 8,
+    w: 30,
   },
   {
     id: "meanwhile",
@@ -199,8 +199,8 @@ export const playground: PlaygroundItem[] = [
     tint: "#E8E1F5",
     ink: "#3b2a6b",
     ratio: "3 / 4",
-    x: 35,
-    y: 2,
+    x: 38,
+    y: 3,
     w: 15,
   },
   {
@@ -211,22 +211,23 @@ export const playground: PlaygroundItem[] = [
     tint: "#DDEFE3",
     ink: "#1f4a2f",
     ratio: "1 / 1",
-    x: 56,
-    y: 14,
-    w: 19,
+    x: 59,
+    y: 12,
+    w: 17,
   },
   // TODO(Tim): replace these two with real side projects.
-  { id: "p6", title: "[Project]", tag: "[Type · year]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", ratio: "1 / 1", x: 35, y: 53, w: 16, placeholder: true },
-  { id: "p7", title: "[Project]", tag: "[Type · year]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", ratio: "3 / 4", x: 82, y: 42, w: 14, placeholder: true },
+  { id: "p6", title: "[Project]", tag: "[Type · year]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", ratio: "1 / 1", x: 42, y: 55, w: 16, placeholder: true },
+  { id: "p7", title: "[Project]", tag: "[Type · year]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", ratio: "3 / 4", x: 82, y: 5, w: 14, placeholder: true },
 ];
 
-// Three albums on repeat, on a shelf. TODO(Tim): add cover images (cover: "/albums/…").
+// Three albums on repeat, on a shelf. Covers hotlinked from Spotify (i.scdn.co, 640px).
+const spotify = (id: string) => `https://i.scdn.co/image/ab67616d0000b273${id}`;
 export type Album = { title: string; artist: string; cover?: string; tint: string; ink: string };
 export const albums: Album[] = [
-  { title: "Power Andre 99", artist: "Silica Gel", tint: "#1f1f22", ink: "#f2f2f2" },
-  { title: "Blue Valentine", artist: "NMIXX", tint: "#bcd3ea", ink: "#1d3557" },
-  { title: "Sweet Boy", artist: "Malcolm Todd", tint: "#efe6d6", ink: "#3b2f22" },
+  { title: "Power Andre 99", artist: "Silica Gel", cover: spotify("c0e82bd1db784c147b8cbe31"), tint: "#1f1f22", ink: "#f2f2f2" },
+  { title: "Blue Valentine", artist: "NMIXX", cover: spotify("ee26bd5ae483fc54e6ef9e74"), tint: "#bcd3ea", ink: "#1d3557" },
+  { title: "Sweet Boy", artist: "Malcolm Todd", cover: spotify("2c1f34ecc1929fb59908aad1"), tint: "#efe6d6", ink: "#3b2f22" },
 ];
 // Where the two shelves sit (same units as playground items).
-export const albumShelf = { x: 3, y: 66, w: 30 };
-export const coffeeShelf = { x: 79, y: 3, w: 21 };
+export const albumShelf = { x: 3, y: 66, w: 32 };
+export const coffeeShelf = { x: 66, y: 52, w: 22 };

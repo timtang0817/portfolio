@@ -103,9 +103,11 @@
 .gallery {
   position: absolute;
   left: 0;
-  top: 0;
-  width: min(100%, calc(max(480px, 100dvh - 178px) * 1.54));
-  aspect-ratio: 1000 / 650;
+  /* wider than the case grid (runs up to the folder column) and centred in the free height */
+  --gh: max(480px, 100dvh - 178px);
+  width: min(calc(100vw - 32px - 170px), calc(var(--gh) * 1.6));
+  aspect-ratio: 1000 / 625;
+  top: max(0px, calc((var(--gh) - min(calc(100vw - 32px - 170px), calc(var(--gh) * 1.6)) / 1.6) / 2 + 12px));
 }
 .gallery::before {
   /* warm light falling across the wall */
