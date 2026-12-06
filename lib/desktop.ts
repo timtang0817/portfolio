@@ -217,8 +217,7 @@ export const playground: PlaygroundItem[] = [
     ink: "#1f4a2f",
     area: "lauguguei",
   },
-  // TODO(Tim): replace these three with real side projects.
+  // TODO(Tim): replace these two with real side projects.
   { id: "p6", title: "[Project]", tag: "[Type]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", area: "p6", placeholder: true },
   { id: "p7", title: "[Project]", tag: "[Type]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", area: "p7", placeholder: true },
-  { id: "p8", title: "[Project]", tag: "[Type]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", area: "p8", placeholder: true },
 ];

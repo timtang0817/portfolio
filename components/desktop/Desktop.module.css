@@ -99,17 +99,24 @@
 .folder:hover:not(.folderActive) .folderIcon { background: rgba(0, 0, 0, 0.05); }
 
 /* ---------- playground bento ---------- */
+/* three columns holding 2, 3 and 2 tiles */
 .bento {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: min(100%, 860px);
+  height: min(100%, 580px);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
   grid-template-areas:
-    "htc htc blossom taipei"
-    "htc htc blossom meanwhile"
-    "lauguguei p6 p7 p8";
-  gap: 18px;
+    "htc taipei p6"
+    "htc taipei p6"
+    "htc meanwhile p6"
+    "blossom meanwhile p7"
+    "blossom lauguguei p7"
+    "blossom lauguguei p7";
+  gap: 32px;
 }
 .stageWrap[data-view="cases"] .bento,
 .stageWrap[data-view="playground"] .stage { pointer-events: none; }
@@ -305,8 +312,8 @@
       "blossom taipei"
       "blossom meanwhile"
       "lauguguei p6"
-      "p7 p8";
-    gap: 14px;
+      "p7 p7";
+    gap: 18px;
   }
   .stageWrap[data-view="cases"] .bento,
   .stageWrap[data-view="playground"] .stage { display: none; }
