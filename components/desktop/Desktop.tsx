@@ -624,18 +624,6 @@ export function Desktop() {
               shown={view === "playground"}
               folder={playFolder}
               lead={lead}
-              pos={albumShelf}
-              className={styles.shelfPiece}
-              label="Albums on repeat"
-            >
-              <AlbumShelf />
-            </WallPiece>
-            <WallPiece
-              order={playground.length + 1}
-              ready={ready}
-              shown={view === "playground"}
-              folder={playFolder}
-              lead={lead}
               pos={coffeeShelf}
               className={styles.shelfPiece}
               label="Coffee machine"
@@ -673,6 +661,18 @@ export function Desktop() {
                 <Polaroid shot={shot} />
               </WallPiece>
             ))}
+            <WallPiece
+              order={snapshots.length + 1}
+              ready={ready}
+              shown={view === "about"}
+              folder={aboutFolder}
+              lead={lead}
+              pos={albumShelf}
+              className={styles.shelfPiece}
+              label="Albums on repeat"
+            >
+              <AlbumShelf />
+            </WallPiece>
           </section>
         </div>
       </main>

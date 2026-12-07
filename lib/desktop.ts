@@ -240,7 +240,7 @@ export const albums: Album[] = [
   { title: "Sweet Boy", artist: "Malcolm Todd", cover: spotify("2c1f34ecc1929fb59908aad1"), tint: "#efe6d6", ink: "#3b2f22" },
 ];
 // Where the two shelves sit (same units as playground items).
-export const albumShelf = { x: 3, y: 78, w: 32 };
+export const albumShelf = { x: 3, y: 83, w: 27 };
 export const coffeeShelf = { x: 66, y: 64, w: 22 };
 
 // About Me: opens from the third desktop folder.
@@ -270,4 +270,4 @@ export const snapshots: Snapshot[] = [
   { id: "travel", caption: "Travel", note: "Fjaðrárgljúfur canyon, Iceland.", image: "/about/travel.jpg", tint: "#dbe5ec", x: 68.5, y: 46, w: 15.5, tilt: -3 },
   { id: "cooking", caption: "Cooking", note: "Homemade chicken paitan ramen!", image: "/about/cooking.jpg", tint: "#efe1dc", x: 84.5, y: 51, w: 15, tilt: 2 },
 ];
-export const aboutCard = { x: 2, y: 5, w: 47 };
+export const aboutCard = { x: 2, y: 1, w: 47 };
