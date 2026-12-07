@@ -435,6 +435,14 @@ export function Desktop() {
 
   return (
     <div className={styles.screen}>
+      {/* Wallpaper: plaster wall, afternoon sun through blinds, film grain */}
+      <div className={styles.wall} aria-hidden="true">
+        <div className={styles.sun} />
+        <div className={styles.grain} />
+      </div>
+      <div className={styles.blinds} aria-hidden="true">
+        <div className={styles.slats} />
+      </div>
       <Intro onDone={() => setReady(true)} />
       <MenuBar
         onFocusWindow={(id) => {
