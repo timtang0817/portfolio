@@ -6,6 +6,7 @@ import { about, aboutCard, albums, albumShelf, caseStudies, coffeeShelf, playgro
 import { Dock } from "./Dock";
 import { Intro } from "./Intro";
 import { MenuBar } from "./MenuBar";
+import { PixelCat } from "./PixelCat";
 import styles from "./Desktop.module.css";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -768,6 +769,7 @@ export function Desktop() {
             >
               <AlbumShelf />
             </WallPiece>
+            <PixelCat active={ready && view === "about"} />
           </section>
         </div>
       </main>

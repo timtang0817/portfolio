@@ -471,8 +471,8 @@
 .aboutBody {
   display: grid;
   grid-template-columns: 40% 1fr;
-  gap: clamp(14px, 2.2cqw, 26px);
-  padding: clamp(14px, 2.2cqw, 26px);
+  gap: 2cqw;
+  padding: 2cqw;
 }
 .aboutPhoto {
   width: 100%;
@@ -481,7 +481,7 @@
   border-radius: 8px;
   display: block;
 }
-.aboutText { display: flex; flex-direction: column; gap: 0.6em; font-size: clamp(12px, 1.35cqw, 15px); line-height: 1.5; color: #3a3a3c; }
+.aboutText { display: flex; flex-direction: column; gap: 0.6em; font-size: 1.15cqw; line-height: 1.5; color: #3a3a3c; }
 .aboutRole { margin: 0; font-size: 0.78em; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: #8a857d; }
 .aboutName { margin: 0 0 0.2em; font-size: 2em; line-height: 1.1; letter-spacing: -0.02em; color: #1d1d1f; }
 .aboutIntro { margin: 0; }
@@ -491,9 +491,9 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin: 0;
-  padding-top: clamp(10px, 1.6cqw, 18px);
+  padding-top: 1.6cqw;
   border-top: 1px solid rgba(0, 0, 0, 0.08);
-  font-size: clamp(11px, 1.15cqw, 13.5px);
+  font-size: 1cqw;
 }
 .aboutFacts dt { color: #8a857d; font-size: 0.85em; margin-bottom: 2px; }
 .aboutFacts dd { margin: 0; color: #1d1d1f; font-weight: 550; }
@@ -583,3 +583,27 @@
 .editButtons button { font: inherit; font-weight: 600; padding: 5px 12px; border-radius: 6px; border: 0; background: #2F7CF6; color: #fff; cursor: pointer; }
 .editButtons button + button { background: rgba(0,0,0,.08); color: #1d1d1f; }
 .piece:hover > .albumNote, .piece:focus-within > .albumNote { opacity: 1; transform: translate(-50%, 0); }
+
+/* Wully the pixel cat */
+.cat {
+  position: absolute;
+  bottom: -2%;
+  width: clamp(48px, 5.5cqw, 72px);
+  z-index: 6;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  outline: none;
+}
+.catOn { opacity: 1; pointer-events: auto; transition-delay: 0.9s; cursor: pointer; }
+.catSprite { filter: drop-shadow(-2px 3px 0 rgba(40, 28, 16, 0.18)); }
+.catNote {
+  position: absolute; left: 50%; bottom: calc(100% + 8px);
+  width: max-content; transform: translate(-50%, 4px);
+  padding: 5px 10px; border-radius: 8px; background: rgba(36, 34, 32, 0.9); color: #fff;
+  font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.2s;
+}
+.cat:hover .catNote, .cat:focus-visible .catNote { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 1023px) { .cat { display: none; } }
+.aboutCard .titlebar { height: 3.2cqw; min-height: 26px; }
+.aboutCard .file { font-size: max(11px, 1.15cqw); }
