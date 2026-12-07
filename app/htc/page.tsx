@@ -40,7 +40,6 @@ export default function HTC() {
       <CaseNav items={sections} />
       <main className={caseStyles.page}>
         <CaseHeader
-          tag="Case Study"
           category="XR · User Research · Work"
           title="HTC Creative Labs"
           subtitle="How people actually use XR devices and platforms in real life. Across headsets, metaverse platforms and AI wearables, I turned what users did and said into product opportunities for software, UX and hardware teams."

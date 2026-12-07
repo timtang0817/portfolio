@@ -44,7 +44,6 @@ export default function Blossom() {
       <CaseNav items={sections} />
       <main className={caseStyles.page}>
         <CaseHeader
-          tag="Case Study"
           category="Interaction Design · Well-being · CSCW 2022"
           title="Blossom"
           subtitle="Helping remote workers notice stress before it piles up. Blossom is a flower pot that wilts as stress builds and blooms again when you step away for a break, so you can see how you feel without having to think about it."

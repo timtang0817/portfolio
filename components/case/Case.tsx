@@ -11,7 +11,7 @@ export function CaseHeader({
   subtitle,
   meta,
 }: {
-  tag: string;
+  tag?: string;
   category: string;
   title: string;
   subtitle: string;
@@ -26,7 +26,7 @@ export function CaseHeader({
       </Reveal>
       <Reveal delay={0.04}>
         <div className={styles.kicker}>
-          <span className={styles.tag}>{tag}</span>
+          {tag && <span className={styles.tag}>{tag}</span>}
           <span className={styles.cat}>{category}</span>
         </div>
       </Reveal>

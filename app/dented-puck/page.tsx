@@ -32,7 +32,7 @@ const sections = [
 export const metadata: Metadata = {
   title: "Dented Puck — Case Study · Tim Tang",
   description:
-    "Designing a 0-to-1, accessibility-first team app for a hockey community of visually impaired players: 6 flows and 80+ screens annotated for screen readers.",
+    "Designing a 0-to-1, accessibility-first team app for a hockey community of visually impaired players: 6+ flows and 80+ screens annotated for screen readers.",
 };
 
 export default function DentedPuck() {
@@ -42,24 +42,23 @@ export default function DentedPuck() {
       <CaseNav items={sections} />
       <main className={caseStyles.page}>
         <CaseHeader
-          tag="Case Study"
           category="Mobile app · Accessibility · 0 to 1"
           title="Dented Puck"
           subtitle="A team app built for hockey players who are visually impaired. Teams were running on group chats and scattered tools that weren’t made for screen readers, so we designed one accessible place to manage teams, plan events and stay in touch."
           meta={[
             { label: "Role", value: "UX Designer" },
             { label: "Timeline", value: "Sep 2026 – Present" },
-            { label: "Team", value: "2 PMs, 3 designers (incl. me), 10 engineers" },
-            { label: "Status", value: "[Launched / launching on …]" },
+            { label: "Team", value: "2 PMs, 3 designers, 10 engineers" },
+            { label: "Status", value: "Launching in April 2027" },
           ]}
         />
 
         <Impact
           items={[
-            { value: "200", label: "Active players supported at launch" },
+            { value: "200+", label: "Active players supported at launch" },
             { value: "80+", label: "Screens annotated for screen readers, built directly by engineers" },
-            { value: "6", label: "Flows designed from scratch" },
-            { value: "[XX]", label: "Teams supported, and growing" },
+            { value: "6+", label: "Flows designed from scratch" },
+            { value: "19+", label: "Teams supported, and growing" },
           ]}
         />
 
@@ -89,7 +88,7 @@ export default function DentedPuck() {
               },
               {
                 key: "Result",
-                val: "Supports 200 active players at launch. [Add one more result]",
+                val: "Launching April 2027 for 200+ players across 19+ teams.",
               },
             ]}
           />

@@ -44,7 +44,6 @@ export default function Parallel() {
       <CaseNav items={sections} />
       <main className={caseStyles.page}>
         <CaseHeader
-          tag="Case Study"
           category="Accessibility · Mobile Product Design"
           title="Parallel"
           subtitle="Helping people with ADHD start tasks and stay focused through structured, reliable virtual co-working — turning informal “body doubling” into a mobile experience."

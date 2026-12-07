@@ -113,7 +113,6 @@ export default function FindMe() {
       <CaseNav items={sections} />
       <main className={caseStyles.page}>
         <CaseHeader
-          tag="Case Study"
           category="Product Design · Self-initiated"
           title="FindMe"
           subtitle="Turning a digital business card from “hidden below the fold” into a 3-second first impression."

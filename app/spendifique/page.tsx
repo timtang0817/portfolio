@@ -42,7 +42,6 @@ export default function Spendifique() {
       <CaseNav items={sections} />
       <main className={caseStyles.page}>
         <CaseHeader
-          tag="Case Study"
           category="Fintech · Product Design · Shipped"
           title="Spendifique"
           subtitle="Helping founders understand their money without an accounting degree. Early users could see their numbers but didn’t know what to do with them, so I redesigned navigation, the dashboard, and onboarding around one question: what does a non-expert need to decide next?"
