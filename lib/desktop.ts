@@ -240,7 +240,7 @@ export const albums: Album[] = [
   { title: "Sweet Boy", artist: "Malcolm Todd", cover: spotify("2c1f34ecc1929fb59908aad1"), tint: "#efe6d6", ink: "#3b2f22" },
 ];
 // Where the two shelves sit (same units as playground items).
-export const albumShelf = { x: 3, y: 91, w: 27 };
+export const albumShelf = { x: 3, y: 87, w: 27 };
 export const coffeeShelf = { x: 66, y: 64, w: 22 };
 
 // About Me: opens from the third desktop folder.
