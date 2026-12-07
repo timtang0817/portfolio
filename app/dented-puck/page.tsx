@@ -9,7 +9,6 @@ import {
   Lead,
   Prose,
   MediaFrame,
-  Callout,
   Rows,
   Insights,
   Feature,
@@ -21,11 +20,12 @@ import { CaseNav } from "@/components/case/CaseNav";
 // Text in [brackets] is a placeholder for Tim to fill in.
 const sections = [
   { id: "context", label: "Context" },
-  { id: "problem", label: "Problem" },
   { id: "research", label: "What we learned" },
-  { id: "accessibility", label: "Decision 1" },
+  { id: "annotations", label: "Decision 1" },
   { id: "communication", label: "Decision 2" },
-  { id: "community", label: "Decision 3" },
+  { id: "motion", label: "Decision 3" },
+  { id: "design", label: "Final design" },
+  { id: "next", label: "Validation" },
   { id: "reflection", label: "Reflection" },
 ];
 
@@ -105,38 +105,48 @@ export default function DentedPuck() {
             <p>
               As the community grew, coaches and players were coordinating
               across many tools, none of which worked well with screen readers.
-              We were asked to design an app from scratch that brings it all
-              together.
+              We were asked to design one app, from scratch, where teams could
+              manage rosters, plan events and talk to each other.
             </p>
           </Prose>
-          <Insights
-            items={["Accessibility", "Communication", "Community engagement"]}
-          />
-        </Section>
-
-        <Section id="problem" num="02" name="Problem">
-          <Heading>Existing sports apps leave these players out.</Heading>
-          <Insights
+          <Rows
+            keyLabel="Constraint"
+            valLabel="What it meant for the design"
             items={[
-              "The community needs one accessible place to manage teams, coordinate activities and talk with players.",
-              "Other sports management apps aren’t designed for the accessibility needs of athletes who are visually impaired.",
-              "Communication is split across many channels. As Dented Puck grows, that makes it harder to keep the community connected.",
+              {
+                key: "Screen readers first",
+                val: "Every screen had to work with VoiceOver and TalkBack and meet WCAG 2.2 AA, so layout followed reading order, not the other way round.",
+              },
+              {
+                key: "18px minimum text",
+                val: "Large type leaves little room on a phone screen, so every screen had to earn its content. No decorative images, no dense detail.",
+              },
+              {
+                key: "10 engineers building from specs",
+                val: "Features, design decisions and screen reader behavior had to be documented clearly and in the same structure every time, or they would be built differently.",
+              },
+              {
+                key: "Blind hockey rules",
+                val: "IBSF vision classes and sighted guides are part of how a team is run, and no existing app had a place for them.",
+              },
             ]}
           />
         </Section>
 
-        <Section id="research" num="03" name="What we learned">
+        <Section id="research" num="02" name="What we learned">
           <Heading>The apps teams already used weren’t built for players who can’t see the screen.</Heading>
           <Prose>
             <p>
-              We started with a competitor audit. I mapped the sign-up, home,
-              roster and schedule flows of <strong>TeamSnap</strong> and{" "}
-              <strong>SportsEngine</strong> screen by screen, and read through
-              TeamSnap’s community requests. We also studied how WhatsApp,
-              Discord, Slack, Meetup and Luma handle chat, settings and text
-              size, and worked from Apple’s VoiceOver guidelines, Google’s
-              TalkBack labeling guide and the Helen Keller National Center’s
-              writing on Braille users.
+              We didn’t have time for formal research before design started, so
+              we learned from three places. I mapped the sign-up, home, roster
+              and schedule flows of <strong>TeamSnap</strong> and{" "}
+              <strong>SportsEngine</strong> screen by screen and read through
+              TeamSnap’s community requests. We studied how WhatsApp, Discord,
+              Slack, Meetup and Luma handle chat, settings and text size, and
+              worked from Apple’s VoiceOver guidelines, Google’s TalkBack
+              labeling guide and the Helen Keller National Center’s writing on
+              Braille users. And we talked informally with the client and with a
+              player who is visually impaired. [What did they tell you? One line.]
             </p>
           </Prose>
           <Insights
@@ -153,58 +163,38 @@ export default function DentedPuck() {
             label="Four low-fi wireframes: who the account is for, join or make a team, team channels, and a channel room"
             caption="Low-fi flows built from the audit: one sign-up for adults or a parent and child, join or start a team, and chat split into staff and team channels."
           />
-          <Callout label="Player or coach">
-            [Optional: a real quote from a player, parent or coach, if you have one.]
-          </Callout>
         </Section>
 
-        <Section id="accessibility" num="04" name="Decision 1">
-          <Heading>Design accessibility in from the first screen.</Heading>
-          <Feature title="Problem">
-            <p>
-              Players rely on screen readers and larger text. Most apps treat
-              that as an afterthought, so content gets read in the wrong order
-              or buttons are too small to find.
-            </p>
-          </Feature>
-          <Feature title="What I did">
-            <p>
-              We designed a high-contrast color palette, generous touch
-              targets and a clear focus order, and the app supports native
-              settings like screen readers and font scaling.
-            </p>
-            <p>
-              I annotated <strong>all 80+ screens</strong> with screen reader
-              tags and reading order. Engineers built directly from those
-              annotations, and they became the basis for screen reader testing.
-            </p>
+        <Section id="annotations" num="03" name="Decision 1">
+          <Heading>Every screen ships with a screen reader spec.</Heading>
+          <Feature title="The choice">
+            I annotated <strong>all 80+ screens</strong> with reading order,
+            a label and role for each element, and how changes are announced
+            on iOS and Android. Engineers built directly from these
+            annotations, and they became the basis for screen reader testing.
           </Feature>
           <MediaFrame
             src="/dented-puck/annotation.png"
             label="Find a team screen annotated with numbered reading order, screen reader labels and roles, and live region announcements for iOS and Android"
             caption="Find a team, annotated: reading order, label and role for each element, and how the result count is announced on iOS and Android."
           />
+          <Feature title="Instead of">
+            Leaving screen reader behavior to each engineer and fixing it in QA.
+          </Feature>
           <Feature title="Why">
-            <p>
-              [Why annotating every screen mattered, for example what went wrong
-              before, or what engineers said about it.]
-            </p>
+            With 10 engineers building in parallel, anything not written down
+            gets built 10 different ways. Reading order is invisible in a
+            mockup, so it had to be a spec, in the same format on every screen.
           </Feature>
         </Section>
 
-        <Section id="communication" num="05" name="Decision 2">
-          <Heading>Put team communication in one place.</Heading>
-          <Feature title="Problem">
-            <p>
-              Messages, schedules and announcements were spread across
-              different channels, so players could miss what mattered.
-            </p>
-          </Feature>
-          <Feature title="What we did">
-            <p>
-              We added chat between coaches and players, event RSVPs (Going,
-              Maybe, Can’t go), and announcements from coaches and staff.
-            </p>
+        <Section id="communication" num="04" name="Decision 2">
+          <Heading>One place for the team, split by what matters.</Heading>
+          <Feature title="The choice">
+            Chat, event RSVPs and announcements live in one app, but
+            announcements from coaches and staff have their own channel, apart
+            from team chat. RSVP (Going, Maybe, Can’t go) sits right on the
+            event, one tap, no pop-up.
           </Feature>
           <MediaFrame
             src="/dented-puck/communication.png"
@@ -212,36 +202,58 @@ export default function DentedPuck() {
             caption="Team chat with coach badges, and RSVP with a note from the coach in the same place."
             narrow
           />
-          <Feature title="Trade-off">
-            <p>
-              [Something you chose not to do here, and why.]
-            </p>
+          <Feature title="Instead of">
+            One big group chat, like the tools teams used before, or RSVP in a
+            modal or bottom sheet, like TeamSnap.
+          </Feature>
+          <Feature title="Why">
+            For a screen reader user, every message is read out in order. When
+            practice changes are mixed with banter, the one message that matters
+            is easy to miss. Pop-ups move focus away and back, which is where
+            screen reader users lose their place.
           </Feature>
         </Section>
 
-        <Section id="community" num="06" name="Decision 3">
-          <Heading>Let people find teams and events beyond their own.</Heading>
-          <Feature title="What we did">
-            <p>
-              Anyone can follow teams they’re interested in and discover teams
-              and events near them, so the community can grow beyond people
-              who already know each other.
-            </p>
+        <Section id="motion" num="05" name="Decision 3">
+          <Heading>Motion only where it doesn’t move focus.</Heading>
+          <Feature title="The disagreement">
+            Engineers wanted to add richer animations. We pushed back: for
+            screen reader users, motion that shifts content or focus can break
+            reading order.
           </Feature>
+          <Feature title="Where we landed">
+            We kept only the animations that don’t change reading order, and
+            dropped the rest. [Example: which animation stayed, which went?]
+          </Feature>
+        </Section>
+
+        <Section id="design" num="06" name="Final design">
+          <Heading>[Final design: interactive hi-fi flows]</Heading>
           <MediaFrame
             src="/dented-puck/community.png"
             label="Discover tab with upcoming events and teams nearby, and the Find a team list"
-            caption="Discover events and teams nearby, or search for a team by name or city."
+            caption="Discover events and teams nearby, or search for a team by name or city, so the community can grow beyond people who already know each other."
             narrow
           />
         </Section>
 
+        <Section id="next" num="07" name="Validation and next steps">
+          <Heading>Built on audits and guidelines. Testing with players comes next.</Heading>
+          <Prose>
+            <p>
+              The design hasn’t been tested with screen reader users yet. Next
+              semester we plan to [test the core flows (sign-up, RSVP, team
+              chat) with players who are visually impaired]. The app launches in
+              April 2027, and after launch we’ll watch [which numbers: RSVP
+              rate, weekly active players, support requests?].
+            </p>
+          </Prose>
+        </Section>
 
-        <Section id="reflection" num="07" name="Reflection">
+        <Section id="reflection" num="08" name="Reflection">
           <Lead>
             [Reflection placeholder: 2–3 sentences on what designing for screen
-            reader users taught you, for example something you assumed that
-            testing proved wrong.]
+            reader users taught you.]
           </Lead>
         </Section>
 
