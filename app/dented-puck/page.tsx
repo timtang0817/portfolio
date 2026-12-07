@@ -127,18 +127,35 @@ export default function DentedPuck() {
         </Section>
 
         <Section id="research" num="03" name="What we learned">
-          <Heading>[One-line takeaway from research]</Heading>
+          <Heading>The apps teams already used weren’t built for players who can’t see the screen.</Heading>
           <Prose>
             <p>
-              [How you learned about players’ needs: who you talked to (players,
-              coaches, families), how many, and what methods you used.]
+              We started with a competitor audit. I mapped the sign-up, home,
+              roster and schedule flows of <strong>TeamSnap</strong> and{" "}
+              <strong>SportsEngine</strong> screen by screen, and read through
+              TeamSnap’s community requests. We also studied how WhatsApp,
+              Discord, Slack, Meetup and Luma handle chat, settings and text
+              size, and worked from Apple’s VoiceOver guidelines, Google’s
+              TalkBack labeling guide and the Helen Keller National Center’s
+              writing on Braille users.
             </p>
           </Prose>
+          <Insights
+            items={[
+              "Key tasks hide behind pop-ups. RSVPing to practice meant several taps through modals and bottom sheets, which screen readers handle poorly.",
+              "Calendars scroll sideways and buttons are small, so they’re hard to find by touch or with zoom.",
+              "Urgent updates and team banter share one chat, with no way to mute one and keep the other.",
+              "Nothing reflects blind hockey itself: IBSF vision classifications (a line-up can’t exceed 14 points of vision on the ice) or the sighted guides who support players.",
+              "Braille input lives in the phone’s system settings (the VoiceOver rotor, the TalkBack keyboard), so the app has to work with it, not rebuild it.",
+            ]}
+          />
+          <MediaFrame
+            src="/dented-puck/lofi.png"
+            label="Four low-fi wireframes: who the account is for, join or make a team, team channels, and a channel room"
+            caption="Low-fi flows built from the audit: one sign-up for adults or a parent and child, join or start a team, and chat split into staff and team channels."
+          />
           <Callout label="Player or coach">
-            [A real quote that shows the problem in their words.]
-          </Callout>
-          <Callout label="Player or coach">
-            [A second quote, ideally about screen readers or communication.]
+            [Optional: a real quote from a player, parent or coach, if you have one.]
           </Callout>
         </Section>
 
