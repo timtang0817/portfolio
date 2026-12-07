@@ -306,7 +306,7 @@ function FramedWork({ item }: { item: PlaygroundItem }) {
   return (
     <figure
       className={`${styles.framed} ${item.placeholder ? styles.framedEmpty : ""}`}
-      tabIndex={0}
+      tabIndex={item.href ? undefined : 0}
       aria-labelledby={`pg-${item.id}`}
       aria-describedby={`pg-${item.id}-line`}
     >
@@ -329,9 +329,22 @@ function FramedWork({ item }: { item: PlaygroundItem }) {
         </div>
       </div>
       <figcaption className={styles.plaque}>
-        <span id={`pg-${item.id}`} className={styles.plaqueTitle}>
-          {item.title}
-        </span>
+        {item.href ? (
+          <a
+            id={`pg-${item.id}`}
+            className={`${styles.plaqueTitle} ${styles.plaqueLink}`}
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {item.title} <span aria-hidden="true">↗</span>
+            <span className={styles.srOnly}> (opens in a new tab)</span>
+          </a>
+        ) : (
+          <span id={`pg-${item.id}`} className={styles.plaqueTitle}>
+            {item.title}
+          </span>
+        )}
         <span className={styles.plaqueMeta}>{item.tag}</span>
         <span id={`pg-${item.id}-line`} className={styles.plaqueLine}>
           {item.line}

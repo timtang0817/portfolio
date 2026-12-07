@@ -184,6 +184,7 @@ export type PlaygroundItem = {
   y: number;
   w: number;
   placeholder?: boolean;
+  href?: string; // opens the live project in a new tab
 };
 
 // Framed pieces hung on the Playground wall.
@@ -226,8 +227,21 @@ export const playground: PlaygroundItem[] = [
     y: 16,
     w: 17,
   },
-  // TODO(Tim): replace these two with real side projects.
-  { id: "p6", title: "[Project]", tag: "[Type · year]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", ratio: "1 / 1", x: 42, y: 64, w: 16, placeholder: true },
+  // TODO(Tim): replace this one with a real side project.
+  {
+    id: "audioterra",
+    title: "AudioTerra",
+    tag: "Data sonification · 2026",
+    line: "Hear a country's happiness: World Happiness Report data turned into chords, tempo and stereo space.",
+    image: "/playground/audioterra.jpg",
+    href: "https://timtang817.github.io/INST-630/Project3/",
+    tint: "#EEE9DF",
+    ink: "#1c1a17",
+    ratio: "4 / 3",
+    x: 42,
+    y: 64,
+    w: 18,
+  },
   { id: "p7", title: "[Project]", tag: "[Type · year]", line: "[One sentence about it]", tint: "#F4F1EC", ink: "#8a857d", ratio: "3 / 4", x: 82, y: 9, w: 14, placeholder: true },
 ];
 
