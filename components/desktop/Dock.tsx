@@ -1,129 +1,125 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-  type MotionValue,
-} from "framer-motion";
-import { contactItems, toolGroups, type DockItem } from "@/lib/desktop";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { contactItems, toolGroups, type DockGroup, type DockItem } from "@/lib/desktop";
 import styles from "./Dock.module.css";
 
-const RANGE = 140; // px, how far the magnification reaches
+const img = (item: DockItem) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src={item.icon} alt="" className={styles.img} draggable={false} />
+);
 
-// Resting icon size shrinks so the whole dock fits the window.
-function useBaseSize() {
-  const [base, setBase] = useState(44);
-  const [narrow, setNarrow] = useState(false);
-  useEffect(() => {
-    const count =
-      toolGroups.reduce((n, g) => n + g.items.length, 0) + contactItems.length;
-    const fit = () => {
-      const room = window.innerWidth - 80 - toolGroups.length * 12 - 30;
-      setNarrow(window.innerWidth < 1100);
-      setBase(Math.max(28, Math.min(46, Math.floor(room / count) - 5)));
-    };
-    fit();
-    window.addEventListener("resize", fit);
-    return () => window.removeEventListener("resize", fit);
-  }, []);
-  return { base, narrow };
-}
+// One kind of work: a single icon in the dock; hover (or focus / tap) opens the rest to the right.
+function ToolGroup({ group }: { group: DockGroup }) {
+  const [open, setOpen] = useState(false);
+  const [hover, setHover] = useState<string | null>(null);
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLLIElement>(null);
+  const [lead, ...rest] = group.items;
+  const ease = { duration: reduce ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] as const };
 
-function DockIcon({
-  item,
-  mouseX,
-  magnify,
-  base,
-}: {
-  item: DockItem;
-  mouseX: MotionValue<number>;
-  magnify: boolean;
-  base: number;
-}) {
-  const ref = useRef<HTMLElement>(null);
-
-  const distance = useTransform(mouseX, (x) => {
-    const r = ref.current?.getBoundingClientRect();
-    if (!r || x === Infinity) return RANGE + 1;
-    return x - (r.left + r.width / 2);
-  });
-  const target = useTransform(distance, [-RANGE, 0, RANGE], [base, base * 1.6, base]);
-  const size = useSpring(target, { mass: 0.1, stiffness: 170, damping: 14 });
-
-  const style = magnify ? { width: size, height: size } : { width: base, height: base };
-  const img = (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src={item.icon} alt="" className={styles.img} draggable={false} />
-  );
-  const label = <span className={styles.label}>{item.label}</span>;
-
-  if (item.href) {
-    const external = item.href.startsWith("http");
-    return (
-      <motion.a
-        ref={ref as React.Ref<HTMLAnchorElement>}
-        href={item.href}
-        className={styles.icon}
-        style={style}
-        aria-label={item.label}
-        target={external ? "_blank" : undefined}
-        rel={external ? "noreferrer" : undefined}
-      >
-        {img}
-        {label}
-      </motion.a>
-    );
-  }
   return (
-    <motion.li
-      ref={ref as React.Ref<HTMLLIElement>}
-      className={styles.icon}
-      style={style}
-      tabIndex={0}
-      aria-label={item.label}
+    <li
+      ref={ref}
+      className={`${styles.cat} ${open ? styles.catOpen : ""}`}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => {
+        setOpen(false);
+        setHover(null);
+      }}
+      onFocus={() => setOpen(true)}
+      onBlur={(e) => {
+        if (!ref.current?.contains(e.relatedTarget as Node)) setOpen(false);
+      }}
     >
-      {img}
-      {label}
-    </motion.li>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className={styles.caption}
+            role="status"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 4 }}
+            transition={{ duration: reduce ? 0 : 0.18 }}
+          >
+            <span className={styles.captionHead}>
+              {group.name}
+              {hover && <span className={styles.captionTool}> · {hover}</span>}
+            </span>
+            <span className={styles.captionUse}>{group.use}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <button
+        type="button"
+        className={styles.icon}
+        aria-expanded={open}
+        aria-label={`${group.name}: ${group.items.map((i) => i.label).join(", ")}`}
+        onClick={() => setOpen((o) => !o)}
+        onMouseEnter={() => setHover(lead.label)}
+      >
+        {img(lead)}
+      </button>
+
+      <motion.ul
+        className={styles.tray}
+        aria-label={`More ${group.name} tools`}
+        initial={false}
+        animate={{ width: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+        transition={ease}
+      >
+        {rest.map((it, i) => (
+          <motion.li
+            key={it.label}
+            className={styles.icon}
+            aria-label={it.label}
+            onMouseEnter={() => setHover(it.label)}
+            initial={false}
+            animate={{ scale: open ? 1 : 0.6 }}
+            transition={{ ...ease, delay: open && !reduce ? 0.03 * i : 0 }}
+          >
+            {img(it)}
+          </motion.li>
+        ))}
+      </motion.ul>
+    </li>
   );
 }
 
 export function Dock() {
-  const mouseX = useMotionValue(Infinity);
-  const reduce = useReducedMotion();
-  const { base, narrow } = useBaseSize();
-  const magnify = !reduce && !narrow;
-
   return (
     <nav className={styles.wrap} aria-label="Tools and contact">
-      <motion.div
-        className={styles.dock}
-        style={{ height: base + 20 }}
-        onMouseMove={(e) => mouseX.set(e.clientX)}
-        onMouseLeave={() => mouseX.set(Infinity)}
-      >
-        {toolGroups.map((g) => (
-          <ul key={g.name} className={`${styles.group} ${styles.tools}`} aria-label={g.name}>
-            {g.items.map((it) => (
-              <DockIcon key={it.label} item={it} mouseX={mouseX} magnify={magnify} base={base} />
-            ))}
-          </ul>
-        ))}
+      <div className={styles.dock}>
+        <ul className={styles.group} aria-label="Tools">
+          {toolGroups.map((g) => (
+            <ToolGroup key={g.name} group={g} />
+          ))}
+        </ul>
 
         <span className={styles.divider} aria-hidden="true" />
 
         <ul className={styles.group} aria-label="Contact">
-          {contactItems.map((it) => (
-            <li key={it.label} className={styles.contactSlot}>
-              <DockIcon item={it} mouseX={mouseX} magnify={magnify} base={base} />
-            </li>
-          ))}
+          {contactItems.map((it) => {
+            const external = it.href?.startsWith("http");
+            return (
+              <li key={it.label} className={styles.contactSlot}>
+                <a
+                  href={it.href}
+                  className={styles.icon}
+                  aria-label={it.label}
+                  target={external ? "_blank" : undefined}
+                  rel={external ? "noreferrer" : undefined}
+                >
+                  {img(it)}
+                  <span className={styles.label}>{it.label}</span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
-      </motion.div>
+      </div>
     </nav>
   );
 }

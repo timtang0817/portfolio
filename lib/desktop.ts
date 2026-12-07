@@ -8,14 +8,16 @@ export type DockItem = {
 };
 
 export type DockGroup = {
-  name: string; // shown as a small caption on hover / for screen readers
-  items: DockItem[];
+  name: string;
+  use: string; // "I use this for …" line shown when the group opens. TODO(Tim): rewrite in your words.
+  items: DockItem[]; // first item is the one shown in the dock
 };
 
-// Left of the divider: what Tim uses, grouped by kind of work.
+// Left of the divider: one icon per kind of work; hovering opens the rest to the right.
 export const toolGroups: DockGroup[] = [
   {
     name: "Design",
+    use: "I use this for flows, hi-fi screens, prototypes and design systems.",
     items: [
       { label: "Figma", icon: "/dock/figma.svg" },
       { label: "ProtoPie", icon: "/dock/protopie.svg" },
@@ -25,11 +27,12 @@ export const toolGroups: DockGroup[] = [
     ],
   },
   {
-    name: "Build",
+    name: "Develop",
+    use: "I use this for coded prototypes and shipping sites like this one.",
     items: [
-      { label: "Lovable", icon: "/dock/lovable.svg" },
-      { label: "Cursor", icon: "/dock/cursor.svg" },
       { label: "Claude Code", icon: "/dock/claude-code.svg" },
+      { label: "Cursor", icon: "/dock/cursor.svg" },
+      { label: "Lovable", icon: "/dock/lovable.svg" },
       { label: "VS Code", icon: "/dock/vscode.svg" },
       { label: "GitHub", icon: "/dock/github.svg" },
       { label: "Vercel", icon: "/dock/vercel.svg" },
@@ -37,19 +40,27 @@ export const toolGroups: DockGroup[] = [
     ],
   },
   {
+    name: "Research",
+    use: "I use this for usability tests, analytics and making sense of data.",
+    items: [
+      { label: "Maze", icon: "/dock/maze.svg" },
+      { label: "Google Analytics 4", icon: "/dock/ga4.svg" },
+      { label: "Python", icon: "/dock/python.svg" },
+      { label: "R", icon: "/dock/r.svg" },
+    ],
+  },
+  {
     name: "AI",
+    use: "I use this for research synthesis, writing and pressure-testing ideas.",
     items: [
       { label: "Claude", icon: "/dock/claude.svg" },
       { label: "ChatGPT", icon: "/dock/chatgpt.svg" },
     ],
   },
   {
-    name: "Research & data",
+    name: "Project management",
+    use: "I use this for plans, specs and team workshops.",
     items: [
-      { label: "Maze", icon: "/dock/maze.svg" },
-      { label: "Google Analytics 4", icon: "/dock/ga4.svg" },
-      { label: "Python", icon: "/dock/python.svg" },
-      { label: "R", icon: "/dock/r.svg" },
       { label: "Notion", icon: "/dock/notion.svg" },
       { label: "Miro", icon: "/dock/miro.svg" },
     ],
