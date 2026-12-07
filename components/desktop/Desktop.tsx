@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { animate, motion, useDragControls, useMotionValue, useReducedMotion } from "framer-motion";
 import { about, aboutCard, albums, albumShelf, caseStudies, coffeeShelf, playground, snapshots, type CaseStudy, type PlaygroundItem, type Snapshot } from "@/lib/desktop";
 import { Dock } from "./Dock";
@@ -188,7 +188,12 @@ type Spot = { x: number; y: number; w: number };
 const spot = (p: Spot) =>
   ({ "--x": `${p.x}%`, "--y": `${p.y}%`, "--w": `${p.w}%` }) as React.CSSProperties;
 
-// A piece on the Playground wall that flies in and out of the Playground folder.
+// Layout edit mode (open the site with ?edit): drag pieces, drag the corner to resize, then copy the numbers.
+type EditState = { on: boolean; spots: Record<string, Spot>; set: (id: string, s: Spot) => void };
+const EditCtx = createContext<EditState>({ on: false, spots: {}, set: () => {} });
+const r1 = (n: number) => Math.round(n * 2) / 2;
+
+// A piece on a wall (Playground / About) that flies in and out of its folder.
 function WallPiece({
   order,
   ready,
@@ -196,6 +201,7 @@ function WallPiece({
   folder,
   lead,
   pos,
+  pid,
   className,
   label,
   children,
@@ -206,22 +212,92 @@ function WallPiece({
   folder: FolderRef;
   lead: number;
   pos: Spot;
+  pid: string;
   className?: string;
   label?: string;
   children: React.ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const edit = useContext(EditCtx);
   const { x, y, scale, opacity } = useFolderFly(ref, folder, shown, ready, order, lead);
+  const p = (edit.on && edit.spots[pid]) || pos;
+
+  const startDrag = (e: React.PointerEvent, mode: "move" | "size") => {
+    if (!edit.on) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const wall = ref.current?.parentElement?.getBoundingClientRect();
+    if (!wall) return;
+    const sx = e.clientX;
+    const sy = e.clientY;
+    const start = { x: p.x, y: p.y, w: p.w };
+    const move = (ev: PointerEvent) => {
+      const dx = ((ev.clientX - sx) / wall.width) * 100;
+      const dy = ((ev.clientY - sy) / wall.height) * 100;
+      edit.set(
+        pid,
+        mode === "move"
+          ? { ...start, x: r1(start.x + dx), y: r1(start.y + dy) }
+          : { ...start, w: Math.max(4, r1(start.w + dx)) },
+      );
+    };
+    const up = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+    };
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+  };
+
   return (
     <motion.div
       ref={ref}
-      className={`${styles.piece} ${className ?? ""}`}
-      style={{ ...spot(pos), x, y, scale, opacity }}
+      className={`${styles.piece} ${className ?? ""} ${edit.on ? styles.pieceEdit : ""}`}
+      style={{ ...spot(p), x, y, scale, opacity }}
       role={label ? "group" : undefined}
       aria-label={label}
+      onPointerDown={(e) => startDrag(e, "move")}
     >
       {children}
+      {edit.on && (
+        <>
+          <span className={styles.editTag}>
+            {pid} · x {p.x} y {p.y} w {p.w}
+          </span>
+          <span className={styles.editHandle} onPointerDown={(e) => startDrag(e, "size")} />
+        </>
+      )}
     </motion.div>
+  );
+}
+
+function EditPanel({ spots, reset }: { spots: Record<string, Spot>; reset: () => void }) {
+  const [copied, setCopied] = useState(false);
+  const text = Object.entries(spots)
+    .map(([id, s]) => `${id}: x ${s.x}, y ${s.y}, w ${s.w}`)
+    .join("\n");
+  return (
+    <div className={styles.editPanel}>
+      <strong>Layout edit mode</strong>
+      <span>Drag a piece to move it. Drag the blue corner to resize.</span>
+      <textarea readOnly value={text || "(nothing moved yet)"} rows={3} />
+      <div className={styles.editButtons}>
+        <button
+          type="button"
+          onClick={() => {
+            navigator.clipboard?.writeText(text).then(() => {
+              setCopied(true);
+              setTimeout(() => setCopied(false), 1500);
+            });
+          }}
+        >
+          {copied ? "Copied!" : "Copy layout"}
+        </button>
+        <button type="button" onClick={reset}>
+          Reset
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -513,6 +589,17 @@ export function Desktop() {
   const bounds = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [view, setView] = useState<View>("cases");
+  const [editOn, setEditOn] = useState(false);
+  const [spots, setSpots] = useState<Record<string, Spot>>({});
+  useEffect(() => {
+    const q = new URLSearchParams(location.search);
+    if (q.has("edit")) {
+      setEditOn(true);
+      const v = q.get("edit");
+      if (v === "about" || v === "playground") setView(v);
+    }
+  }, []);
+  const editState: EditState = { on: editOn, spots, set: (id, sp) => setSpots((m) => ({ ...m, [id]: sp })) };
   const [pulse, setPulse] = useState({ cases: 0, playground: 0, about: 0 });
   const casesFolder = useRef<HTMLDivElement>(null);
   const playFolder = useRef<HTMLDivElement>(null);
@@ -537,7 +624,9 @@ export function Desktop() {
   };
 
   return (
+    <EditCtx.Provider value={editState}>
     <div className={styles.screen}>
+      {editOn && <EditPanel spots={spots} reset={() => setSpots({})} />}
       {/* Wallpaper: plaster wall, afternoon sun through blinds, film grain */}
       <div className={styles.wall} aria-hidden="true">
         <div className={styles.sun} />
@@ -614,6 +703,7 @@ export function Desktop() {
                 folder={playFolder}
                 lead={lead}
                 pos={item}
+                pid={item.id}
               >
                 <FramedWork item={item} />
               </WallPiece>
@@ -625,6 +715,7 @@ export function Desktop() {
               folder={playFolder}
               lead={lead}
               pos={coffeeShelf}
+              pid="coffeeShelf"
               className={styles.shelfPiece}
               label="Coffee machine"
             >
@@ -644,6 +735,7 @@ export function Desktop() {
               folder={aboutFolder}
               lead={lead}
               pos={aboutCard}
+              pid="aboutCard"
               className={styles.aboutPiece}
             >
               <AboutCard />
@@ -657,6 +749,7 @@ export function Desktop() {
                 folder={aboutFolder}
                 lead={lead}
                 pos={shot}
+                pid={shot.id}
               >
                 <Polaroid shot={shot} />
               </WallPiece>
@@ -668,6 +761,7 @@ export function Desktop() {
               folder={aboutFolder}
               lead={lead}
               pos={albumShelf}
+              pid="albumShelf"
               className={styles.shelfPiece}
               label="Albums on repeat"
             >
@@ -679,5 +773,6 @@ export function Desktop() {
 
       <Dock />
     </div>
+    </EditCtx.Provider>
   );
 }
