@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { contactItems, toolGroups, type DockGroup, type DockItem } from "@/lib/desktop";
 import styles from "./Dock.module.css";
@@ -89,9 +89,27 @@ function ToolGroup({ group }: { group: DockGroup }) {
 }
 
 export function Dock() {
+  // Pin the dock's left edge where the closed dock sits, so opening a group
+  // grows it to the right and the icon under the cursor stays put.
+  const dockRef = useRef<HTMLDivElement>(null);
+  const [left, setLeft] = useState<number | null>(null);
+  useEffect(() => {
+    const el = dockRef.current;
+    if (!el) return;
+    const closed = el.offsetWidth;
+    const place = () => setLeft(Math.max(10, (window.innerWidth - closed) / 2));
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, []);
+
   return (
     <nav className={styles.wrap} aria-label="Tools and contact">
-      <div className={styles.dock}>
+      <div
+        ref={dockRef}
+        className={styles.dock}
+        style={left === null ? undefined : { marginLeft: left, marginRight: "auto" }}
+      >
         <ul className={styles.group} aria-label="Tools">
           {toolGroups.map((g) => (
             <ToolGroup key={g.name} group={g} />

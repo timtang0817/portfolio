@@ -11,6 +11,7 @@
 
 .dock {
   pointer-events: auto;
+  flex: none;
   display: flex;
   align-items: center;
   height: 66px;
