@@ -242,3 +242,32 @@ export const albums: Album[] = [
 // Where the two shelves sit (same units as playground items).
 export const albumShelf = { x: 3, y: 78, w: 32 };
 export const coffeeShelf = { x: 66, y: 64, w: 22 };
+
+// About Me: opens from the third desktop folder.
+// TODO(Tim): rewrite the intro in your own words; fill in the [brackets].
+export const about = {
+  name: "Tim Tang",
+  role: "Product Designer",
+  photo: "/tim.jpg",
+  intro: [
+    "I'm a product designer who started out in research. I spent two years studying how people really use XR at HTC Creative Labs, and now I design accessible products, like a team app for hockey players who are visually impaired.",
+    "Off screen you'll find me on the golf course, at the volleyball court, behind a drum kit, or reading tarot for friends.",
+  ],
+  facts: [
+    { k: "Now", v: "UX Designer, The Dented Puck Foundation" },
+    { k: "Based in", v: "[City]" },
+    { k: "Into", v: "Golf · Volleyball · Drums · Tarot" },
+  ],
+};
+
+// Polaroids around the About Me card. Add `image: "/about/golf.jpg"` once you have photos.
+export type Snapshot = { id: string; caption: string; image?: string; tint: string; x: number; y: number; w: number; tilt: number };
+export const snapshots: Snapshot[] = [
+  { id: "golf", caption: "Golf", tint: "#dfe9d6", x: 53, y: 5, w: 13, tilt: -4 },
+  { id: "volleyball", caption: "Volleyball", tint: "#f3e3c4", x: 68.5, y: 9, w: 13, tilt: 3 },
+  { id: "drums", caption: "Drums", tint: "#e4dbe9", x: 84, y: 4, w: 13, tilt: -2 },
+  { id: "tarot", caption: "Tarot", tint: "#e6dccd", x: 55, y: 52, w: 13, tilt: 4 },
+  { id: "life-1", caption: "[Life photo]", tint: "#dbe5ec", x: 70, y: 48, w: 13, tilt: -3 },
+  { id: "life-2", caption: "[Life photo]", tint: "#efe1dc", x: 85, y: 53, w: 12, tilt: 2 },
+];
+export const aboutCard = { x: 2, y: 5, w: 47 };

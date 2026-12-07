@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useDragControls, useMotionValue, useReducedMotion } from "framer-motion";
-import { albums, albumShelf, caseStudies, coffeeShelf, playground, type CaseStudy, type PlaygroundItem } from "@/lib/desktop";
+import { about, aboutCard, albums, albumShelf, caseStudies, coffeeShelf, playground, snapshots, type CaseStudy, type PlaygroundItem, type Snapshot } from "@/lib/desktop";
 import { Dock } from "./Dock";
 import { Intro } from "./Intro";
 import { MenuBar } from "./MenuBar";
@@ -20,7 +20,7 @@ function TrafficLights() {
   );
 }
 
-type View = "cases" | "playground";
+type View = "cases" | "playground" | "about";
 type FolderRef = React.RefObject<HTMLDivElement | null>;
 
 // Moves an element in and out of a desktop folder. While `shown`, it springs
@@ -339,8 +339,78 @@ function CoffeeMachine() {
   );
 }
 
+function AboutCard() {
+  return (
+    <article className={styles.aboutCard} aria-labelledby="about-name">
+      <div className={styles.titlebar}>
+        <span className={styles.lights} aria-hidden="true">
+          <span style={{ background: "#FF5F57" }} />
+          <span style={{ background: "#FEBC2E" }} />
+          <span style={{ background: "#28C840" }} />
+        </span>
+        <span className={styles.file}>About Me.txt</span>
+      </div>
+      <div className={styles.aboutBody}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={about.photo} alt={`Portrait of ${about.name}`} className={styles.aboutPhoto} />
+        <div className={styles.aboutText}>
+          <p className={styles.aboutRole}>{about.role}</p>
+          <h2 id="about-name" className={styles.aboutName}>
+            {about.name}
+          </h2>
+          {about.intro.map((t, i) => (
+            <p key={i} className={styles.aboutIntro}>
+              {t}
+            </p>
+          ))}
+        </div>
+        <dl className={styles.aboutFacts}>
+          {about.facts.map((f) => (
+            <div key={f.k}>
+              <dt>{f.k}</dt>
+              <dd>{f.v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </article>
+  );
+}
+
+function Polaroid({ shot }: { shot: Snapshot }) {
+  return (
+    <figure
+      className={`${styles.polaroid} ${shot.image ? "" : styles.polaroidEmpty}`}
+      style={{ "--tilt": `${shot.tilt}deg` } as React.CSSProperties}
+      tabIndex={0}
+    >
+      <span className={styles.tape} aria-hidden="true" />
+      <div className={styles.snap} style={{ background: shot.tint }}>
+        {shot.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={shot.image} alt={shot.caption} className={styles.artImg} loading="lazy" />
+        ) : (
+          <span className={styles.snapHint} aria-hidden="true">photo</span>
+        )}
+      </div>
+      <figcaption className={styles.snapCaption}>{shot.caption}</figcaption>
+    </figure>
+  );
+}
+
 function FolderGlyph({ kind }: { kind: View }) {
   // embossed symbol on the folder front, like macOS custom folders
+  if (kind === "about")
+    return (
+      <path
+        d="M32 23a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4z M24.5 41c.8-4.6 3.8-7 7.5-7s6.7 2.4 7.5 7"
+        fill="none"
+        stroke="#2a7fd0"
+        strokeOpacity=".55"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    );
   return kind === "cases" ? (
     <path d="M26 24h12l4 4v13H26z M38 24v4h4" fill="none" stroke="#2a7fd0" strokeOpacity=".55" strokeWidth="1.6" strokeLinejoin="round" />
   ) : (
@@ -411,9 +481,10 @@ export function Desktop() {
   const bounds = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [view, setView] = useState<View>("cases");
-  const [pulse, setPulse] = useState({ cases: 0, playground: 0 });
+  const [pulse, setPulse] = useState({ cases: 0, playground: 0, about: 0 });
   const casesFolder = useRef<HTMLDivElement>(null);
   const playFolder = useRef<HTMLDivElement>(null);
+  const aboutFolder = useRef<HTMLDivElement>(null);
   // window stacking: last focused is on top
   const [stack, setStack] = useState<string[]>(caseStudies.map((c) => c.id).reverse());
   const switched = useRef(false);
@@ -452,7 +523,7 @@ export function Desktop() {
       />
 
       <main className={styles.desktop} ref={bounds} id="work">
-        <h1 className={styles.srOnly}>Tim Tang, product designer: selected case studies and playground</h1>
+        <h1 className={styles.srOnly}>Tim Tang, product designer: selected case studies, playground and about</h1>
         <nav className={styles.folders} aria-label="Desktop folders">
           <Folder
             kind="cases"
@@ -469,6 +540,14 @@ export function Desktop() {
             pulse={pulse.playground}
             onOpen={() => open("playground")}
             folderRef={playFolder}
+          />
+          <Folder
+            kind="about"
+            label="About Me"
+            active={view === "about"}
+            pulse={pulse.about}
+            onOpen={() => open("about")}
+            folderRef={aboutFolder}
           />
         </nav>
         <div className={styles.stageWrap} data-view={view}>
@@ -531,6 +610,37 @@ export function Desktop() {
             >
               <CoffeeMachine />
             </WallPiece>
+          </section>
+          <section
+            className={`${styles.gallery} ${styles.aboutWall}`}
+            inert={view !== "about"}
+            aria-hidden={view !== "about"}
+            aria-label="About me"
+          >
+            <WallPiece
+              order={0}
+              ready={ready}
+              shown={view === "about"}
+              folder={aboutFolder}
+              lead={lead}
+              pos={aboutCard}
+              className={styles.aboutPiece}
+            >
+              <AboutCard />
+            </WallPiece>
+            {snapshots.map((shot, i) => (
+              <WallPiece
+                key={shot.id}
+                order={i + 1}
+                ready={ready}
+                shown={view === "about"}
+                folder={aboutFolder}
+                lead={lead}
+                pos={shot}
+              >
+                <Polaroid shot={shot} />
+              </WallPiece>
+            ))}
           </section>
         </div>
       </main>

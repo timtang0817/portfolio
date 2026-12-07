@@ -183,9 +183,9 @@
   pointer-events: none;
   transition: opacity 0.6s;
 }
-.stageWrap[data-view="cases"] .gallery::before { opacity: 0; }
-.stageWrap[data-view="cases"] .gallery,
-.stageWrap[data-view="playground"] .stage { pointer-events: none; }
+.gallery[aria-hidden="true"]::before { opacity: 0; }
+.gallery[aria-hidden="true"],
+.stage[aria-hidden="true"] { pointer-events: none; }
 
 .piece {
   position: absolute;
@@ -440,8 +440,10 @@
   .gallery::before { display: none; }
   .piece { position: relative; left: auto; top: auto; width: auto; }
   .shelfPiece { grid-column: 1 / -1; width: 70%; justify-self: center; }
-  .stageWrap[data-view="cases"] .gallery,
-  .stageWrap[data-view="playground"] .stage { display: none; }
+  .gallery[aria-hidden="true"],
+  .stage[aria-hidden="true"] { display: none; }
+  .aboutPiece { grid-column: 1 / -1; }
+  .aboutBody { grid-template-columns: 38% 1fr; }
 }
 @media (max-width: 760px) {
   .menubar { gap: 14px; padding: 0 12px; }
@@ -450,3 +452,86 @@
   .body { flex-direction: column; }
   .cover { width: 100%; aspect-ratio: 16 / 9; }
 }
+
+/* ---------- about me ---------- */
+.aboutWall { container-type: inline-size; }
+.aboutCard {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    -3px 6px 10px -4px rgba(40, 28, 16, 0.12),
+    -10px 18px 32px -10px rgba(40, 28, 16, 0.2),
+    -26px 48px 90px -24px rgba(40, 28, 16, 0.32);
+}
+.aboutBody {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: clamp(14px, 2.2cqw, 26px);
+  padding: clamp(14px, 2.2cqw, 26px);
+}
+.aboutPhoto {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+.aboutText { display: flex; flex-direction: column; gap: 0.6em; font-size: clamp(12px, 1.35cqw, 15px); line-height: 1.5; color: #3a3a3c; }
+.aboutRole { margin: 0; font-size: 0.78em; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: #8a857d; }
+.aboutName { margin: 0 0 0.2em; font-size: 2em; line-height: 1.1; letter-spacing: -0.02em; color: #1d1d1f; }
+.aboutIntro { margin: 0; }
+.aboutFacts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding-top: clamp(10px, 1.6cqw, 18px);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: clamp(11px, 1.15cqw, 13.5px);
+}
+.aboutFacts dt { color: #8a857d; font-size: 0.85em; margin-bottom: 2px; }
+.aboutFacts dd { margin: 0; color: #1d1d1f; font-weight: 550; }
+
+.polaroid {
+  position: relative;
+  margin: 0;
+  padding: 7% 7% 0;
+  background: #fdfcfa;
+  transform: rotate(var(--tilt));
+  box-shadow: -4px 10px 18px -8px rgba(40, 28, 16, 0.35), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  outline: none;
+}
+.polaroid:hover,
+.polaroid:focus-visible {
+  transform: rotate(0deg) translateY(-4px) scale(1.04);
+  box-shadow: -8px 18px 30px -10px rgba(40, 28, 16, 0.4), 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+  z-index: 2;
+}
+.tape {
+  position: absolute;
+  left: 50%;
+  top: -7%;
+  width: 42%;
+  height: 12%;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(240, 228, 200, 0.75);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+.snap { position: relative; aspect-ratio: 1 / 1; overflow: hidden; display: grid; place-items: center; }
+.polaroidEmpty .snap { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
+.snapHint { font-size: clamp(10px, 1cqw, 12px); letter-spacing: 0.1em; text-transform: uppercase; color: rgba(0, 0, 0, 0.3); }
+.snapCaption {
+  padding: 0.6em 0 0.9em;
+  text-align: center;
+  font-family: "Bradley Hand", "Segoe Print", "Marker Felt", cursive;
+  font-size: clamp(12px, 1.4cqw, 17px);
+  color: #2a2a2a;
+}
+.aboutCard .titlebar { cursor: default; }
