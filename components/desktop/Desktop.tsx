@@ -369,6 +369,7 @@ function AlbumShelf() {
         ))}
       </ul>
       <Shelf />
+      <span className={`${styles.snapNote} ${styles.albumNote}`}>my favorite albums!</span>
     </>
   );
 }
