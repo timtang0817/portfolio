@@ -30,10 +30,10 @@ export const toolGroups: DockGroup[] = [
     name: "Develop",
     use: "I use this for coded prototypes and shipping sites like this one.",
     items: [
+      { label: "VS Code", icon: "/dock/vscode.svg" },
       { label: "Claude Code", icon: "/dock/claude-code.svg" },
       { label: "Cursor", icon: "/dock/cursor.svg" },
       { label: "Lovable", icon: "/dock/lovable.svg" },
-      { label: "VS Code", icon: "/dock/vscode.svg" },
       { label: "GitHub", icon: "/dock/github.svg" },
       { label: "Vercel", icon: "/dock/vercel.svg" },
       { label: "Unity", icon: "/dock/unity.svg" },
