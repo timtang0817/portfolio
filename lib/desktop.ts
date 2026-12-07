@@ -260,14 +260,14 @@ export const about = {
   ],
 };
 
-// Polaroids around the About Me card. Add `image: "/about/golf.jpg"` once you have photos.
-export type Snapshot = { id: string; caption: string; image?: string; tint: string; x: number; y: number; w: number; tilt: number };
+// Polaroids around the About Me card. `video` plays (muted, looping) on hover; `image` is its still.
+export type Snapshot = { id: string; caption: string; note: string; image?: string; video?: string; tint: string; x: number; y: number; w: number; tilt: number };
 export const snapshots: Snapshot[] = [
-  { id: "golf", caption: "Golf", tint: "#dfe9d6", x: 51, y: 3, w: 15.5, tilt: -4 },
-  { id: "volleyball", caption: "Volleyball", tint: "#f3e3c4", x: 67.5, y: 7, w: 15.5, tilt: 3 },
-  { id: "drums", caption: "Drums", tint: "#e4dbe9", x: 84, y: 2, w: 15.5, tilt: -2 },
-  { id: "tarot", caption: "Tarot", tint: "#e6dccd", x: 52.5, y: 50, w: 15.5, tilt: 4 },
-  { id: "travel", caption: "Travel", tint: "#dbe5ec", x: 68.5, y: 46, w: 15.5, tilt: -3 },
-  { id: "cooking", caption: "Cooking", tint: "#efe1dc", x: 84.5, y: 51, w: 15, tilt: 2 },
+  { id: "golf", caption: "Golf", note: "Still grinding at the driving range.", image: "/about/golf.jpg", video: "/about/golf.mp4", tint: "#dfe9d6", x: 51, y: 3, w: 15.5, tilt: -4 },
+  { id: "volleyball", caption: "Volleyball", note: "Been playing since high school.", image: "/about/volleyball.jpg", video: "/about/volleyball.mp4", tint: "#f3e3c4", x: 67.5, y: 7, w: 15.5, tilt: 3 },
+  { id: "drums", caption: "Drums", note: "My high school band put out an album of all-original songs.", image: "/about/drums.jpg", tint: "#e4dbe9", x: 84, y: 2, w: 15.5, tilt: -2 },
+  { id: "tarot", caption: "Tarot", note: "Just started learning!", image: "/about/tarot.jpg", tint: "#e6dccd", x: 52.5, y: 50, w: 15.5, tilt: 4 },
+  { id: "travel", caption: "Travel", note: "Fjaðrárgljúfur canyon, Iceland.", image: "/about/travel.jpg", tint: "#dbe5ec", x: 68.5, y: 46, w: 15.5, tilt: -3 },
+  { id: "cooking", caption: "Cooking", note: "Homemade chicken paitan ramen!", image: "/about/cooking.jpg", tint: "#efe1dc", x: 84.5, y: 51, w: 15, tilt: 2 },
 ];
 export const aboutCard = { x: 2, y: 5, w: 47 };

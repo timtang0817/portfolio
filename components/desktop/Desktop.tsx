@@ -378,15 +378,44 @@ function AboutCard() {
 }
 
 function Polaroid({ shot }: { shot: Snapshot }) {
+  const video = useRef<HTMLVideoElement>(null);
+  const reduce = useReducedMotion();
+  const play = () => {
+    if (!reduce) video.current?.play().catch(() => {});
+  };
+  const stop = () => {
+    const v = video.current;
+    if (v) {
+      v.pause();
+      v.currentTime = 0;
+    }
+  };
   return (
     <figure
       className={`${styles.polaroid} ${shot.image ? "" : styles.polaroidEmpty}`}
       style={{ "--tilt": `${shot.tilt}deg` } as React.CSSProperties}
       tabIndex={0}
+      aria-describedby={`snap-${shot.id}`}
+      onMouseEnter={play}
+      onMouseLeave={stop}
+      onFocus={play}
+      onBlur={stop}
     >
       <span className={styles.tape} aria-hidden="true" />
       <div className={styles.snap} style={{ background: shot.tint }}>
-        {shot.image ? (
+        {shot.video ? (
+          <video
+            ref={video}
+            className={styles.artImg}
+            src={shot.video}
+            poster={shot.image}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-label={shot.caption}
+          />
+        ) : shot.image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={shot.image} alt={shot.caption} className={styles.artImg} loading="lazy" />
         ) : (
@@ -394,6 +423,9 @@ function Polaroid({ shot }: { shot: Snapshot }) {
         )}
       </div>
       <figcaption className={styles.snapCaption}>{shot.caption}</figcaption>
+      <span id={`snap-${shot.id}`} className={styles.snapNote}>
+        {shot.note}
+      </span>
     </figure>
   );
 }
