@@ -251,12 +251,12 @@ export const about = {
   photo: "/tim.jpg",
   intro: [
     "I'm a product designer who started out in research. I spent two years studying how people really use XR at HTC Creative Labs, and now I design accessible products, like a team app for hockey players who are visually impaired.",
-    "Off screen you'll find me on the golf course, at the volleyball court, behind a drum kit, or reading tarot for friends.",
+    "Off screen you'll find me on the golf course, at the volleyball court, behind a drum kit, reading tarot for friends, traveling, or cooking.",
   ],
   facts: [
     { k: "Now", v: "UX Designer, The Dented Puck Foundation" },
     { k: "Based in", v: "[City]" },
-    { k: "Into", v: "Golf · Volleyball · Drums · Tarot" },
+    { k: "Into", v: "Golf · Volleyball · Drums · Tarot · Travel · Cooking" },
   ],
 };
 
@@ -267,7 +267,7 @@ export const snapshots: Snapshot[] = [
   { id: "volleyball", caption: "Volleyball", tint: "#f3e3c4", x: 68.5, y: 9, w: 13, tilt: 3 },
   { id: "drums", caption: "Drums", tint: "#e4dbe9", x: 84, y: 4, w: 13, tilt: -2 },
   { id: "tarot", caption: "Tarot", tint: "#e6dccd", x: 55, y: 52, w: 13, tilt: 4 },
-  { id: "life-1", caption: "[Life photo]", tint: "#dbe5ec", x: 70, y: 48, w: 13, tilt: -3 },
-  { id: "life-2", caption: "[Life photo]", tint: "#efe1dc", x: 85, y: 53, w: 12, tilt: 2 },
+  { id: "travel", caption: "Travel", tint: "#dbe5ec", x: 70, y: 48, w: 13, tilt: -3 },
+  { id: "cooking", caption: "Cooking", tint: "#efe1dc", x: 85, y: 53, w: 12, tilt: 2 },
 ];
 export const aboutCard = { x: 2, y: 5, w: 47 };
