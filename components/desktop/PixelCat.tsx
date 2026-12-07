@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import styles from "./Desktop.module.css";
 
-// Wully, a pixel tabby who wanders along the bottom of the About Me wall.
+// Wully, a pixel brown tabby who wanders along the bottom of the About Me wall.
 const PAL: Record<string, string> = {
-  K: "#3b2414",
-  O: "#e8913a",
-  D: "#b85f1e",
-  W: "#fff3e0",
-  P: "#f29b9b",
-  E: "#2a1a0e",
+  K: "#2b241d",
+  O: "#9a8468",
+  D: "#4a3d30",
+  W: "#c9b69b",
+  P: "#c98a7a",
+  E: "#6b8a3a",
 };
 const BODY = [
   ".K..................",
@@ -109,7 +109,11 @@ export function PixelCat({ active }: { active: boolean }) {
       <div className={styles.catSprite} style={{ transform: dir < 0 ? "scaleX(-1)" : undefined }}>
         <Sprite pose={pose} />
       </div>
-      <span className={styles.catNote}>This is my cat, Wully!</span>
+      <span className={styles.catNote}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/about/wully.jpg" alt="" className={styles.catPhoto} loading="lazy" />
+        This is my cat, Wully!
+      </span>
     </div>
   );
 }

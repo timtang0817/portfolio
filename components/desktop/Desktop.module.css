@@ -600,10 +600,12 @@
 .catNote {
   position: absolute; left: 50%; bottom: calc(100% + 8px);
   width: max-content; transform: translate(-50%, 4px);
-  padding: 5px 10px; border-radius: 8px; background: rgba(36, 34, 32, 0.9); color: #fff;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 6px 6px 8px; border-radius: 10px; background: rgba(36, 34, 32, 0.92); color: #fff;
   font-size: 12.5px; opacity: 0; pointer-events: none; transition: opacity 0.15s, transform 0.2s;
 }
 .cat:hover .catNote, .cat:focus-visible .catNote { opacity: 1; transform: translate(-50%, 0); }
 @media (max-width: 1023px) { .cat { display: none; } }
 .aboutCard .titlebar { height: 3.2cqw; min-height: 26px; }
 .aboutCard .file { font-size: max(11px, 1.15cqw); }
+.catPhoto { display: block; width: 150px; height: 150px; object-fit: cover; border-radius: 6px; }
