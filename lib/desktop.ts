@@ -73,12 +73,10 @@ export const contactItems: DockItem[] = [
   // TODO(Tim): replace with your Instagram handle
   { label: "Instagram", icon: "/dock/instagram.svg", href: "https://www.instagram.com/" },
   { label: "LinkedIn", icon: "/dock/linkedin.svg", href: "https://www.linkedin.com/in/tzutingtang/" },
-  {
-    label: "Résumé",
-    icon: "/dock/resume.svg",
-    href: "https://drive.google.com/file/d/1A3wY18nXhb0ccTkU8NvYhoKiXsI0VSEM/view?usp=sharing",
-  },
 ];
+
+// Résumé sits on the desktop as a file, under the folders.
+export const resumeLink = "https://drive.google.com/file/d/1A3wY18nXhb0ccTkU8NvYhoKiXsI0VSEM/view?usp=sharing";
 
 export type CaseStudy = {
   id: string;

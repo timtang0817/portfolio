@@ -1,8 +1,8 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { animate, motion, useDragControls, useMotionValue, useReducedMotion } from "framer-motion";
-import { about, aboutCard, albums, albumShelf, caseStudies, coffeeShelf, playground, snapshots, type CaseStudy, type PlaygroundItem, type Snapshot } from "@/lib/desktop";
+import { animate, motion, useDragControls, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { resumeLink, about, aboutCard, albums, albumShelf, caseStudies, coffeeShelf, playground, snapshots, type CaseStudy, type PlaygroundItem, type Snapshot } from "@/lib/desktop";
 import { Dock } from "./Dock";
 import { Intro } from "./Intro";
 import { MenuBar } from "./MenuBar";
@@ -123,6 +123,9 @@ function CaseWindow({
   const [canDrag, setCanDrag] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const { x, y, scale, opacity } = useFolderFly(ref, folder, shown, ready, order, lead);
+  const reduceMotion = useReducedMotion();
+  const hover = useSpring(1, { stiffness: 320, damping: 26 });
+  const shownScale = useTransform([scale, hover], ([a, b]) => (a as number) * (b as number));
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
@@ -136,7 +139,9 @@ function CaseWindow({
     <motion.article
       ref={ref}
       className={styles.window}
-      style={{ zIndex: z, x, y, scale, opacity }}
+      style={{ zIndex: z, x, y, scale: shownScale, opacity }}
+      onHoverStart={() => !reduceMotion && cs.href && hover.set(1.025)}
+      onHoverEnd={() => hover.set(1)}
       drag={canDrag && shown}
       dragControls={controls}
       dragListener={false}
@@ -173,7 +178,7 @@ function CaseWindow({
           </h2>
           <p className={styles.summary}>{cs.headline}</p>
           {cs.href ? (
-            <a href={cs.href} className={styles.link}>
+            <a href={cs.href} className={`${styles.link} ${styles.windowLink}`}>
               Read case study <span aria-hidden="true">→</span>
             </a>
           ) : (
@@ -685,6 +690,15 @@ export function Desktop() {
             onOpen={() => open("about")}
             folderRef={aboutFolder}
           />
+          <a className={styles.folder} href={resumeLink} target="_blank" rel="noopener noreferrer">
+            <div className={styles.folderIcon}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/dock/resume.svg" alt="" width={52} height={52} className={styles.fileIcon} />
+            </div>
+            <span className={styles.folderLabel}>
+              Résumé.pdf<span className={styles.srOnly}> (opens in a new tab)</span>
+            </span>
+          </a>
         </nav>
         <div className={styles.stageWrap} data-view={view}>
           <div className={styles.stage} inert={view !== "cases"} aria-hidden={view !== "cases"}>

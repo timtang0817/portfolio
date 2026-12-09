@@ -106,7 +106,7 @@
 
 .stageWrap {
   position: relative;
-  width: 75%;
+  width: calc(100% - 118px);
   height: calc(100dvh - 30px - 24px - 124px);
   min-height: 480px;
 }
@@ -388,7 +388,7 @@
 }
 
 /* ---------- window content ---------- */
-.body { flex: 1; min-height: 0; display: flex; flex-direction: row; }
+.body { flex: 1; min-height: 0; display: flex; flex-direction: row; position: relative; }
 
 .cover {
   width: 48%;
@@ -422,6 +422,11 @@
 .link, .soon { margin-top: auto; padding-top: 6px; font-size: 13.5px; font-weight: 600; }
 .link { color: #1d1d1f; text-underline-offset: 3px; }
 .soon { color: #6a6a6e; }
+.windowLink { outline: none; }
+.windowLink::after { content: ""; position: absolute; inset: 0; z-index: 1; cursor: pointer; }
+.window:has(.windowLink:hover) .link { text-decoration: underline; }
+.window:has(.windowLink:focus-visible) { outline: 3px solid #2F7CF6; outline-offset: 3px; }
+.fileIcon { display: block; width: 52px; height: 52px; margin: 0 6px; }
 
 .srOnly {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;

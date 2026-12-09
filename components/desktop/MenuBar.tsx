@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { caseStudies, contactItems } from "@/lib/desktop";
+import { caseStudies, contactItems, resumeLink } from "@/lib/desktop";
 import styles from "./MenuBar.module.css";
 
 type Item =
@@ -12,7 +12,7 @@ type Menu = { id: string; label: React.ReactNode; aria: string; bold?: boolean; 
 
 const email = contactItems.find((c) => c.label === "Email")?.href ?? "mailto:";
 const linkedin = contactItems.find((c) => c.label === "LinkedIn")?.href ?? "#";
-const resume = contactItems.find((c) => c.label === "Résumé")?.href ?? "#";
+const resume = resumeLink;
 
 function AppleLogo() {
   return (
