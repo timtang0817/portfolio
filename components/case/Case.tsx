@@ -328,6 +328,8 @@ export type FlowLane = {
   name: string;
   who?: string;
   mine?: boolean;
+  /** Steps are options, not a sequence (no arrows). */
+  set?: boolean;
   steps: string[];
   branches?: { label: string; steps: string[] }[];
 };
@@ -350,7 +352,7 @@ export function FlowMap({ lanes }: { lanes: FlowLane[] }) {
             {lane.who && <span className={styles.flowWho}>{lane.who}</span>}
             {lane.mine && <span className={styles.flowMine}>I owned this</span>}
           </header>
-          <ol className={styles.flowSteps}>
+          <ol className={`${styles.flowSteps} ${lane.set ? styles.flowSet : ""}`}>
             {lane.steps.map((s, i) => (
               <li key={i} className={styles.flowStep}>{s}</li>
             ))}

@@ -252,11 +252,11 @@ export default function DentedPuck() {
                 who: "Players, coaches, team staff",
                 mine: true,
                 steps: [
-                  "Open an invite link or the app",
-                  "Sign up with email and password",
-                  "Verify email (link expires in 10 min)",
-                  "Who is this account for? An adult, or a guardian and a minor",
-                  "Profile and accessibility preferences",
+                  "Invite link or app",
+                  "Sign up with email",
+                  "Verify email (10-min link)",
+                  "Who’s it for? Adult, or guardian + minor",
+                  "Profile + accessibility settings",
                   "Find a team",
                 ],
               },
@@ -337,6 +337,7 @@ export default function DentedPuck() {
               {
                 name: "Profile and settings",
                 who: "Everyone",
+                set: true,
                 steps: [
                   "Notifications and text size",
                   "Link a calendar",

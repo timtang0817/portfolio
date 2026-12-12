@@ -566,20 +566,36 @@
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
   align-items: stretch;
-  gap: 0.5rem 1.6rem;
+  gap: 1.5rem;
+  flex: 1 1 auto;
 }
 .flowStep {
+  flex: 1 1 0;
+  min-width: 0;
   position: relative;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   line-height: 1.35;
   color: var(--ink-2);
   background: var(--bg);
   border: 1px solid var(--line-soft);
   border-radius: 9px;
-  padding: 0.5rem 0.75rem;
-  max-width: 13rem;
+  padding: 0.55rem 0.7rem;
+}
+.flowSet .flowStep::after { content: none !important; }
+.flowSet { gap: 0.6rem; }
+@media (max-width: 720px) {
+  .flowSteps { flex-direction: column; gap: 1.3rem; }
+  .flowSet { gap: 0.5rem; }
+  .flowStep:not(:last-child)::after {
+    content: "↓";
+    right: auto;
+    left: 1rem;
+    top: auto;
+    bottom: -1.25rem;
+    transform: none;
+  }
+  .flowBranch { flex-direction: column; align-items: stretch; }
 }
 .flowStep:not(:last-child)::after {
   content: "→";
@@ -592,7 +608,6 @@
 }
 .flowBranch {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 0.9rem;
   margin-top: 0.7rem;
