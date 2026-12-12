@@ -236,10 +236,13 @@ export default function DentedPuck() {
         </Section>
 
         <Section id="next" num="07" name="Validation and next steps">
-          <Heading>Built on audits and guidelines. Testing with players comes next.</Heading>
+          <Heading>Checked with screen readers. Testing with players comes next.</Heading>
           <Prose>
             <p>
-              The design hasn’t been tested with screen reader users yet. Next
+              I tested every flow myself with VoiceOver and TalkBack, checking
+              labels, reading order and focus against the annotations. It hasn’t
+              been tested with screen reader users who are visually impaired
+              yet. Next
               semester we plan to [test the core flows (sign-up, RSVP, team
               chat) with players who are visually impaired]. The app launches in
               April 2027, and after launch we’ll watch [which numbers: RSVP
