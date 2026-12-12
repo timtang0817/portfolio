@@ -198,8 +198,8 @@ export function Rows({
   valLabel,
   items,
 }: {
-  keyLabel: string;
-  valLabel: string;
+  keyLabel?: string;
+  valLabel?: string;
   items: { key: string; val: ReactNode }[];
 }) {
   return (
@@ -207,11 +207,11 @@ export function Rows({
       {items.map((it, i) => (
         <div key={i} className={styles.row2}>
           <div className={styles.rowKey}>
-            {i === 0 && <span className={styles.rowHint}>{keyLabel}</span>}
+            {i === 0 && keyLabel && <span className={styles.rowHint}>{keyLabel}</span>}
             {it.key}
           </div>
           <div className={styles.rowVal}>
-            {i === 0 && <span className={styles.rowHint}>{valLabel}</span>}
+            {i === 0 && valLabel && <span className={styles.rowHint}>{valLabel}</span>}
             {it.val}
           </div>
         </div>

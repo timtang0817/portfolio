@@ -55,7 +55,7 @@ export default function DentedPuck() {
 
         <Impact
           items={[
-            { value: "200+", label: "Active players supported at launch" },
+            { value: "200+", label: "Players the app is built for" },
             { value: "80+", label: "Screens annotated for screen readers, built directly by engineers" },
             { value: "6+", label: "Flows designed from scratch" },
             { value: "19+", label: "Teams supported, and growing" },
@@ -71,8 +71,6 @@ export default function DentedPuck() {
 
         <Section id="tldr" num="00" name="TL;DR">
           <Rows
-            keyLabel="Question"
-            valLabel="Answer"
             items={[
               {
                 key: "Problem",
@@ -84,7 +82,7 @@ export default function DentedPuck() {
               },
               {
                 key: "My part",
-                val: "Designed flows and screens, and annotated all 80+ screens with screen reader tags and reading order that engineers built from directly.",
+                val: "I owned the registration, login and chat flows, set up the screen reader annotation system all 80+ screens follow, built the design system, and ran accessibility tests.",
               },
               {
                 key: "Result",
