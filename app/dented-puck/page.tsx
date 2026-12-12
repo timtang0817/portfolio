@@ -14,7 +14,8 @@ import {
   Feature,
   NextProject,
   Impact,
-  FlowMap,
+  SideBySide,
+  FigmaEmbed,
 } from "@/components/case/Case";
 import { CaseNav } from "@/components/case/CaseNav";
 
@@ -56,10 +57,10 @@ export default function DentedPuck() {
 
         <Impact
           items={[
-            { value: "200+", label: "Players the app is built for" },
+            { value: "300–500", label: "Users expected at launch" },
             { value: "80+", label: "Screens annotated for screen readers, built directly by engineers" },
             { value: "6+", label: "Flows designed from scratch" },
-            { value: "19+", label: "Teams supported, and growing" },
+            { value: "~30", label: "Teams across the U.S. and Canada" },
           ]}
         />
 
@@ -87,7 +88,7 @@ export default function DentedPuck() {
               },
               {
                 key: "Result",
-                val: "Launching April 2027 for 200+ players across 19+ teams.",
+                val: "Launching April 2027 for 300 to 500 users across about 30 teams in the U.S. and Canada.",
               },
             ]}
           />
@@ -95,26 +96,32 @@ export default function DentedPuck() {
 
         <Section id="context" num="01" name="Context">
           <Heading>A growing sport running on tools that weren’t built for its players.</Heading>
-          <Prose>
-            <p>
-              The Dented Puck Foundation is a nonprofit that grows and supports
-              blind hockey. It works with about 15 active teams in the U.S. and
-              a similar number in Canada. Teams range from 6 players to 20+
-              players with 40+ volunteers, and players range from 12 to 65 years
-              old, some fully blind, some with partial vision or color
-              blindness.
-            </p>
-            <p>
-              Teams were coordinating through TeamSnap, SportsEngine, email and
-              personal messages, none of them built around screen readers.
-              Players couldn’t reliably check schedules, get updates or reach
-              staff on their own, and players without a local team had no way to
-              find the wider community. The foundation asked for one
-              accessibility-first app to run teams, communicate and discover
-              events, for 300 to 500 users at launch and built to grow
-              internationally.
-            </p>
-          </Prose>
+          <SideBySide
+            src="https://images.squarespace-cdn.com/content/v1/637fbd6ed85c037faa376939/2a2fe2cc-d804-4b54-bce4-ac9084e00f08/Photo+May+15%2C+10+14+28+AM.jpg?format=1500w"
+            alt="Blind hockey players in black and yellow Dented Pucks jerseys huddle on the ice with the opposing team in red."
+            credit="Photo: The Dented Puck Foundation"
+          >
+            <Prose>
+              <p>
+                The Dented Puck Foundation is a nonprofit that grows and supports
+                blind hockey. It works with about 15 active teams in the U.S. and
+                a similar number in Canada. Teams range from 6 players to 20+
+                players with 40+ volunteers, and players range from 12 to 65 years
+                old, some fully blind, some with partial vision or color
+                blindness.
+              </p>
+              <p>
+                Teams were coordinating through TeamSnap, SportsEngine, email and
+                personal messages, none of them built around screen readers.
+                Players couldn’t reliably check schedules, get updates or reach
+                staff on their own, and players without a local team had no way to
+                find the wider community. The foundation asked for one
+                accessibility-first app to run teams, communicate and discover
+                events, for 300 to 500 users at launch and built to grow
+                internationally.
+              </p>
+            </Prose>
+          </SideBySide>
           <Rows
             keyLabel="Constraint"
             valLabel="What it meant for the design"
@@ -242,110 +249,13 @@ export default function DentedPuck() {
           <Prose>
             <p>
               The app is built around six flows for players, coaches and team
-              staff. I owned registration, login and chat, highlighted below.
+              staff. I owned registration, login and chat, the yellow sections below.
             </p>
           </Prose>
-          <FlowMap
-            lanes={[
-              {
-                name: "Registration",
-                who: "Players, coaches, team staff",
-                mine: true,
-                steps: [
-                  "Invite link or app",
-                  "Sign up with email",
-                  "Verify email (10-min link)",
-                  "Who’s it for? Adult, or guardian + minor",
-                  "Profile + accessibility settings",
-                  "Find a team",
-                ],
-              },
-              {
-                name: "Login",
-                who: "Returning users",
-                mine: true,
-                steps: [
-                  "Log in with email and password",
-                  "Stay signed in next time",
-                  "Home",
-                ],
-                branches: [
-                  {
-                    label: "Forgot password",
-                    steps: ["Reset link sent by email", "Set a new password"],
-                  },
-                ],
-              },
-              {
-                name: "Find a team",
-                who: "Players and coaches",
-                steps: [
-                  "Search teams nearby",
-                  "Team page: Join or Follow",
-                  "Request pending until a coach approves",
-                  "On the roster: see events, RSVP",
-                ],
-                branches: [
-                  {
-                    label: "Follow",
-                    steps: ["See the team’s public events and announcements on Home"],
-                  },
-                  {
-                    label: "Create a team",
-                    steps: [
-                      "Team name, age group, location",
-                      "Pending until an admin approves",
-                      "Become the team’s coach",
-                    ],
-                  },
-                  {
-                    label: "Denied",
-                    steps: ["See the reason", "Reapply when allowed"],
-                  },
-                ],
-              },
-              {
-                name: "Home",
-                who: "Everyone",
-                steps: [
-                  "Teams you joined and follow",
-                  "Pick an event",
-                  "Date, time, location and RSVP",
-                ],
-                branches: [
-                  {
-                    label: "Announcements",
-                    steps: ["Pick an announcement", "Who posted it, when, and the full message"],
-                  },
-                ],
-              },
-              {
-                name: "Chat",
-                who: "Players, coaches, team staff",
-                mine: true,
-                steps: [
-                  "Chat",
-                  "Team group chat with players, coaches and staff",
-                ],
-                branches: [
-                  {
-                    label: "Direct",
-                    steps: ["Contacts by team", "Chat with a coach or team staff"],
-                  },
-                ],
-              },
-              {
-                name: "Profile and settings",
-                who: "Everyone",
-                set: true,
-                steps: [
-                  "Notifications and text size",
-                  "Link a calendar",
-                  "Manage child accounts",
-                  "Edit personal info (re-verify to change)",
-                ],
-              },
-            ]}
+          <FigmaEmbed
+            fileUrl="https://www.figma.com/board/HIq9ieGYfj54yeuBHTvS1x/Dented-Puck-User-flows"
+            title="Dented Puck user flows in FigJam: registration, login, finding a team, home and chat"
+            caption="Drag to pan, scroll to zoom. Yellow sections are the flows I owned."
           />
           <MediaFrame
             src="/dented-puck/community.png"

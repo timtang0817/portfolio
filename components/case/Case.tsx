@@ -372,3 +372,58 @@ export function FlowMap({ lanes }: { lanes: FlowLane[] }) {
     </Reveal>
   );
 }
+
+/** Text on the left, a photo on the right (stacks on small screens). */
+export function SideBySide({
+  children,
+  src,
+  alt,
+  credit,
+}: {
+  children: ReactNode;
+  src: string;
+  alt: string;
+  credit?: ReactNode;
+}) {
+  return (
+    <div className={styles.sideBySide}>
+      <div>{children}</div>
+      <Reveal>
+        <figure className={styles.sidePhoto}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={alt} loading="lazy" />
+          {credit && <figcaption>{credit}</figcaption>}
+        </figure>
+      </Reveal>
+    </div>
+  );
+}
+
+/** A live, pannable FigJam/Figma embed with a link to open the file. */
+export function FigmaEmbed({
+  fileUrl,
+  title,
+  caption,
+}: {
+  fileUrl: string;
+  title: string;
+  caption?: ReactNode;
+}) {
+  const src = fileUrl.replace("https://www.figma.com/", "https://embed.figma.com/") +
+    (fileUrl.includes("?") ? "&" : "?") + "embed-host=tim-portfolio";
+  return (
+    <Reveal>
+      <figure className={styles.figmaEmbed}>
+        <div className={styles.figmaFrame}>
+          <iframe src={src} title={title} loading="lazy" allowFullScreen />
+        </div>
+        <figcaption>
+          {caption}{" "}
+          <a href={fileUrl} target="_blank" rel="noreferrer">
+            Open in FigJam<span className={styles.srOnly}> (opens in a new tab)</span> ↗
+          </a>
+        </figcaption>
+      </figure>
+    </Reveal>
+  );
+}
