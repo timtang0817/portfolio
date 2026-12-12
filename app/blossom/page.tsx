@@ -97,12 +97,12 @@ export default function Blossom() {
           <Prose>
             <p>
               After the pandemic, hybrid and remote work became normal. Without
-              a commute or an office to leave, many people found it hard to
-              mentally switch off from work, which led to stress, fatigue and
+              a commute or an office to leave, many people found it hard to{" "}
+              <strong>mentally switch off from work</strong>, which led to stress, fatigue and
               lower productivity.
             </p>
             <p>
-              We wanted a way to make stress visible and encourage a break,
+              We wanted a way to <strong>make stress visible</strong> and encourage a break,
               without asking people to track yet another number.
             </p>
           </Prose>
@@ -145,7 +145,7 @@ export default function Blossom() {
           <Prose>
             <p>
               Blossom reads heart rate variability (HRV) to estimate stress. As
-              stress rises, the flower wilts and its light turns red, nudging
+              stress rises, <strong>the flower wilts and its light turns red</strong>, nudging
               you to step outside. When you come back from a break, it blooms
               again.
             </p>

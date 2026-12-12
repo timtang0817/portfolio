@@ -103,12 +103,13 @@ export default function Spendifique() {
           <Prose>
             <p>
               Spendifique is an expense-management MVP by Fingarde. When I
-              joined, it had a working product and early beta users, but no UX
-              research behind it. Product decisions came from the team’s CPA
+              joined, it had a working product and early beta users, but{" "}
+              <strong>no UX research behind it</strong>. Product decisions came from the team’s CPA
               expertise.
             </p>
             <p>
-              Our job was to find where non-experts got stuck before the public
+              Our job was to find{" "}
+              <strong>where non-experts got stuck</strong> before the public
               launch, and fix the parts of the product they touched most.
             </p>
           </Prose>
@@ -285,7 +286,7 @@ export default function Spendifique() {
           </Callout>
           <Prose>
             <p>
-              We didn’t build it for this release. It was too large for the
+              <strong>We didn’t build it for this release.</strong> It was too large for the
               scope we had, and sharing financial information between businesses
               raises privacy risks we couldn’t design around in time.
             </p>
@@ -301,7 +302,7 @@ export default function Spendifique() {
           <Heading>Shipped, not yet measured.</Heading>
           <Prose>
             <p>
-              The redesign shipped to Spendifique’s users. We didn’t run a
+              <strong>The redesign shipped to Spendifique’s users.</strong> We didn’t run a
               formal usability study before launch, so I can’t claim measured
               results yet. Here is how I’d judge whether each decision worked:
             </p>

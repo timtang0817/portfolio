@@ -100,9 +100,9 @@ export default function HTC() {
               tool exploration, and accessibility research.
             </p>
             <p>
-              Instead of studying one feature, I focused on how people use XR
-              devices and platforms in real situations, and turned that into
-              product opportunities for software, UX and hardware teams.
+              Instead of studying one feature, I focused on how{" "}
+              <strong>people use XR devices and platforms in real situations</strong>, and turned that into{" "}
+              <strong>product opportunities</strong> for software, UX and hardware teams.
             </p>
           </Prose>
         </Section>

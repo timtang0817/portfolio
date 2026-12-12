@@ -95,7 +95,7 @@ export default function DentedPuck() {
         </Section>
 
         <Section id="context" num="01" name="Context">
-          <Heading>A growing sport running on tools that weren’t built for its players.</Heading>
+          <Heading>Blind hockey was running on apps its players couldn’t use.</Heading>
           <SideBySide
             src="https://images.squarespace-cdn.com/content/v1/637fbd6ed85c037faa376939/2a2fe2cc-d804-4b54-bce4-ac9084e00f08/Photo+May+15%2C+10+14+28+AM.jpg?format=1500w"
             alt="Blind hockey players in black and yellow Dented Pucks jerseys huddle on the ice with the opposing team in red."
@@ -104,21 +104,37 @@ export default function DentedPuck() {
             <Prose>
               <p>
                 The Dented Puck Foundation is a nonprofit that grows and supports
-                blind hockey. It works with about 15 active teams in the U.S. and
-                a similar number in Canada. Teams range from 6 players to 20+
-                players with 40+ volunteers, and players range from 12 to 65 years
-                old, some fully blind, some with partial vision or color
+                blind hockey. It works with{" "}
+                <strong>about 15 active teams in the U.S. and a similar number in
+                Canada</strong>. Teams range from 6 players to 20+
+                players with 40+ volunteers, and players range from{" "}
+                <strong>12 to 65 years old</strong>, some fully blind, some with partial vision or color
                 blindness.
               </p>
               <p>
-                Teams were coordinating through TeamSnap, SportsEngine, email and
-                personal messages, none of them built around screen readers.
-                Players couldn’t reliably check schedules, get updates or reach
-                staff on their own, and players without a local team had no way to
-                find the wider community. The foundation asked for one
-                accessibility-first app to run teams, communicate and discover
-                events, for 300 to 500 users at launch and built to grow
-                internationally.
+                Teams ran on TeamSnap, SportsEngine, email and texts,{" "}
+                <strong>none built for screen readers</strong>. That caused
+                three problems:
+              </p>
+              <ul className={caseStyles.problemList}>
+                <li>
+                  <strong>Access:</strong> players couldn’t check schedules or
+                  updates on their own.
+                </li>
+                <li>
+                  <strong>Coordination:</strong> coaches, guardians and staff
+                  struggled to track attendance and plan events.
+                </li>
+                <li>
+                  <strong>Community:</strong> players without a local team had
+                  no way to find one.
+                </li>
+              </ul>
+              <p>
+                The foundation asked for{" "}
+                <strong>one accessibility-first app</strong> to run teams,
+                communicate and discover events, for 300 to 500 users at launch
+                and built to grow internationally.
               </p>
             </Prose>
           </SideBySide>
@@ -128,7 +144,7 @@ export default function DentedPuck() {
             items={[
               {
                 key: "Screen readers first",
-                val: "Every screen had to work with VoiceOver and TalkBack and meet WCAG 2.2 AA, so layout followed reading order, not the other way round.",
+                val: "Every screen had to work with VoiceOver and the player’s own text size settings, and meet WCAG AA. Braille and audio descriptions were left as stretch goals.",
               },
               {
                 key: "18px minimum text",
@@ -142,10 +158,6 @@ export default function DentedPuck() {
                 key: "Users from 12 to 65",
                 val: "Minors need a guardian, so registration had to handle an adult signing up for themselves or for a child, without making either path longer.",
               },
-              {
-                key: "Work with the tools they already use",
-                val: "Accessibility meant fitting into each player’s own screen reader and text size settings. Braille support and audio descriptions were left as stretch goals.",
-              },
             ]}
           />
         </Section>
@@ -154,14 +166,13 @@ export default function DentedPuck() {
           <Heading>The apps teams already used weren’t built for players who can’t see the screen.</Heading>
           <Prose>
             <p>
-              We didn’t have time for formal research before design started, so
+              <strong>We didn’t have time for formal research</strong> before design started, so
               we learned from three places. I mapped the sign-up, home, roster
               and schedule flows of <strong>TeamSnap</strong> and{" "}
               <strong>SportsEngine</strong> screen by screen and read through
               TeamSnap’s community requests. We studied how WhatsApp, Discord,
               Slack, Meetup and Luma handle chat, settings and text size, and
-              worked from Apple’s VoiceOver guidelines, Google’s TalkBack
-              labeling guide and the Helen Keller National Center’s writing on
+              worked from Apple’s VoiceOver guidelines and the Helen Keller National Center’s writing on
               Braille users. And we talked informally with the client and with a
               player who is visually impaired. [What did they tell you? One line.]
             </p>
@@ -172,7 +183,7 @@ export default function DentedPuck() {
               "Calendars scroll sideways and buttons are small, so they’re hard to find by touch or with zoom.",
               "Urgent updates and team banter share one chat, with no way to mute one and keep the other.",
               "Nothing reflects blind hockey itself: IBSF vision classifications (a line-up can’t exceed 14 points of vision on the ice) or the sighted guides who support players.",
-              "Braille input lives in the phone’s system settings (the VoiceOver rotor, the TalkBack keyboard), so the app has to work with it, not rebuild it.",
+              "Braille input lives in the phone’s system settings (the VoiceOver rotor), so the app has to work with it, not rebuild it.",
             ]}
           />
           <MediaFrame
@@ -249,7 +260,7 @@ export default function DentedPuck() {
           <Prose>
             <p>
               The app is built around six flows for players, coaches and team
-              staff. I owned registration, login and chat.
+              staff. <strong>I owned registration, login and chat.</strong>
             </p>
           </Prose>
           <FigmaEmbed
@@ -269,9 +280,10 @@ export default function DentedPuck() {
           <Heading>Checked with screen readers. Testing with players comes next.</Heading>
           <Prose>
             <p>
-              I tested every flow myself with VoiceOver and TalkBack, checking
+              <strong>I tested every flow myself with VoiceOver</strong>, checking
               labels, reading order and focus against the annotations. It hasn’t
-              been tested with screen reader users who are visually impaired
+              been{" "}
+              <strong>tested with screen reader users who are visually impaired</strong>{" "}
               yet. Next
               semester we plan to [test the core flows (sign-up, RSVP, team
               chat) with players who are visually impaired]. The app launches in
