@@ -323,3 +323,50 @@ export function Impact({
     </section>
   );
 }
+
+export type FlowLane = {
+  name: string;
+  who?: string;
+  mine?: boolean;
+  steps: string[];
+  branches?: { label: string; steps: string[] }[];
+};
+
+/** A clean map of user flows: one lane per flow, steps in order. Lanes Tim owned are highlighted. */
+export function FlowMap({ lanes }: { lanes: FlowLane[] }) {
+  return (
+    <Reveal className={styles.flowMap}>
+      <p className={styles.flowLegend}>
+        <span className={styles.flowLegendSwatch} aria-hidden /> Flows I owned
+      </p>
+      {lanes.map((lane) => (
+        <section
+          key={lane.name}
+          className={`${styles.flowLane} ${lane.mine ? styles.flowLaneMine : ""}`}
+          aria-label={`${lane.name} flow${lane.mine ? ", owned by me" : ""}`}
+        >
+          <header className={styles.flowLaneHead}>
+            <h4 className={styles.flowLaneName}>{lane.name}</h4>
+            {lane.who && <span className={styles.flowWho}>{lane.who}</span>}
+            {lane.mine && <span className={styles.flowMine}>I owned this</span>}
+          </header>
+          <ol className={styles.flowSteps}>
+            {lane.steps.map((s, i) => (
+              <li key={i} className={styles.flowStep}>{s}</li>
+            ))}
+          </ol>
+          {lane.branches?.map((b) => (
+            <div key={b.label} className={styles.flowBranch}>
+              <span className={styles.flowBranchLabel}>{b.label}</span>
+              <ol className={styles.flowSteps}>
+                {b.steps.map((s, i) => (
+                  <li key={i} className={styles.flowStep}>{s}</li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </section>
+      ))}
+    </Reveal>
+  );
+}

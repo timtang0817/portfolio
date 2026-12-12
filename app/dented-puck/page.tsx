@@ -14,6 +14,7 @@ import {
   Feature,
   NextProject,
   Impact,
+  FlowMap,
 } from "@/components/case/Case";
 import { CaseNav } from "@/components/case/CaseNav";
 
@@ -227,6 +228,113 @@ export default function DentedPuck() {
 
         <Section id="design" num="06" name="Final design">
           <Heading>[Final design: interactive hi-fi flows]</Heading>
+          <Prose>
+            <p>
+              The app is built around six flows for players, coaches and team
+              staff. I owned registration, login and chat, highlighted below.
+            </p>
+          </Prose>
+          <FlowMap
+            lanes={[
+              {
+                name: "Registration",
+                who: "Players, coaches, team staff",
+                mine: true,
+                steps: [
+                  "Open an invite link or the app",
+                  "Sign up with email and password",
+                  "Verify email (link expires in 10 min)",
+                  "Who is this account for? An adult, or a guardian and a minor",
+                  "Profile and accessibility preferences",
+                  "Find a team",
+                ],
+              },
+              {
+                name: "Login",
+                who: "Returning users",
+                mine: true,
+                steps: [
+                  "Log in with email and password",
+                  "Stay signed in next time",
+                  "Home",
+                ],
+                branches: [
+                  {
+                    label: "Forgot password",
+                    steps: ["Reset link sent by email", "Set a new password"],
+                  },
+                ],
+              },
+              {
+                name: "Find a team",
+                who: "Players and coaches",
+                steps: [
+                  "Search teams nearby",
+                  "Team page: Join or Follow",
+                  "Request pending until a coach approves",
+                  "On the roster: see events, RSVP",
+                ],
+                branches: [
+                  {
+                    label: "Follow",
+                    steps: ["See the team’s public events and announcements on Home"],
+                  },
+                  {
+                    label: "Create a team",
+                    steps: [
+                      "Team name, age group, location",
+                      "Pending until an admin approves",
+                      "Become the team’s coach",
+                    ],
+                  },
+                  {
+                    label: "Denied",
+                    steps: ["See the reason", "Reapply when allowed"],
+                  },
+                ],
+              },
+              {
+                name: "Home",
+                who: "Everyone",
+                steps: [
+                  "Teams you joined and follow",
+                  "Pick an event",
+                  "Date, time, location and RSVP",
+                ],
+                branches: [
+                  {
+                    label: "Announcements",
+                    steps: ["Pick an announcement", "Who posted it, when, and the full message"],
+                  },
+                ],
+              },
+              {
+                name: "Chat",
+                who: "Players, coaches, team staff",
+                mine: true,
+                steps: [
+                  "Chat",
+                  "Team group chat with players, coaches and staff",
+                ],
+                branches: [
+                  {
+                    label: "Direct",
+                    steps: ["Contacts by team", "Chat with a coach or team staff"],
+                  },
+                ],
+              },
+              {
+                name: "Profile and settings",
+                who: "Everyone",
+                steps: [
+                  "Notifications and text size",
+                  "Link a calendar",
+                  "Manage child accounts",
+                  "Edit personal info (re-verify to change)",
+                ],
+              },
+            ]}
+          />
           <MediaFrame
             src="/dented-puck/community.png"
             label="Discover tab with upcoming events and teams nearby, and the Find a team list"
