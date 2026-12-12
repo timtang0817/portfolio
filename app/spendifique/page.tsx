@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Nav } from "@/components/Nav";
+import { MenuBar } from "@/components/desktop/MenuBar";
 import { Footer } from "@/components/Footer";
 import caseStyles from "@/components/case/case.module.css";
 import {
@@ -14,6 +14,7 @@ import {
   Insights,
   Feature,
   NextProject,
+  Impact,
 } from "@/components/case/Case";
 import { CaseNav } from "@/components/case/CaseNav";
 
@@ -37,11 +38,10 @@ export const metadata: Metadata = {
 export default function Spendifique() {
   return (
     <>
-      <Nav />
+      <MenuBar />
       <CaseNav items={sections} />
       <main className={caseStyles.page}>
         <CaseHeader
-          tag="Case Study"
           category="Fintech · Product Design · Shipped"
           title="Spendifique"
           subtitle="Helping founders understand their money without an accounting degree. Early users could see their numbers but didn’t know what to do with them, so I redesigned navigation, the dashboard, and onboarding around one question: what does a non-expert need to decide next?"
@@ -51,6 +51,16 @@ export default function Spendifique() {
             { label: "Team", value: "Designer (me), researcher, engineer, CEO" },
             { label: "Client", value: "Fingarde" },
           ]}
+        />
+
+        <Impact
+          items={[
+            { value: "Shipped", label: "Redesign launched to production" },
+            { value: "3", label: "Core areas redesigned: navigation, dashboard and onboarding" },
+            { value: "5", label: "Founder interviews behind every decision" },
+            { value: "3.5× faster", label: "Prototyping: 1 week down to 2 days with Lovable and ChatGPT" },
+          ]}
+          note="No usability study before launch, so there are no measured outcomes yet. See Validation for what I’d track."
         />
 
         <MediaFrame
@@ -327,7 +337,7 @@ export default function Spendifique() {
         <NextProject
           meta="Next project"
           name="HTC Creative Labs"
-          href="/#work"
+          href="/htc"
         />
       </main>
       <Footer />

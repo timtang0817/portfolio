@@ -11,7 +11,7 @@ export function CaseHeader({
   subtitle,
   meta,
 }: {
-  tag: string;
+  tag?: string;
   category: string;
   title: string;
   subtitle: string;
@@ -26,7 +26,7 @@ export function CaseHeader({
       </Reveal>
       <Reveal delay={0.04}>
         <div className={styles.kicker}>
-          <span className={styles.tag}>{tag}</span>
+          {tag && <span className={styles.tag}>{tag}</span>}
           <span className={styles.cat}>{category}</span>
         </div>
       </Reveal>
@@ -198,8 +198,8 @@ export function Rows({
   valLabel,
   items,
 }: {
-  keyLabel: string;
-  valLabel: string;
+  keyLabel?: string;
+  valLabel?: string;
   items: { key: string; val: ReactNode }[];
 }) {
   return (
@@ -207,11 +207,11 @@ export function Rows({
       {items.map((it, i) => (
         <div key={i} className={styles.row2}>
           <div className={styles.rowKey}>
-            {i === 0 && <span className={styles.rowHint}>{keyLabel}</span>}
+            {i === 0 && keyLabel && <span className={styles.rowHint}>{keyLabel}</span>}
             {it.key}
           </div>
           <div className={styles.rowVal}>
-            {i === 0 && <span className={styles.rowHint}>{valLabel}</span>}
+            {i === 0 && valLabel && <span className={styles.rowHint}>{valLabel}</span>}
             {it.val}
           </div>
         </div>
@@ -292,5 +292,138 @@ export function NextProject({
         <span className={styles.nextArrow} aria-hidden="true">↗</span>
       </a>
     </div>
+  );
+}
+
+// Headline results, shown right under the case header.
+export function Impact({
+  items,
+  note,
+}: {
+  items: { value: ReactNode; label: string }[];
+  note?: ReactNode;
+}) {
+  return (
+    <section className={`${styles.col} ${styles.impact}`} aria-label="Impact">
+      <Reveal>
+        <div className={styles.sectionLabel}>
+          <span className={styles.num}>★</span>
+          <span className={styles.name}>Impact</span>
+        </div>
+      </Reveal>
+      <div className={styles.impactGrid} data-count={items.length}>
+        {items.map((m, i) => (
+          <Reveal key={i} className={styles.impactItem} delay={i * 0.04}>
+            <span className={styles.impactValue}>{m.value}</span>
+            <span className={styles.impactLabel}>{m.label}</span>
+          </Reveal>
+        ))}
+      </div>
+      {note && <p className={styles.impactNote}>{note}</p>}
+    </section>
+  );
+}
+
+export type FlowLane = {
+  name: string;
+  who?: string;
+  mine?: boolean;
+  /** Steps are options, not a sequence (no arrows). */
+  set?: boolean;
+  steps: string[];
+  branches?: { label: string; steps: string[] }[];
+};
+
+/** A clean map of user flows: one lane per flow, steps in order. Lanes Tim owned are highlighted. */
+export function FlowMap({ lanes }: { lanes: FlowLane[] }) {
+  return (
+    <Reveal className={styles.flowMap}>
+      <p className={styles.flowLegend}>
+        <span className={styles.flowLegendSwatch} aria-hidden /> Flows I owned
+      </p>
+      {lanes.map((lane) => (
+        <section
+          key={lane.name}
+          className={`${styles.flowLane} ${lane.mine ? styles.flowLaneMine : ""}`}
+          aria-label={`${lane.name} flow${lane.mine ? ", owned by me" : ""}`}
+        >
+          <header className={styles.flowLaneHead}>
+            <h4 className={styles.flowLaneName}>{lane.name}</h4>
+            {lane.who && <span className={styles.flowWho}>{lane.who}</span>}
+            {lane.mine && <span className={styles.flowMine}>I owned this</span>}
+          </header>
+          <ol className={`${styles.flowSteps} ${lane.set ? styles.flowSet : ""}`}>
+            {lane.steps.map((s, i) => (
+              <li key={i} className={styles.flowStep}>{s}</li>
+            ))}
+          </ol>
+          {lane.branches?.map((b) => (
+            <div key={b.label} className={styles.flowBranch}>
+              <span className={styles.flowBranchLabel}>{b.label}</span>
+              <ol className={styles.flowSteps}>
+                {b.steps.map((s, i) => (
+                  <li key={i} className={styles.flowStep}>{s}</li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </section>
+      ))}
+    </Reveal>
+  );
+}
+
+/** Text on the left, a photo on the right (stacks on small screens). */
+export function SideBySide({
+  children,
+  src,
+  alt,
+  credit,
+}: {
+  children: ReactNode;
+  src: string;
+  alt: string;
+  credit?: ReactNode;
+}) {
+  return (
+    <div className={styles.sideBySide}>
+      <div>{children}</div>
+      <Reveal>
+        <figure className={styles.sidePhoto}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={src} alt={alt} loading="lazy" />
+          {credit && <figcaption>{credit}</figcaption>}
+        </figure>
+      </Reveal>
+    </div>
+  );
+}
+
+/** A live, pannable FigJam/Figma embed with a link to open the file. */
+export function FigmaEmbed({
+  fileUrl,
+  title,
+  caption,
+}: {
+  fileUrl: string;
+  title: string;
+  caption?: ReactNode;
+}) {
+  const src = fileUrl.replace("https://www.figma.com/", "https://embed.figma.com/") +
+    (fileUrl.includes("?") ? "&" : "?") + "embed-host=tim-portfolio";
+  return (
+    <Reveal>
+      <figure className={styles.figmaEmbed}>
+        <div className={styles.figmaFrame}>
+          <iframe src={src} title={title} loading="lazy" allowFullScreen />
+        </div>
+        <figcaption>
+          {caption}{" "}
+          <a href={fileUrl} target="_blank" rel="noreferrer">
+            Open in FigJam<span className={styles.srOnly}> (opens in a new tab)</span> ↗
+          </a>
+        </figcaption>
+      </figure>
+    </Reveal>
   );
 }

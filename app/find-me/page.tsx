@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Nav } from "@/components/Nav";
+import { MenuBar } from "@/components/desktop/MenuBar";
 import { Footer } from "@/components/Footer";
 import caseStyles from "@/components/case/case.module.css";
 import {
@@ -109,11 +109,10 @@ const DECISIONS = [
 export default function FindMe() {
   return (
     <>
-      <Nav />
+      <MenuBar />
       <CaseNav items={sections} />
       <main className={caseStyles.page}>
         <CaseHeader
-          tag="Case Study"
           category="Product Design · Self-initiated"
           title="FindMe"
           subtitle="Turning a digital business card from “hidden below the fold” into a 3-second first impression."
