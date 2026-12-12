@@ -94,18 +94,25 @@ export default function DentedPuck() {
         </Section>
 
         <Section id="context" num="01" name="Context">
-          <Heading>A hockey community that had outgrown its group chats.</Heading>
+          <Heading>A growing sport running on tools that weren’t built for its players.</Heading>
           <Prose>
             <p>
-              The Dented Puck Foundation runs hockey for players who are
-              visually impaired. [One or two sentences more: how many teams,
-              where, who plays.]
+              The Dented Puck Foundation is a nonprofit that grows and supports
+              blind hockey. It works with about 15 active teams in the U.S. and
+              a similar number in Canada. Teams range from 6 players to 20+
+              players with 40+ volunteers, and players range from 12 to 65 years
+              old, some fully blind, some with partial vision or color
+              blindness.
             </p>
             <p>
-              As the community grew, coaches and players were coordinating
-              across many tools, none of which worked well with screen readers.
-              We were asked to design one app, from scratch, where teams could
-              manage rosters, plan events and talk to each other.
+              Teams were coordinating through TeamSnap, SportsEngine, email and
+              personal messages, none of them built around screen readers.
+              Players couldn’t reliably check schedules, get updates or reach
+              staff on their own, and players without a local team had no way to
+              find the wider community. The foundation asked for one
+              accessibility-first app to run teams, communicate and discover
+              events, for 300 to 500 users at launch and built to grow
+              internationally.
             </p>
           </Prose>
           <Rows
@@ -125,8 +132,12 @@ export default function DentedPuck() {
                 val: "Features, design decisions and screen reader behavior had to be documented clearly and in the same structure every time, or they would be built differently.",
               },
               {
-                key: "Blind hockey rules",
-                val: "IBSF vision classes and sighted guides are part of how a team is run, and no existing app had a place for them.",
+                key: "Users from 12 to 65",
+                val: "Minors need a guardian, so registration had to handle an adult signing up for themselves or for a child, without making either path longer.",
+              },
+              {
+                key: "Work with the tools they already use",
+                val: "Accessibility meant fitting into each player’s own screen reader and text size settings. Braille support and audio descriptions were left as stretch goals.",
               },
             ]}
           />
