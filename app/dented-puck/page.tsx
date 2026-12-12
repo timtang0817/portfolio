@@ -249,13 +249,13 @@ export default function DentedPuck() {
           <Prose>
             <p>
               The app is built around six flows for players, coaches and team
-              staff. I owned registration, login and chat, the yellow sections below.
+              staff. I owned registration, login and chat.
             </p>
           </Prose>
           <FigmaEmbed
             fileUrl="https://www.figma.com/board/HIq9ieGYfj54yeuBHTvS1x/Dented-Puck-User-flows"
             title="Dented Puck user flows in FigJam: registration, login, finding a team, home and chat"
-            caption="Drag to pan, scroll to zoom. Yellow sections are the flows I owned."
+            caption="Drag to pan, scroll to zoom."
           />
           <MediaFrame
             src="/dented-puck/community.png"
