@@ -654,7 +654,7 @@
 .figmaEmbed { margin: 1.5rem 0 0; }
 .figmaFrame {
   position: relative;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 2 / 1;
   border: 1px solid var(--line);
   border-radius: 14px;
   overflow: hidden;
@@ -680,3 +680,5 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+@media (max-width: 760px) { .figmaFrame { aspect-ratio: 4 / 5; } }
