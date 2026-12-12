@@ -195,34 +195,45 @@ export default function DentedPuck() {
 
         <Section id="annotations" num="03" name="Decision 1">
           <Heading>Every screen ships with a screen reader spec.</Heading>
-          <Feature title="The choice">
-            I annotated <strong>all 80+ screens</strong> with reading order,
-            a label and role for each element, and how changes are announced
-            on iOS and Android. Engineers built directly from these
-            annotations, and they became the basis for screen reader testing.
+          <Feature title="Problem">
+            <strong>10 engineers were building in parallel</strong>, and
+            reading order is invisible in a mockup. Left to each engineer,
+            screen reader behavior would be built 10 different ways and patched
+            in QA.
+          </Feature>
+          <Feature title="Solution">
+            I set up the screen reader annotation system that{" "}
+            <strong>all 80+ screens follow</strong>: reading order, a label and
+            role for each element, and how changes are announced, in the same
+            format on every screen.
           </Feature>
           <MediaFrame
             src="/dented-puck/annotation.png"
             label="Find a team screen annotated with numbered reading order, screen reader labels and roles, and live region announcements for iOS and Android"
-            caption="Find a team, annotated: reading order, label and role for each element, and how the result count is announced on iOS and Android."
+            caption="Find a team, annotated: reading order, label and role for each element, and how the result count is announced."
           />
-          <Feature title="Instead of">
-            Leaving screen reader behavior to each engineer and fixing it in QA.
-          </Feature>
-          <Feature title="Why">
-            With 10 engineers building in parallel, anything not written down
-            gets built 10 different ways. Reading order is invisible in a
-            mockup, so it had to be a spec, in the same format on every screen.
+          <Feature title="Impact">
+            Engineers built directly from these annotations, and they became
+            the checklist for screen reader testing. [Add one example: fewer
+            accessibility bugs in QA, fewer questions from engineers, or other
+            designers adopting the format.]
           </Feature>
         </Section>
 
         <Section id="communication" num="04" name="Decision 2">
           <Heading>One place for the team, split by what matters.</Heading>
-          <Feature title="The choice">
-            Chat, event RSVPs and announcements live in one app, but
-            announcements from coaches and staff have their own channel, apart
-            from team chat. RSVP (Going, Maybe, Can’t go) sits right on the
-            event, one tap, no pop-up.
+          <Feature title="Problem">
+            For a screen reader user, every message is read out in order. In one
+            big group chat, <strong>the one message that matters is easy to
+            miss</strong> among the banter. And RSVP in a pop-up, like TeamSnap,
+            moves focus away and back, which is where screen reader users lose
+            their place.
+          </Feature>
+          <Feature title="Solution">
+            Chat, RSVPs and announcements live in one app, but{" "}
+            <strong>announcements from coaches and staff get their own
+            channel</strong>, apart from team chat. RSVP (Going, Maybe, Can’t
+            go) sits right on the event: one tap, no pop-up.
           </Feature>
           <MediaFrame
             src="/dented-puck/communication.png"
@@ -230,28 +241,28 @@ export default function DentedPuck() {
             caption="Team chat with coach badges, and RSVP with a note from the coach in the same place."
             narrow
           />
-          <Feature title="Instead of">
-            One big group chat, like the tools teams used before, or RSVP in a
-            modal or bottom sheet, like TeamSnap.
-          </Feature>
-          <Feature title="Why">
-            For a screen reader user, every message is read out in order. When
-            practice changes are mixed with banter, the one message that matters
-            is easy to miss. Pop-ups move focus away and back, which is where
-            screen reader users lose their place.
+          <Feature title="Impact">
+            [What changed: e.g. RSVP in one tap instead of several, feedback
+            from the client or the player who reviewed it.]
           </Feature>
         </Section>
 
         <Section id="motion" num="05" name="Decision 3">
           <Heading>Motion only where it doesn’t move focus.</Heading>
-          <Feature title="The disagreement">
-            Engineers wanted to add richer animations. We pushed back: for
-            screen reader users, motion that shifts content or focus can break
-            reading order.
+          <Feature title="Problem">
+            Engineers wanted to add richer animations. But for screen reader
+            users, <strong>motion that shifts content or focus can break
+            reading order</strong>.
           </Feature>
-          <Feature title="Where we landed">
-            We kept only the animations that don’t change reading order, and
-            dropped the rest. [Example: which animation stayed, which went?]
+          <Feature title="Solution">
+            We pushed back and agreed on a rule:{" "}
+            <strong>keep only animations that don’t change reading
+            order</strong>, and drop the rest. [Example: which animation stayed,
+            which went?]
+          </Feature>
+          <Feature title="Impact">
+            [What the rule gave the team: e.g. a shared test engineers could
+            apply to any new animation without asking design.]
           </Feature>
         </Section>
 
