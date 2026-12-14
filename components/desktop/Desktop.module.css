@@ -420,8 +420,8 @@
 .title { margin: 0; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
 .summary { margin: 0; font-size: clamp(14px, 1.1vw, 16px); line-height: 1.5; color: #3a3a3c; text-wrap: pretty; }
 .stats { display: flex; gap: clamp(14px, 1.8vw, 28px); margin: 6px 0 0; padding-top: 12px; border-top: 1px solid rgb(0 0 0 / 0.08); }
-.stat { display: flex; flex-direction: column-reverse; gap: 2px; min-width: 0; }
-.statValue { margin: 0; font-size: clamp(17px, 1.5vw, 22px); font-weight: 700; letter-spacing: -0.02em; color: #1d1d1f; line-height: 1.15; }
+.stat { flex: 1 1 0; display: flex; flex-direction: column-reverse; gap: 2px; min-width: 0; }
+.statValue { margin: 0; font-size: clamp(17px, 1.5vw, 22px); font-weight: 700; letter-spacing: -0.02em; color: #1d1d1f; line-height: 1.15; white-space: nowrap; }
 .statLabel { font-size: 12px; line-height: 1.35; color: #6a6a6e; }
 .link, .soon { margin-top: auto; padding-top: 6px; font-size: 13.5px; font-weight: 600; }
 .link { color: #1d1d1f; text-underline-offset: 3px; }

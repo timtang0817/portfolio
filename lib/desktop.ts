@@ -104,7 +104,7 @@ export const caseStudies: CaseStudy[] = [
     file: "DentedPuck.case",
     index: "01",
     title: "Dented Puck",
-    kicker: "0-to-1 mobile app · Launching Apr 2027",
+    kicker: "Mobile app · Launching Apr 2027",
     stats: [
       { value: "300–500", label: "Users at launch" },
       { value: "80+", label: "Screens annotated for VoiceOver" },
@@ -159,9 +159,9 @@ export const caseStudies: CaseStudy[] = [
     file: "Blossom.case",
     index: "04",
     title: "Blossom",
-    kicker: "Interactive installation · CSCW 2022",
+    kicker: "Interactive installation · 2022",
     stats: [
-      { value: "Best Overall", label: "Award, 2,000+ visitors" },
+      { value: "2,000+", label: "Visitors, won Best Overall" },
       { value: "2", label: "Conferences: CSCW, TAICHI" },
     ],
     headline: "A flower pot that wilts as stress builds and blooms when you rest",
