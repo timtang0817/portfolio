@@ -23,6 +23,7 @@ import { CaseNav } from "@/components/case/CaseNav";
 // Text in [brackets] is a placeholder for Tim to fill in.
 const sections = [
   { id: "context", label: "Context" },
+  { id: "constraints", label: "Constraints" },
   { id: "research", label: "What we learned" },
   { id: "handoff", label: "Accessibility handoff" },
   { id: "color", label: "Decision 1" },
@@ -140,6 +141,10 @@ export default function DentedPuck() {
               </p>
             </Prose>
           </SideBySide>
+        </Section>
+
+        <Section id="constraints" num="02" name="Constraints">
+          <Heading>Five constraints shaped every screen.</Heading>
           <Rows
             keyLabel="Constraint"
             valLabel="What it meant for the design"
@@ -185,7 +190,7 @@ export default function DentedPuck() {
           />
         </Section>
 
-        <Section id="research" num="02" name="What we learned">
+        <Section id="research" num="03" name="What we learned">
           <Heading>The apps teams already used weren’t built for players who can’t see the screen.</Heading>
           <Prose>
             <p>
@@ -216,7 +221,7 @@ export default function DentedPuck() {
           />
         </Section>
 
-        <Section id="handoff" num="03" name="Accessibility handoff">
+        <Section id="handoff" num="04" name="Accessibility handoff">
           <Heading>How I handed off screen reader behavior to 10 engineers.</Heading>
           <Prose>
             <p>
@@ -282,7 +287,7 @@ export default function DentedPuck() {
           />
         </Section>
 
-        <Section id="color" num="04" name="Decision 1">
+        <Section id="color" num="05" name="Decision 1">
           <Heading>Color never carries the meaning on its own.</Heading>
           <Feature title="Problem">
             Our first RSVP states used <strong>green for Going, blue for Maybe
@@ -315,7 +320,7 @@ export default function DentedPuck() {
           </Feature>
         </Section>
 
-        <Section id="announcements" num="05" name="Decision 2">
+        <Section id="announcements" num="06" name="Decision 2">
           <Heading>Announcements get their own channel, apart from team chat.</Heading>
           <Feature title="Problem">
             For a screen reader user, every message is read out in order. In one
@@ -338,7 +343,7 @@ export default function DentedPuck() {
           </Feature>
         </Section>
 
-        <Section id="rsvp" num="06" name="Decision 3">
+        <Section id="rsvp" num="07" name="Decision 3">
           <Heading>RSVP in one tap, right on the event.</Heading>
           <Feature title="Problem">
             In TeamSnap, RSVPing to practice meant several taps through pop-ups
@@ -354,7 +359,7 @@ export default function DentedPuck() {
           </Feature>
         </Section>
 
-        <Section id="design" num="07" name="Final design">
+        <Section id="design" num="08" name="Final design">
           <Heading>[Final design: interactive hi-fi flows]</Heading>
           <Prose>
             <p>
@@ -375,7 +380,7 @@ export default function DentedPuck() {
           />
         </Section>
 
-        <Section id="next" num="08" name="Validation and next steps">
+        <Section id="next" num="09" name="Validation and next steps">
           <Heading>Checked with screen readers. Testing with players comes next.</Heading>
           <Prose>
             <p>
@@ -392,7 +397,7 @@ export default function DentedPuck() {
           </Prose>
         </Section>
 
-        <Section id="reflection" num="09" name="Reflection">
+        <Section id="reflection" num="10" name="Reflection">
           <Lead>
             [Reflection placeholder: 2–3 sentences on what designing for screen
             reader users taught you.]
