@@ -485,10 +485,13 @@ export function FlowShowcase({
   title,
   intro,
   screens,
+  desktop = false,
 }: {
   title: string;
   intro: ReactNode;
   screens: FlowScreen[];
+  /** Wide desktop screens: steps as a row above, one full-width screen below. */
+  desktop?: boolean;
 }) {
   const [i, setI] = useState(0);
   const n = screens.length;
@@ -499,7 +502,7 @@ export function FlowShowcase({
   const go = (d: number) => setI((v) => (v + d + n) % n);
   const s = screens[i];
   return (
-    <Reveal className={styles.flow}>
+    <Reveal className={`${styles.flow} ${desktop ? styles.flowDesk : ""}`}>
       <div className={styles.flowText}>
         <h3 className={styles.flowTitle}>{title}</h3>
         <p className={styles.flowIntro}>{intro}</p>
@@ -515,15 +518,21 @@ export function FlowShowcase({
                 <span className={styles.flowStepNum}>{String(k + 1).padStart(2, "0")}</span>
                 <span>
                   <span className={styles.flowStepName}>{sc.name}</span>
-                  {k === i && <span className={styles.flowStepNote}>{sc.note}</span>}
+                  {k === i && !desktop && <span className={styles.flowStepNote}>{sc.note}</span>}
                 </span>
               </button>
             </li>
           ))}
         </ol>
+        {desktop && <p className={styles.flowDeskNote}>{s.note}</p>}
       </div>
       <div className={styles.flowStage}>
-        <div className={styles.flowPhone} ref={phone} tabIndex={0} aria-label={`${s.name} screen, scrolls if taller than the phone`}>
+        <div
+          className={desktop ? styles.flowScreen : styles.flowPhone}
+          ref={phone}
+          tabIndex={desktop ? undefined : 0}
+          aria-label={desktop ? undefined : `${s.name} screen, scrolls if taller than the phone`}
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img key={s.src} src={s.src} alt={s.alt} className={styles.flowImg} />
         </div>
@@ -539,6 +548,44 @@ export function FlowShowcase({
           </button>
         </div>
       </div>
+    </Reveal>
+  );
+}
+
+export type IAArea = {
+  name: string;
+  note?: string;
+  /** Drawn dashed: drafted but scope still open. */
+  open?: boolean;
+  groups?: { label?: string; items: string[] }[];
+};
+
+/** Information architecture: one root, the areas it leads to, and what sits inside each. */
+export function IAMap({ root, rootNote, areas }: { root: string; rootNote?: string; areas: IAArea[] }) {
+  return (
+    <Reveal className={styles.ia}>
+      <div className={styles.iaRoot}>
+        <span className={styles.iaRootName}>{root}</span>
+        {rootNote && <span className={styles.iaNote}>{rootNote}</span>}
+      </div>
+      <ul className={styles.iaAreas}>
+        {areas.map((a) => (
+          <li key={a.name} className={`${styles.iaArea} ${a.open ? styles.iaOpen : ""}`}>
+            <span className={styles.iaAreaName}>{a.name}</span>
+            {a.note && <span className={styles.iaNote}>{a.note}</span>}
+            {a.groups?.map((g, k) => (
+              <div key={k} className={styles.iaGroup}>
+                {g.label && <span className={styles.iaGroupLabel}>{g.label}</span>}
+                <ul>
+                  {g.items.map((it) => (
+                    <li key={it}>{it}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </li>
+        ))}
+      </ul>
     </Reveal>
   );
 }

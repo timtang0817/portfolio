@@ -898,3 +898,110 @@
   .flowStage { order: -1; }
   .flowPhone { max-width: 17rem; }
 }
+
+/* Desktop-screen variant of FlowShowcase */
+.flowDesk {
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+.flowDesk .flowIntro { margin-bottom: 1rem; }
+.flowDesk .flowSteps {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.flowDesk .flowStep {
+  width: auto;
+  grid-template-columns: auto auto;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+}
+.flowDesk .flowStepNum { padding-top: 0.15rem; }
+.flowDeskNote {
+  margin: 1rem 0 0;
+  line-height: 1.6;
+  color: var(--ink-2);
+  min-height: 3.2em;
+}
+.flowDesk .flowStage { order: 0; }
+.flowScreen {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 24px 60px -28px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(0 0 0 / 0.08);
+}
+
+/* Information architecture map */
+.ia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  margin-block: 1.5rem 2rem;
+}
+.iaRoot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+}
+.iaRoot::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 1px;
+  height: 1.6rem;
+  background: var(--line);
+}
+.iaRoot .iaNote { color: rgb(255 255 255 / 0.7); }
+.iaRootName { font-weight: 600; }
+.iaAreas {
+  list-style: none;
+  margin: 0;
+  padding: 1.2rem 0 0;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 900px) {
+  .iaAreas { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.45rem; }
+  .iaArea { padding: 0.7rem 0.65rem; font-size: 0.82rem; }
+}
+.iaArea {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+  background: oklch(0.985 0.001 90);
+  box-shadow: 0 0 0 1px var(--line-soft);
+  font-size: 0.9rem;
+}
+.iaOpen {
+  background: transparent;
+  box-shadow: none;
+  border: 1px dashed var(--line);
+}
+.iaAreaName { font-weight: 600; color: var(--ink); }
+.iaNote { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
+.iaGroup { margin-top: 0.3rem; }
+.iaGroupLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-ink);
+  margin-bottom: 0.15rem;
+}
+.iaGroup ul { list-style: none; margin: 0; padding: 0; color: var(--ink-2); line-height: 1.5; }
