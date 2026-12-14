@@ -268,7 +268,9 @@ export function Feature({
       <Reveal as="span">
         <h3 className={styles.featureTitle}>{title}</h3>
       </Reveal>
-      <Prose>{children}</Prose>
+      <Prose>
+        <p>{children}</p>
+      </Prose>
     </div>
   );
 }
