@@ -27,7 +27,6 @@ const sections = [
   { id: "announcements", label: "Decision 1" },
   { id: "rsvp", label: "Decision 2" },
   { id: "color", label: "Decision 3" },
-  { id: "motion", label: "Decision 4" },
   { id: "design", label: "Final design" },
   { id: "next", label: "Validation" },
   { id: "reflection", label: "Reflection" },
@@ -286,47 +285,39 @@ export default function DentedPuck() {
         </Section>
 
         <Section id="color" num="06" name="Decision 3">
-          <Heading>An RSVP answer you can read without seeing color.</Heading>
+          <Heading>Color never carries the meaning on its own.</Heading>
           <Feature title="Problem">
-            Our first RSVP buttons used <strong>green for Going, blue for Maybe
+            Our first RSVP states used <strong>green for Going, blue for Maybe
             and red for Can’t go</strong>. Some of our players are color blind,
             and <strong>red and green are the pair they confuse most</strong>.
-            A full-screen “You’re going!” confirmation we also tried pulled
-            focus away, the same problem as TeamSnap’s pop-ups.
+            On sign-up, a <strong>white secondary button sat right under white
+            input fields</strong> and looked like one more field.
           </Feature>
           <Feature title="Solution">
-            We dropped the red and green states. After you answer, the buttons{" "}
-            <strong>collapse into your answer in words</strong>, like “Going”,
-            with <strong>one brand accent and an Edit RSVP button</strong>.
-            Color only adds to the label, never replaces it.
+            We made <strong>one brand style for anything selected or
+            secondary</strong>: a dark yellow fill with a yellow outline. Every
+            RSVP answer uses it, so <strong>the icon and the word carry the
+            meaning</strong>, not the color. The same style became the secondary
+            button, so it reads as a button, not a field.
           </Feature>
+          <MediaFrame
+            src="/dented-puck/rsvp-color.png"
+            label="RSVP states before and after: green, blue and red fills replaced by one dark yellow style where the icon and word tell the answers apart"
+            caption="RSVP before and after: the answer no longer depends on telling colors apart."
+          />
+          <MediaFrame
+            src="/dented-puck/secondary-button.png"
+            label="Three secondary button options next to white input fields: white filled, dark yellow, and black outlined, with dark yellow chosen"
+            caption="Three secondary button options tested next to input fields. Dark yellow was chosen."
+          />
           <Feature title="Impact">
-            [What changed: e.g. the RSVP state reads the same for color blind
-            players and to VoiceOver, and the rule “never use color alone” went
-            into the design system.]
+            [What changed: e.g. RSVP reads the same for color blind players and
+            to VoiceOver, and “never use color alone” became a design system
+            rule.]
           </Feature>
         </Section>
 
-        <Section id="motion" num="07" name="Decision 4">
-          <Heading>Motion only where it doesn’t move focus.</Heading>
-          <Feature title="Problem">
-            Engineers wanted to add richer animations. But for screen reader
-            users, <strong>motion that shifts content or focus can break
-            reading order</strong>.
-          </Feature>
-          <Feature title="Solution">
-            We pushed back and agreed on a rule:{" "}
-            <strong>keep only animations that don’t change reading
-            order</strong>, and drop the rest. [Example: which animation stayed,
-            which went?]
-          </Feature>
-          <Feature title="Impact">
-            [What the rule gave the team: e.g. a shared test engineers could
-            apply to any new animation without asking design.]
-          </Feature>
-        </Section>
-
-        <Section id="design" num="08" name="Final design">
+        <Section id="design" num="07" name="Final design">
           <Heading>[Final design: interactive hi-fi flows]</Heading>
           <Prose>
             <p>
@@ -347,7 +338,7 @@ export default function DentedPuck() {
           />
         </Section>
 
-        <Section id="next" num="09" name="Validation and next steps">
+        <Section id="next" num="08" name="Validation and next steps">
           <Heading>Checked with screen readers. Testing with players comes next.</Heading>
           <Prose>
             <p>
@@ -364,7 +355,7 @@ export default function DentedPuck() {
           </Prose>
         </Section>
 
-        <Section id="reflection" num="10" name="Reflection">
+        <Section id="reflection" num="09" name="Reflection">
           <Lead>
             [Reflection placeholder: 2–3 sentences on what designing for screen
             reader users taught you.]
