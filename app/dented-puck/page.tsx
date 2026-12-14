@@ -23,8 +23,9 @@ import { CaseNav } from "@/components/case/CaseNav";
 const sections = [
   { id: "context", label: "Context" },
   { id: "research", label: "What we learned" },
-  { id: "annotations", label: "Decision 1" },
-  { id: "communication", label: "Decision 2" },
+  { id: "handoff", label: "Accessibility handoff" },
+  { id: "announcements", label: "Decision 1" },
+  { id: "rsvp", label: "Decision 2" },
   { id: "motion", label: "Decision 3" },
   { id: "design", label: "Final design" },
   { id: "next", label: "Validation" },
@@ -193,47 +194,68 @@ export default function DentedPuck() {
           />
         </Section>
 
-        <Section id="annotations" num="03" name="Decision 1">
-          <Heading>Every screen ships with a screen reader spec.</Heading>
-          <Feature title="Problem">
-            <strong>10 engineers were building in parallel</strong>, and
-            reading order is invisible in a mockup. Left to each engineer,
-            screen reader behavior would be built 10 different ways and patched
-            in QA.
-          </Feature>
-          <Feature title="Solution">
-            I set up the screen reader annotation system that{" "}
-            <strong>all 80+ screens follow</strong>: reading order, a label and
-            role for each element, and how changes are announced, in the same
-            format on every screen.
-          </Feature>
+        <Section id="handoff" num="03" name="Accessibility handoff">
+          <Heading>How I handed off screen reader behavior to 10 engineers.</Heading>
+          <Prose>
+            <p>
+              <strong>10 engineers were building in parallel</strong>, and
+              reading order is invisible in a mockup. Left to each engineer,
+              screen reader behavior would be built 10 different ways and
+              patched in QA. So I set up an annotation system that{" "}
+              <strong>all 80+ screens follow</strong>, in the same format on
+              every screen.
+            </p>
+          </Prose>
+          <Rows
+            keyLabel="Every screen specifies"
+            valLabel="Why engineers need it"
+            items={[
+              {
+                key: "Reading order",
+                val: "Numbered in the order VoiceOver should read, so layout never decides it by accident.",
+              },
+              {
+                key: "Label and role",
+                val: "What VoiceOver says for each element, and whether it is a button, heading or link.",
+              },
+              {
+                key: "Announcements",
+                val: "What gets read out when something changes on screen, like a new search result count.",
+              },
+            ]}
+          />
           <MediaFrame
             src="/dented-puck/annotation.png"
-            label="Find a team screen annotated with numbered reading order, screen reader labels and roles, and live region announcements for iOS and Android"
+            label="Find a team screen annotated with numbered reading order, screen reader labels and roles, and live region announcements"
             caption="Find a team, annotated: reading order, label and role for each element, and how the result count is announced."
           />
+          <Feature title="How it reached engineers">
+            [Where the annotations lived and how engineers picked them up: a
+            Figma page, Dev Mode, tickets, a walkthrough meeting?]
+          </Feature>
+          <Feature title="How I checked it">
+            I tested each built flow with VoiceOver against the annotations:
+            labels, reading order and focus. [What did you find and fix?]
+          </Feature>
           <Feature title="Impact">
-            Engineers built directly from these annotations, and they became
-            the checklist for screen reader testing. [Add one example: fewer
-            accessibility bugs in QA, fewer questions from engineers, or other
-            designers adopting the format.]
+            Engineers built directly from the annotations, and they became the
+            checklist for screen reader testing. [One example: fewer
+            accessibility bugs in QA, fewer questions, other designers adopting
+            the format.]
           </Feature>
         </Section>
 
-        <Section id="communication" num="04" name="Decision 2">
-          <Heading>One place for the team, split by what matters.</Heading>
+        <Section id="announcements" num="04" name="Decision 1">
+          <Heading>Announcements get their own channel, apart from team chat.</Heading>
           <Feature title="Problem">
             For a screen reader user, every message is read out in order. In one
             big group chat, <strong>the one message that matters is easy to
-            miss</strong> among the banter. And RSVP in a pop-up, like TeamSnap,
-            moves focus away and back, which is where screen reader users lose
-            their place.
+            miss</strong> among the banter.
           </Feature>
           <Feature title="Solution">
-            Chat, RSVPs and announcements live in one app, but{" "}
+            Chat and announcements live in one app, but{" "}
             <strong>announcements from coaches and staff get their own
-            channel</strong>, apart from team chat. RSVP (Going, Maybe, Can’t
-            go) sits right on the event: one tap, no pop-up.
+            channel</strong>, apart from team chat.
           </Feature>
           <MediaFrame
             src="/dented-puck/communication.png"
@@ -242,12 +264,27 @@ export default function DentedPuck() {
             narrow
           />
           <Feature title="Impact">
-            [What changed: e.g. RSVP in one tap instead of several, feedback
-            from the client or the player who reviewed it.]
+            [Feedback from the client or the player who reviewed it.]
           </Feature>
         </Section>
 
-        <Section id="motion" num="05" name="Decision 3">
+        <Section id="rsvp" num="05" name="Decision 2">
+          <Heading>RSVP in one tap, right on the event.</Heading>
+          <Feature title="Problem">
+            In TeamSnap, RSVPing to practice meant several taps through pop-ups
+            and bottom sheets. <strong>Pop-ups move focus away and
+            back</strong>, which is where screen reader users lose their place.
+          </Feature>
+          <Feature title="Solution">
+            RSVP (Going, Maybe, Can’t go) <strong>sits right on the
+            event</strong>: one tap, no pop-up, and focus stays where it was.
+          </Feature>
+          <Feature title="Impact">
+            [e.g. RSVP in one tap instead of several.]
+          </Feature>
+        </Section>
+
+        <Section id="motion" num="06" name="Decision 3">
           <Heading>Motion only where it doesn’t move focus.</Heading>
           <Feature title="Problem">
             Engineers wanted to add richer animations. But for screen reader
@@ -266,7 +303,7 @@ export default function DentedPuck() {
           </Feature>
         </Section>
 
-        <Section id="design" num="06" name="Final design">
+        <Section id="design" num="07" name="Final design">
           <Heading>[Final design: interactive hi-fi flows]</Heading>
           <Prose>
             <p>
@@ -287,7 +324,7 @@ export default function DentedPuck() {
           />
         </Section>
 
-        <Section id="next" num="07" name="Validation and next steps">
+        <Section id="next" num="08" name="Validation and next steps">
           <Heading>Checked with screen readers. Testing with players comes next.</Heading>
           <Prose>
             <p>
@@ -304,7 +341,7 @@ export default function DentedPuck() {
           </Prose>
         </Section>
 
-        <Section id="reflection" num="08" name="Reflection">
+        <Section id="reflection" num="09" name="Reflection">
           <Lead>
             [Reflection placeholder: 2–3 sentences on what designing for screen
             reader users taught you.]
