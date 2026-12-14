@@ -378,7 +378,7 @@ export default function DentedPuck() {
           <Prose>
             <p>
               The app is built around six flows for players, coaches and team
-              staff. <strong>I owned registration, login and chat.</strong>
+              staff.
             </p>
           </Prose>
           <FigmaEmbed
