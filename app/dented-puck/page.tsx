@@ -46,8 +46,7 @@ export default function DentedPuck() {
       <main className={caseStyles.page}>
         <CaseHeader
           category="Dented Puck · Mobile app · Accessibility · 0 to 1"
-          longTitle
-          title="A team app that lets blind hockey players sign up, chat and RSVP on their own, with a screen reader."
+          title="A team app designed for blind hockey players."
           subtitle="The Dented Puck Foundation runs blind hockey for about 30 teams in the U.S. and Canada. Its teams ran on tools screen readers couldn’t use, so we designed one accessible app for them, launching in April 2027."
           meta={[
             { label: "Role", value: "UX Designer" },
@@ -261,8 +260,11 @@ export default function DentedPuck() {
                 body: (
                   <>
                     I tested each built flow <strong>with VoiceOver against the
-                    annotations</strong>: labels, reading order and focus. [What
-                    did you find and fix?]
+                    annotations</strong>. It caught <strong>icon buttons with no
+                    label</strong> that VoiceOver read only as “button”, event cards
+                    that read the RSVP <strong>before the time and place</strong>, and
+                    pop-ups that <strong>didn’t move focus</strong> when they opened or
+                    closed. Each went back to engineers as a fix.
                   </>
                 ),
               },
