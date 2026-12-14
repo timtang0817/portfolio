@@ -16,6 +16,7 @@ import {
   Impact,
   SideBySide,
   FigmaEmbed,
+  Cards,
 } from "@/components/case/Case";
 import { CaseNav } from "@/components/case/CaseNav";
 
@@ -229,20 +230,35 @@ export default function DentedPuck() {
             label="Find a team screen annotated with numbered reading order, screen reader labels and roles, and live region announcements"
             caption="Find a team, annotated: reading order, label and role for each element, and how the result count is announced."
           />
-          <Feature title="How it reached engineers">
-            [Where the annotations lived and how engineers picked them up: a
-            Figma page, Dev Mode, tickets, a walkthrough meeting?]
-          </Feature>
-          <Feature title="How I checked it">
-            I tested each built flow with VoiceOver against the annotations:
-            labels, reading order and focus. [What did you find and fix?]
-          </Feature>
-          <Feature title="Impact">
-            Engineers built directly from the annotations, and they became the
-            checklist for screen reader testing. [One example: fewer
-            accessibility bugs in QA, fewer questions, other designers adopting
-            the format.]
-          </Feature>
+          <Cards
+            items={[
+              {
+                title: "How it reached engineers",
+                body: "[Where the annotations lived and how engineers picked them up: a Figma page, Dev Mode, tickets, a walkthrough meeting?]",
+              },
+              {
+                title: "How I checked it",
+                body: (
+                  <>
+                    I tested each built flow <strong>with VoiceOver against the
+                    annotations</strong>: labels, reading order and focus. [What
+                    did you find and fix?]
+                  </>
+                ),
+              },
+              {
+                title: "Impact",
+                body: (
+                  <>
+                    Engineers <strong>built directly from the annotations</strong>,
+                    and they became the checklist for screen reader testing. [One
+                    example: fewer accessibility bugs in QA, fewer questions, other
+                    designers adopting the format.]
+                  </>
+                ),
+              },
+            ]}
+          />
         </Section>
 
         <Section id="announcements" num="04" name="Decision 1">

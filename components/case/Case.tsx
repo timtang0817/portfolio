@@ -435,3 +435,21 @@ export function FigmaEmbed({
     </Reveal>
   );
 }
+
+export function Cards({
+  items,
+}: {
+  items: { title: string; body: ReactNode }[];
+}) {
+  return (
+    <Reveal className={styles.cards}>
+      {items.map((it, i) => (
+        <div key={it.title} className={styles.card}>
+          <span className={styles.cardNum}>{String(i + 1).padStart(2, "0")}</span>
+          <h3 className={styles.cardTitle}>{it.title}</h3>
+          <p className={styles.cardBody}>{it.body}</p>
+        </div>
+      ))}
+    </Reveal>
+  );
+}
