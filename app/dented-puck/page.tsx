@@ -18,6 +18,7 @@ import {
   FigmaEmbed,
   Cards,
   Decision,
+  FlowShowcase,
 } from "@/components/case/Case";
 import { CaseNav } from "@/components/case/CaseNav";
 
@@ -385,20 +386,54 @@ export default function DentedPuck() {
             title="Dented Puck user flows in FigJam: registration, login, finding a team, home and chat"
             caption="Drag to pan, scroll to zoom."
           />
-          <MediaFrame
-            src="/dented-puck/flow-registration.png"
-            label="Registration screens: Welcome with Log in and Sign up, Create an account, Verify email, and Your info"
-            caption="Registration: one clear action per screen, from Welcome to your own info."
+          <FlowShowcase
+            title="Registration"
+            intro={
+              <>
+                Getting a player from the invite link to their own team.{" "}
+                <strong>One clear action per screen</strong>, a progress bar so
+                players know how far along they are, and Google or Apple
+                sign-in to skip typing a password.
+              </>
+            }
+            screens={[
+              { src: "/dented-puck/screens/welcome.png", name: "Welcome", alt: "Welcome screen with the Dented Puck Foundation logo, Your team, all in one place, and Log in and Sign up buttons", note: "Two choices only, Log in or Sign up, with a hint for players who got an invite." },
+              { src: "/dented-puck/screens/sign-up.png", name: "Create an account", alt: "Create an account with email and password fields, a Show password button, and Continue with Google or Apple", note: "Password rules are written under the field before you type, not only shown after an error." },
+              { src: "/dented-puck/screens/verify-email.png", name: "Verify email", alt: "Verify email screen showing the email the link was sent to and a Resend verification email button", note: "Shows the exact email the link went to, with one button to resend it." },
+              { src: "/dented-puck/screens/your-info.png", name: "Your info", alt: "Your info step with a progress bar, an optional photo, and First name and Last name fields", note: "One topic per step, with a progress bar at the top. Next comes gender and birthday, then contact info." },
+            ]}
           />
-          <MediaFrame
-            src="/dented-puck/flow-login.png"
-            label="Login screens: Log in, an error saying the email or password is incorrect, Forgot password, and Check your email"
-            caption="Login: errors say what went wrong and what to do next, in text at the top of the form, not only in color."
+          <FlowShowcase
+            title="Login"
+            intro={
+              <>
+                Signing back in, and recovering when it goes wrong. Every error{" "}
+                <strong>says what happened and what to do next in words</strong>,
+                at the top of the form where VoiceOver reaches it first.
+              </>
+            }
+            screens={[
+              { src: "/dented-puck/screens/login.png", name: "Log in", alt: "Login screen with Email and Password fields, Forgot password link, Login button, and Google and Apple sign-in", note: "Labels sit above every field, and Show password helps players who can’t check what they typed." },
+              { src: "/dented-puck/screens/login-error.png", name: "Wrong email or password", alt: "Login screen with an error box at the top: Email or password is incorrect. Check them and try again, or reset your password.", note: "The error sits at the top with an icon, a border and a next step, so it never relies on red alone." },
+              { src: "/dented-puck/screens/forgot-password.png", name: "Forgot password", alt: "Forgot password screen with one Email field and a Send reset link button", note: "One field and one button. Back to Log in stays at the bottom." },
+              { src: "/dented-puck/screens/check-email.png", name: "Check your email", alt: "Confirmation that a reset link was sent, with the email shown, a Send reset link button and Use a different email", note: "Confirms where the link went and how long it lasts, with a way to fix a wrong email." },
+            ]}
           />
-          <MediaFrame
-            src="/dented-puck/flow-chat.png"
-            label="Chat screens: team Channels, a channel room with a Coach tag, the Messages list, and a direct message"
-            caption="Chat: staff and team channels, direct messages, and a Coach tag so players know whose message to act on."
+          <FlowShowcase
+            title="Chat"
+            intro={
+              <>
+                Replacing group texts and email chains.{" "}
+                <strong>Channels for the team and for staff</strong>, direct
+                messages, and unread counts on every conversation.
+              </>
+            }
+            screens={[
+              { src: "/dented-puck/screens/channels.png", name: "Channels", alt: "Chats tab showing Admins and Team channels with the latest message and unread counts", note: "Each channel shows who spoke last and how many messages are unread." },
+              { src: "/dented-puck/screens/channel-room.png", name: "Channel room", alt: "Team channel with messages from Coach Riley marked with a Coach tag, and replies from players", note: "A Coach tag marks staff messages, so players know which ones to act on." },
+              { src: "/dented-puck/screens/messages.png", name: "Messages", alt: "Messages tab with a New message button and a list of direct and group conversations with unread counts", note: "Direct and group messages in one list, with New message as the first thing on the screen." },
+              { src: "/dented-puck/screens/direct-message.png", name: "Direct message", alt: "Direct message between a coach and a player about practice time and bringing pucks", note: "Large bubbles with 18px text and a time under every message." },
+            ]}
           />
           <MediaFrame
             src="/dented-puck/community.png"

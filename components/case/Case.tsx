@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, isValidElement, type ReactNode } from "react";
+import { Children, isValidElement, useState, type ReactNode } from "react";
 import { Reveal } from "../Reveal";
 import styles from "./case.module.css";
 
@@ -476,5 +476,74 @@ export function Decision({
       </Reveal>
       {children}
     </div>
+  );
+}
+
+export type FlowScreen = { src: string; name: string; alt: string; note: ReactNode };
+
+export function FlowShowcase({
+  title,
+  intro,
+  screens,
+}: {
+  title: string;
+  intro: ReactNode;
+  screens: FlowScreen[];
+}) {
+  const [i, setI] = useState(0);
+  const n = screens.length;
+  const go = (d: number) => setI((v) => (v + d + n) % n);
+  const s = screens[i];
+  return (
+    <Reveal className={styles.flow}>
+      <div className={styles.flowText}>
+        <h3 className={styles.flowTitle}>{title}</h3>
+        <p className={styles.flowIntro}>{intro}</p>
+        <ol className={styles.flowSteps}>
+          {screens.map((sc, k) => (
+            <li key={sc.src}>
+              <button
+                type="button"
+                className={`${styles.flowStep} ${k === i ? styles.flowStepOn : ""}`}
+                aria-current={k === i ? "step" : undefined}
+                onClick={() => setI(k)}
+              >
+                <span className={styles.flowStepNum}>{String(k + 1).padStart(2, "0")}</span>
+                <span>
+                  <span className={styles.flowStepName}>{sc.name}</span>
+                  {k === i && <span className={styles.flowStepNote}>{sc.note}</span>}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className={styles.flowStage}>
+        <div className={styles.flowPhone}>
+          {screens.map((sc, k) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={sc.src}
+              src={sc.src}
+              alt={k === i ? sc.alt : ""}
+              aria-hidden={k !== i}
+              className={`${styles.flowImg} ${k === i ? styles.flowImgOn : ""}`}
+              loading="lazy"
+            />
+          ))}
+        </div>
+        <div className={styles.flowControls}>
+          <button type="button" className={styles.flowBtn} onClick={() => go(-1)} aria-label={`Previous screen in ${title}`}>
+            ←
+          </button>
+          <span className={styles.flowCount} aria-live="polite">
+            {i + 1} / {n} · {s.name}
+          </span>
+          <button type="button" className={styles.flowBtn} onClick={() => go(1)} aria-label={`Next screen in ${title}`}>
+            →
+          </button>
+        </div>
+      </div>
+    </Reveal>
   );
 }
