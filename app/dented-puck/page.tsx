@@ -373,7 +373,7 @@ export default function DentedPuck() {
         </Section>
 
         <Section id="design" num="05" name="Final design">
-          <Heading>[Final design: interactive hi-fi flows]</Heading>
+          <Heading>Six flows, one accessible system.</Heading>
           <Prose>
             <p>
               The app is built around six flows for players, coaches and team
@@ -384,6 +384,21 @@ export default function DentedPuck() {
             fileUrl="https://www.figma.com/board/HIq9ieGYfj54yeuBHTvS1x/Dented-Puck-User-flows"
             title="Dented Puck user flows in FigJam: registration, login, finding a team, home and chat"
             caption="Drag to pan, scroll to zoom."
+          />
+          <MediaFrame
+            src="/dented-puck/flow-registration.png"
+            label="Registration screens: Welcome with Log in and Sign up, Create an account, Verify email, and Your info"
+            caption="Registration: one clear action per screen, from Welcome to your own info."
+          />
+          <MediaFrame
+            src="/dented-puck/flow-login.png"
+            label="Login screens: Log in, an error saying the email or password is incorrect, Forgot password, and Check your email"
+            caption="Login: errors say what went wrong and what to do next, in text at the top of the form, not only in color."
+          />
+          <MediaFrame
+            src="/dented-puck/flow-chat.png"
+            label="Chat screens: team Channels, a channel room with a Coach tag, the Messages list, and a direct message"
+            caption="Chat: staff and team channels, direct messages, and a Coach tag so players know whose message to act on."
           />
           <MediaFrame
             src="/dented-puck/community.png"
