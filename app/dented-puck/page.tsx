@@ -452,10 +452,12 @@ export default function DentedPuck() {
               been{" "}
               <strong>tested with screen reader users who are visually impaired</strong>{" "}
               yet. Next
-              semester we plan to [test the core flows (sign-up, RSVP, team
-              chat) with players who are visually impaired]. The app launches in
-              April 2027, and after launch we’ll watch [which numbers: RSVP
-              rate, weekly active players, support requests?].
+              semester we’ll <strong>test the whole app with 3 to 5 players who are
+              visually impaired</strong>, each using VoiceOver with their own
+              settings. The app launches in April 2027, and after launch we’ll
+              watch the <strong>RSVP reply rate</strong>, <strong>weekly active
+              players</strong>, and <strong>how often players need a coach or
+              staff member to help them</strong> use the app.
             </p>
           </Prose>
         </Section>
