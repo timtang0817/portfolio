@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Children, isValidElement, type ReactNode } from "react";
 import { Reveal } from "../Reveal";
 import styles from "./case.module.css";
 
@@ -269,7 +269,13 @@ export function Feature({
         <h3 className={styles.featureTitle}>{title}</h3>
       </Reveal>
       <Prose>
-        <p>{children}</p>
+        {Children.toArray(children).some(
+          (c) => isValidElement(c) && c.type === "p",
+        ) ? (
+          children
+        ) : (
+          <p>{children}</p>
+        )}
       </Prose>
     </div>
   );
