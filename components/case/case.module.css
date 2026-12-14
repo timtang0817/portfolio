@@ -427,14 +427,14 @@
 
 /* ---------- Feature blocks (prototype) ---------- */
 .feature {
-  padding-block: clamp(2rem, 5vh, 3rem);
+  padding-block: clamp(0.9rem, 2vh, 1.3rem);
 }
 .featureTitle {
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 3vw, 2rem);
   letter-spacing: -0.02em;
   color: var(--ink);
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.35rem;
 }
 
 /* ---------- Next project ---------- */
