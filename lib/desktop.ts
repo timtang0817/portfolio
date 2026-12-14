@@ -150,7 +150,7 @@ export const caseStudies: CaseStudy[] = [
     summary: "Turning a federal budget tool into a grant workflow states, counties and nonprofits can all configure.",
     meta: ["Product Designer", "Oct – Dec 2026", "1 PM · 2 researchers · 2 designers"],
     href: "/treasora",
-    cover: "/treasora/hero.png",
+    cover: "/treasora/cover.png",
     accent: "#13294b",
     accentInk: "#FFFFFF",
   },
