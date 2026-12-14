@@ -27,8 +27,8 @@ const sections = [
   { id: "research", label: "What we learned" },
   { id: "handoff", label: "Accessibility handoff" },
   { id: "color", label: "Decision 1" },
-  { id: "announcements", label: "Decision 2" },
-  { id: "rsvp", label: "Decision 3" },
+  { id: "time", label: "Decision 2" },
+  { id: "signup", label: "Decision 3" },
   { id: "design", label: "Final design" },
   { id: "next", label: "Validation" },
   { id: "reflection", label: "Reflection" },
@@ -320,42 +320,56 @@ export default function DentedPuck() {
           </Feature>
         </Section>
 
-        <Section id="announcements" num="06" name="Decision 2">
-          <Heading>Announcements get their own channel, apart from team chat.</Heading>
+        <Section id="time" num="06" name="Decision 2">
+          <Heading>Typing a time instead of scrolling a wheel.</Heading>
           <Feature title="Problem">
-            For a screen reader user, every message is read out in order. In one
-            big group chat, <strong>the one message that matters is easy to
-            miss</strong> among the banter.
+            Our first event time picker used <strong>scroll wheels</strong>. With
+            VoiceOver, a wheel is an adjustable control:{" "}
+            <strong>you swipe up or down once for every step</strong>, on the
+            hour, the minute and AM or PM, and each value is read aloud as it
+            passes. The faded numbers above and below the selection were also
+            hard to read for players with low vision.
           </Feature>
           <Feature title="Solution">
-            Chat and announcements live in one app, but{" "}
-            <strong>announcements from coaches and staff get their own
-            channel</strong>, apart from team chat.
+            Start and end times became <strong>text fields with an AM/PM
+            toggle</strong>. A player types the time like any other field, and
+            the toggle is just two buttons to choose from.
           </Feature>
           <MediaFrame
-            src="/dented-puck/communication.png"
-            label="Team chat channel with a coach message, and an event RSVP set to Going with a note from the coach"
-            caption="Team chat with coach badges, and RSVP with a note from the coach in the same place."
             narrow
+            src="/dented-puck/time-input.png"
+            label="Event time before and after: two scroll wheels replaced by text fields for start and end time, each with an AM and PM toggle"
+            caption="Event time before and after: wheels out, typed time and an AM/PM toggle in."
           />
           <Feature title="Impact">
-            [Feedback from the client or the player who reviewed it.]
+            [What changed: e.g. setting a time went from many swipes to typing
+            four digits, and VoiceOver reads the whole field at once.]
           </Feature>
         </Section>
 
-        <Section id="rsvp" num="07" name="Decision 3">
-          <Heading>RSVP in one tap, right on the event.</Heading>
+        <Section id="signup" num="07" name="Decision 3">
+          <Heading>One sign-up for adults and for parents signing up a child.</Heading>
           <Feature title="Problem">
-            In TeamSnap, RSVPing to practice meant several taps through pop-ups
-            and bottom sheets. <strong>Pop-ups move focus away and
-            back</strong>, which is where screen reader users lose their place.
+            Players range from <strong>12 to 65</strong>, and minors need a
+            guardian on their account. Registration had to work for an adult
+            signing up alone and for a parent signing up a child,{" "}
+            <strong>without making either path longer</strong>.
           </Feature>
           <Feature title="Solution">
-            RSVP (Going, Maybe, Can’t go) <strong>sits right on the
-            event</strong>: one tap, no pop-up, and focus stays where it was.
+            I owned the registration flow. The first step asks one question:{" "}
+            <strong>who is this account for?</strong> Adults go straight to
+            their own info. Parents add their child’s info first, then fill in
+            their own with <strong>the same steps an adult sees</strong>. One
+            flow, one set of screens and annotations, with a single branch.
           </Feature>
+          <MediaFrame
+            src="/dented-puck/signup-paths.png"
+            label="Sign-up screens: who is this account for, with Adult or Parent and child; then Child's info; then Parent's info"
+            caption="The parent path: choose who the account is for, add the child, then the same steps an adult fills in."
+          />
           <Feature title="Impact">
-            [e.g. RSVP in one tap instead of several.]
+            [What changed: e.g. one flow for engineers to build and annotate
+            instead of two, and families sign up in one go.]
           </Feature>
         </Section>
 
