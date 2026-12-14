@@ -247,7 +247,14 @@ export default function DentedPuck() {
             items={[
               {
                 title: "How it reached engineers",
-                body: "[Where the annotations lived and how engineers picked them up: a Figma page, Dev Mode, tickets, a walkthrough meeting?]",
+                body: (
+                  <>
+                    The annotations live on <strong>their own page in Figma</strong>,
+                    next to the screens. I ran a session with the engineers on{" "}
+                    <strong>how to read the docs and the annotations</strong>, so
+                    everyone built from the same source.
+                  </>
+                ),
               },
               {
                 title: "How I checked it",
@@ -264,9 +271,9 @@ export default function DentedPuck() {
                 body: (
                   <>
                     Engineers <strong>built directly from the annotations</strong>,
-                    and they became the checklist for screen reader testing. [One
-                    example: fewer accessibility bugs in QA, fewer questions, other
-                    designers adopting the format.]
+                    and they became the checklist for screen reader testing. The
+                    other designers on the team <strong>adopted the same handoff
+                    format</strong>, so every flow reaches engineers the same way.
                   </>
                 ),
               },
