@@ -25,9 +25,9 @@ const sections = [
   { id: "context", label: "Context" },
   { id: "research", label: "What we learned" },
   { id: "handoff", label: "Accessibility handoff" },
-  { id: "announcements", label: "Decision 1" },
-  { id: "rsvp", label: "Decision 2" },
-  { id: "color", label: "Decision 3" },
+  { id: "color", label: "Decision 1" },
+  { id: "announcements", label: "Decision 2" },
+  { id: "rsvp", label: "Decision 3" },
   { id: "design", label: "Final design" },
   { id: "next", label: "Validation" },
   { id: "reflection", label: "Reflection" },
@@ -261,46 +261,7 @@ export default function DentedPuck() {
           />
         </Section>
 
-        <Section id="announcements" num="04" name="Decision 1">
-          <Heading>Announcements get their own channel, apart from team chat.</Heading>
-          <Feature title="Problem">
-            For a screen reader user, every message is read out in order. In one
-            big group chat, <strong>the one message that matters is easy to
-            miss</strong> among the banter.
-          </Feature>
-          <Feature title="Solution">
-            Chat and announcements live in one app, but{" "}
-            <strong>announcements from coaches and staff get their own
-            channel</strong>, apart from team chat.
-          </Feature>
-          <MediaFrame
-            src="/dented-puck/communication.png"
-            label="Team chat channel with a coach message, and an event RSVP set to Going with a note from the coach"
-            caption="Team chat with coach badges, and RSVP with a note from the coach in the same place."
-            narrow
-          />
-          <Feature title="Impact">
-            [Feedback from the client or the player who reviewed it.]
-          </Feature>
-        </Section>
-
-        <Section id="rsvp" num="05" name="Decision 2">
-          <Heading>RSVP in one tap, right on the event.</Heading>
-          <Feature title="Problem">
-            In TeamSnap, RSVPing to practice meant several taps through pop-ups
-            and bottom sheets. <strong>Pop-ups move focus away and
-            back</strong>, which is where screen reader users lose their place.
-          </Feature>
-          <Feature title="Solution">
-            RSVP (Going, Maybe, Can’t go) <strong>sits right on the
-            event</strong>: one tap, no pop-up, and focus stays where it was.
-          </Feature>
-          <Feature title="Impact">
-            [e.g. RSVP in one tap instead of several.]
-          </Feature>
-        </Section>
-
-        <Section id="color" num="06" name="Decision 3">
+        <Section id="color" num="04" name="Decision 1">
           <Heading>Color never carries the meaning on its own.</Heading>
           <Feature title="Problem">
             Our first RSVP states used <strong>green for Going, blue for Maybe
@@ -330,6 +291,45 @@ export default function DentedPuck() {
             [What changed: e.g. RSVP reads the same for color blind players and
             to VoiceOver, and “never use color alone” became a design system
             rule.]
+          </Feature>
+        </Section>
+
+        <Section id="announcements" num="05" name="Decision 2">
+          <Heading>Announcements get their own channel, apart from team chat.</Heading>
+          <Feature title="Problem">
+            For a screen reader user, every message is read out in order. In one
+            big group chat, <strong>the one message that matters is easy to
+            miss</strong> among the banter.
+          </Feature>
+          <Feature title="Solution">
+            Chat and announcements live in one app, but{" "}
+            <strong>announcements from coaches and staff get their own
+            channel</strong>, apart from team chat.
+          </Feature>
+          <MediaFrame
+            src="/dented-puck/communication.png"
+            label="Team chat channel with a coach message, and an event RSVP set to Going with a note from the coach"
+            caption="Team chat with coach badges, and RSVP with a note from the coach in the same place."
+            narrow
+          />
+          <Feature title="Impact">
+            [Feedback from the client or the player who reviewed it.]
+          </Feature>
+        </Section>
+
+        <Section id="rsvp" num="06" name="Decision 3">
+          <Heading>RSVP in one tap, right on the event.</Heading>
+          <Feature title="Problem">
+            In TeamSnap, RSVPing to practice meant several taps through pop-ups
+            and bottom sheets. <strong>Pop-ups move focus away and
+            back</strong>, which is where screen reader users lose their place.
+          </Feature>
+          <Feature title="Solution">
+            RSVP (Going, Maybe, Can’t go) <strong>sits right on the
+            event</strong>: one tap, no pop-up, and focus stays where it was.
+          </Feature>
+          <Feature title="Impact">
+            [e.g. RSVP in one tap instead of several.]
           </Feature>
         </Section>
 
