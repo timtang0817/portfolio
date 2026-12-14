@@ -231,7 +231,7 @@ export default function Blossom() {
           </Feature>
         </Section>
 
-        <NextProject meta="Next project" name="Spendifique" href="/spendifique" />
+        <NextProject meta="Next project" name="Dented Puck" href="/dented-puck" />
       </main>
       <Footer />
     </>

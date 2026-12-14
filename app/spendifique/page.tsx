@@ -337,8 +337,8 @@ export default function Spendifique() {
 
         <NextProject
           meta="Next project"
-          name="HTC Creative Labs"
-          href="/htc"
+          name="Treasora"
+          href="/treasora"
         />
       </main>
       <Footer />

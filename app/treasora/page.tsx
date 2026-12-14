@@ -49,7 +49,7 @@ export default function Treasora() {
           meta={[
             { label: "Role", value: "Product Designer" },
             { label: "Timeline", value: "Oct – Dec 2026 (phase 1 of 2)" },
-            { label: "Team", value: "4 designers, alongside a partner module team" },
+            { label: "Team", value: "1 PM, 2 researchers, 2 designers" },
             { label: "Client", value: "PFF, LLC · UMD iConsultancy" },
           ]}
         />
@@ -362,7 +362,7 @@ export default function Treasora() {
           </Prose>
         </Section>
 
-        <NextProject meta="Next project" name="Dented Puck" href="/dented-puck" />
+        <NextProject meta="Next project" name="Blossom" href="/blossom" />
       </main>
       <Footer />
     </>
