@@ -6,8 +6,8 @@ import { intro } from "@/lib/desktop";
 import styles from "./Intro.module.css";
 
 const SEEN_KEY = "tt-intro-seen";
-const HELLO_MS = 55; // per character
-const SLOGAN_MS = 22;
+const HELLO_MS = 40; // per character
+const SLOGAN_MS = 12;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** Text that types itself in; space for the full text is reserved so nothing jumps. */
@@ -59,18 +59,18 @@ export function Intro({ onDone }: { onDone: () => void }) {
         setHelloN(intro.hello.length);
         setSloganN(intro.slogan.length);
         progress.set(100);
-        await sleep(2500);
+        await sleep(1500);
       } else {
-        await sleep(250);
+        await sleep(150);
         // bar races to 99 while the greeting types out
         const bar = new Promise<void>((done) =>
           animate(progress, 99, { duration: 1.4, ease: [0.22, 1, 0.36, 1], onComplete: done }),
         );
         await type(intro.hello, HELLO_MS, setHelloN);
-        await sleep(250);
+        await sleep(150);
         await type(intro.slogan, SLOGAN_MS, setSloganN);
         await bar;
-        await sleep(900); // hold at 99 so the line can be read
+        await sleep(500); // hold at 99 so the line can be read
         await animate(progress, 100, { duration: 0.18, ease: "easeOut" });
         await sleep(300);
       }
