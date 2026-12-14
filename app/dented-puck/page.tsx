@@ -26,7 +26,8 @@ const sections = [
   { id: "handoff", label: "Accessibility handoff" },
   { id: "announcements", label: "Decision 1" },
   { id: "rsvp", label: "Decision 2" },
-  { id: "motion", label: "Decision 3" },
+  { id: "color", label: "Decision 3" },
+  { id: "motion", label: "Decision 4" },
   { id: "design", label: "Final design" },
   { id: "next", label: "Validation" },
   { id: "reflection", label: "Reflection" },
@@ -284,7 +285,29 @@ export default function DentedPuck() {
           </Feature>
         </Section>
 
-        <Section id="motion" num="06" name="Decision 3">
+        <Section id="color" num="06" name="Decision 3">
+          <Heading>An RSVP answer you can read without seeing color.</Heading>
+          <Feature title="Problem">
+            Our first RSVP buttons used <strong>green for Going, blue for Maybe
+            and red for Can’t go</strong>. Some of our players are color blind,
+            and <strong>red and green are the pair they confuse most</strong>.
+            A full-screen “You’re going!” confirmation we also tried pulled
+            focus away, the same problem as TeamSnap’s pop-ups.
+          </Feature>
+          <Feature title="Solution">
+            We dropped the red and green states. After you answer, the buttons{" "}
+            <strong>collapse into your answer in words</strong>, like “Going”,
+            with <strong>one brand accent and an Edit RSVP button</strong>.
+            Color only adds to the label, never replaces it.
+          </Feature>
+          <Feature title="Impact">
+            [What changed: e.g. the RSVP state reads the same for color blind
+            players and to VoiceOver, and the rule “never use color alone” went
+            into the design system.]
+          </Feature>
+        </Section>
+
+        <Section id="motion" num="07" name="Decision 4">
           <Heading>Motion only where it doesn’t move focus.</Heading>
           <Feature title="Problem">
             Engineers wanted to add richer animations. But for screen reader
@@ -303,7 +326,7 @@ export default function DentedPuck() {
           </Feature>
         </Section>
 
-        <Section id="design" num="07" name="Final design">
+        <Section id="design" num="08" name="Final design">
           <Heading>[Final design: interactive hi-fi flows]</Heading>
           <Prose>
             <p>
@@ -324,7 +347,7 @@ export default function DentedPuck() {
           />
         </Section>
 
-        <Section id="next" num="08" name="Validation and next steps">
+        <Section id="next" num="09" name="Validation and next steps">
           <Heading>Checked with screen readers. Testing with players comes next.</Heading>
           <Prose>
             <p>
@@ -341,7 +364,7 @@ export default function DentedPuck() {
           </Prose>
         </Section>
 
-        <Section id="reflection" num="09" name="Reflection">
+        <Section id="reflection" num="10" name="Reflection">
           <Lead>
             [Reflection placeholder: 2–3 sentences on what designing for screen
             reader users taught you.]
