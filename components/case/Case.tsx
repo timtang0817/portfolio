@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, isValidElement, useState, type ReactNode } from "react";
+import { Children, isValidElement, useEffect, useRef, useState, type ReactNode } from "react";
 import { Reveal } from "../Reveal";
 import styles from "./case.module.css";
 
@@ -492,6 +492,10 @@ export function FlowShowcase({
 }) {
   const [i, setI] = useState(0);
   const n = screens.length;
+  const phone = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    phone.current?.scrollTo({ top: 0 });
+  }, [i]);
   const go = (d: number) => setI((v) => (v + d + n) % n);
   const s = screens[i];
   return (
@@ -519,18 +523,9 @@ export function FlowShowcase({
         </ol>
       </div>
       <div className={styles.flowStage}>
-        <div className={styles.flowPhone}>
-          {screens.map((sc, k) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              key={sc.src}
-              src={sc.src}
-              alt={k === i ? sc.alt : ""}
-              aria-hidden={k !== i}
-              className={`${styles.flowImg} ${k === i ? styles.flowImgOn : ""}`}
-              loading="lazy"
-            />
-          ))}
+        <div className={styles.flowPhone} ref={phone} tabIndex={0} aria-label={`${s.name} screen, scrolls if taller than the phone`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img key={s.src} src={s.src} alt={s.alt} className={styles.flowImg} />
         </div>
         <div className={styles.flowControls}>
           <button type="button" className={styles.flowBtn} onClick={() => go(-1)} aria-label={`Previous screen in ${title}`}>

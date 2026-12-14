@@ -404,19 +404,36 @@ export default function DentedPuck() {
             ]}
           />
           <FlowShowcase
-            title="Login"
+            title="Home and RSVP"
             intro={
               <>
-                Signing back in, and recovering when it goes wrong. Every error{" "}
-                <strong>says what happened and what to do next in words</strong>,
-                at the top of the form where VoiceOver reaches it first.
+                Where players land every day. The schedule comes first, each
+                event shows only <strong>the date, time and place a player needs
+                to decide</strong>, and answering takes one tap on the event
+                itself.
               </>
             }
             screens={[
-              { src: "/dented-puck/screens/login.png", name: "Log in", alt: "Login screen with Email and Password fields, Forgot password link, Login button, and Google and Apple sign-in", note: "Labels sit above every field, and Show password helps players who can’t check what they typed." },
-              { src: "/dented-puck/screens/login-error.png", name: "Wrong email or password", alt: "Login screen with an error box at the top: Email or password is incorrect. Check them and try again, or reset your password.", note: "The error sits at the top with an icon, a border and a next step, so it never relies on red alone." },
-              { src: "/dented-puck/screens/forgot-password.png", name: "Forgot password", alt: "Forgot password screen with one Email field and a Send reset link button", note: "One field and one button. Back to Log in stays at the bottom." },
-              { src: "/dented-puck/screens/check-email.png", name: "Check your email", alt: "Confirmation that a reset link was sent, with the email shown, a Send reset link button and Use a different email", note: "Confirms where the link went and how long it lasts, with a way to fix a wrong email." },
+              { src: "/dented-puck/screens/home.png", name: "For You", alt: "Home screen: Welcome back, Jason, a search field, For You and Discover tabs, and a schedule of three upcoming events with large date blocks", note: "Upcoming events from your teams, each with a large date block, the time, the rink and a team tag." },
+              { src: "/dented-puck/screens/event-details.png", name: "Event details", alt: "Event Details for Haunted Hat Trick: date, time, rink address, Add to calendar, Are you going? with Going, Maybe and Can’t go, and a note from the coach", note: "Time and place come before the RSVP, so VoiceOver reads them first. Each answer has an icon and a word." },
+              { src: "/dented-puck/screens/event-going.png", name: "Replied: Going", alt: "The same event after answering: the three buttons collapse into one Going card with a check icon and an edit button", note: "After answering, the three buttons collapse into one card that says Going, with an edit button to change it." },
+              { src: "/dented-puck/screens/notifications.png", name: "Notifications", alt: "Notifications page with Unread and Read filters, an announcement from the coach and a schedule change alert", note: "Announcements and schedule changes in one place, split into Unread and Read." },
+            ]}
+          />
+          <FlowShowcase
+            title="Event creation"
+            intro={
+              <>
+                How coaches and staff put a practice or game on the schedule.{" "}
+                <strong>One field per question</strong>, each opening its own
+                screen, so nothing has to be set with a scroll wheel.
+              </>
+            }
+            screens={[
+              { src: "/dented-puck/screens/new-event.png", name: "New event", alt: "New Event form with Event name, Date, Time, Location and an optional Note for players, and a Create event button", note: "Five labeled fields, with the optional one marked as optional." },
+              { src: "/dented-puck/screens/event-date.png", name: "Date", alt: "Date picker showing November 2026 as a month grid with past days crossed out, today outlined and the 21st selected", note: "A month grid with large targets. Past days are crossed out, not just greyed, so they don’t rely on color." },
+              { src: "/dented-puck/screens/event-time.png", name: "Time", alt: "Time screen with typed start and end time fields, each with an AM and PM toggle", note: "Typed times with an AM/PM toggle, the change from Decision 2." },
+              { src: "/dented-puck/screens/new-event-filled.png", name: "Ready to create", alt: "The New Event form filled in: Saturday practice, Saturday November 21, 10 am to 12 pm, College Park Ice Arena, and a note about jerseys", note: "Every answer is written out in full words, so it can be checked by ear before creating the event." },
             ]}
           />
           <FlowShowcase
