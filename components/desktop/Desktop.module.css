@@ -625,3 +625,10 @@
 .aboutCard .titlebar { height: 3.2cqw; min-height: 26px; }
 .aboutCard .file { font-size: max(11px, 1.15cqw); }
 .catPhoto { display: block; width: 150px; height: 150px; object-fit: cover; border-radius: 6px; }
+@media (max-height: 860px) {
+  .text { gap: 6px; padding: 16px 20px; }
+  .stats { margin-top: 2px; padding-top: 8px; }
+  .statValue { font-size: 17px; }
+  .statLabel { font-size: 11.5px; }
+  .link, .soon { padding-top: 2px; }
+}
