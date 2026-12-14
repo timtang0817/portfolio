@@ -259,14 +259,17 @@ export function Compare({
 export function Feature({
   title,
   children,
+  level = 3,
 }: {
   title: string;
   children: ReactNode;
+  level?: 3 | 4;
 }) {
+  const H = level === 4 ? "h4" : "h3";
   return (
     <div className={styles.feature}>
       <Reveal as="span">
-        <h3 className={styles.featureTitle}>{title}</h3>
+        <H className={styles.featureTitle}>{title}</H>
       </Reveal>
       <Prose>
         {Children.toArray(children).some(
@@ -451,5 +454,25 @@ export function Cards({
         </div>
       ))}
     </Reveal>
+  );
+}
+
+export function Decision({
+  num,
+  title,
+  children,
+}: {
+  num: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={styles.decision}>
+      <Reveal as="span">
+        <span className={styles.decisionNum}>Decision {num}</span>
+        <h3 className={styles.decisionTitle}>{title}</h3>
+      </Reveal>
+      {children}
+    </div>
   );
 }

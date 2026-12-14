@@ -747,3 +747,29 @@
 @media (max-width: 760px) {
   .cards { grid-template-columns: 1fr; }
 }
+
+/* ---------- Design decision (sub-block inside a section) ---------- */
+.decision {
+  margin-top: clamp(3rem, 8vh, 5rem);
+  padding-top: clamp(2rem, 5vh, 3rem);
+  border-top: 1px solid var(--line-soft);
+}
+.decisionNum {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 0.8rem;
+}
+.decisionTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 0.5rem;
+}
+.decision .featureTitle {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+}

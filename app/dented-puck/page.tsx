@@ -17,6 +17,7 @@ import {
   SideBySide,
   FigmaEmbed,
   Cards,
+  Decision,
 } from "@/components/case/Case";
 import { CaseNav } from "@/components/case/CaseNav";
 
@@ -26,9 +27,7 @@ const sections = [
   { id: "constraints", label: "Constraints" },
   { id: "research", label: "What we learned" },
   { id: "handoff", label: "Accessibility handoff" },
-  { id: "color", label: "Decision 1" },
-  { id: "time", label: "Decision 2" },
-  { id: "signup", label: "Decision 3" },
+  { id: "decisions", label: "Design decisions" },
   { id: "design", label: "Final design" },
   { id: "next", label: "Validation" },
   { id: "reflection", label: "Reflection" },
@@ -287,93 +286,91 @@ export default function DentedPuck() {
           />
         </Section>
 
-        <Section id="color" num="05" name="Decision 1">
-          <Heading>Color never carries the meaning on its own.</Heading>
-          <Feature title="Problem">
-            Our first RSVP states used <strong>green for Going, blue for Maybe
-            and red for Can’t go</strong>. Some of our players are color blind,
-            and <strong>red and green are the pair they confuse most</strong>.
-            On sign-up, a <strong>white secondary button sat right under white
-            input fields</strong> and looked like one more field.
-          </Feature>
-          <Feature title="Solution">
-            We made <strong>one brand style for anything selected or
-            secondary</strong>: a dark yellow fill with a yellow outline. Every
-            RSVP answer uses it, so <strong>the icon and the word carry the
-            meaning</strong>, not the color. The same style became the secondary
-            button, so it reads as a button, not a field.
-          </Feature>
-          <MediaFrame
-            src="/dented-puck/rsvp-color.png"
-            label="RSVP states before and after: green, blue and red fills replaced by one dark yellow style where the icon and word tell the answers apart"
-            caption="RSVP before and after: the answer no longer depends on telling colors apart."
-          />
-          <MediaFrame
-            src="/dented-puck/secondary-button.png"
-            label="Three secondary button options next to white input fields: white filled, dark yellow, and black outlined, with dark yellow chosen"
-            caption="Three secondary button options tested next to input fields. Dark yellow was chosen."
-          />
-          <Feature title="Impact">
-            [What changed: e.g. RSVP reads the same for color blind players and
-            to VoiceOver, and “never use color alone” became a design system
-            rule.]
-          </Feature>
+        <Section id="decisions" num="05" name="Design decisions">
+          <Heading>Three decisions where accessibility changed the design.</Heading>
+          <Decision num="1" title="Color never carries the meaning on its own.">
+            <Feature level={4} title="Problem">
+              Our first RSVP states used <strong>green for Going, blue for Maybe
+              and red for Can’t go</strong>. Some of our players are color blind,
+              and <strong>red and green are the pair they confuse most</strong>.
+              On sign-up, a <strong>white secondary button sat right under white
+              input fields</strong> and looked like one more field.
+            </Feature>
+            <Feature level={4} title="Solution">
+              We made <strong>one brand style for anything selected or
+              secondary</strong>: a dark yellow fill with a yellow outline. Every
+              RSVP answer uses it, so <strong>the icon and the word carry the
+              meaning</strong>, not the color. The same style became the secondary
+              button, so it reads as a button, not a field.
+            </Feature>
+            <MediaFrame
+              src="/dented-puck/rsvp-color.png"
+              label="RSVP states before and after: green, blue and red fills replaced by one dark yellow style where the icon and word tell the answers apart"
+              caption="RSVP before and after: the answer no longer depends on telling colors apart."
+            />
+            <MediaFrame
+              src="/dented-puck/secondary-button.png"
+              label="Three secondary button options next to white input fields: white filled, dark yellow, and black outlined, with dark yellow chosen"
+              caption="Three secondary button options tested next to input fields. Dark yellow was chosen."
+            />
+            <Feature level={4} title="Impact">
+              [What changed: e.g. RSVP reads the same for color blind players and
+              to VoiceOver, and “never use color alone” became a design system
+              rule.]
+            </Feature>
+          </Decision>
+          <Decision num="2" title="Typing a time instead of scrolling a wheel.">
+            <Feature level={4} title="Problem">
+              Our first event time picker used <strong>scroll wheels</strong>. With
+              VoiceOver, a wheel is an adjustable control:{" "}
+              <strong>you swipe up or down once for every step</strong>, on the
+              hour, the minute and AM or PM, and each value is read aloud as it
+              passes. The faded numbers above and below the selection were also
+              hard to read for players with low vision.
+            </Feature>
+            <Feature level={4} title="Solution">
+              Start and end times became <strong>text fields with an AM/PM
+              toggle</strong>. A player types the time like any other field, and
+              the toggle is just two buttons to choose from.
+            </Feature>
+            <MediaFrame
+              narrow
+              src="/dented-puck/time-input.png"
+              label="Event time before and after: two scroll wheels replaced by text fields for start and end time, each with an AM and PM toggle"
+              caption="Event time before and after: wheels out, typed time and an AM/PM toggle in."
+            />
+            <Feature level={4} title="Impact">
+              [What changed: e.g. setting a time went from many swipes to typing
+              four digits, and VoiceOver reads the whole field at once.]
+            </Feature>
+          </Decision>
+          <Decision num="3" title="One sign-up for adults and for parents signing up a child.">
+            <Feature level={4} title="Problem">
+              Players range from <strong>12 to 65</strong>, and minors need a
+              guardian on their account. Registration had to work for an adult
+              signing up alone and for a parent signing up a child,{" "}
+              <strong>without making either path longer</strong>.
+            </Feature>
+            <Feature level={4} title="Solution">
+              I owned the registration flow. The first step asks one question:{" "}
+              <strong>who is this account for?</strong> Adults go straight to
+              their own info. Parents add their child’s info first, then fill in
+              their own with <strong>the same steps an adult sees</strong>. One
+              flow, one set of screens and annotations, with a single branch.
+            </Feature>
+            <MediaFrame
+              src="/dented-puck/signup-paths.png"
+              label="Sign-up screens: who is this account for, with Adult or Parent and child; then Child's info; then Parent's info"
+              caption="The parent path: choose who the account is for, add the child, then the same steps an adult fills in."
+            />
+            <Feature level={4} title="Impact">
+              [What changed: e.g. one flow for engineers to build and annotate
+              instead of two, and families sign up in one go.]
+            </Feature>
+          </Decision>
         </Section>
 
-        <Section id="time" num="06" name="Decision 2">
-          <Heading>Typing a time instead of scrolling a wheel.</Heading>
-          <Feature title="Problem">
-            Our first event time picker used <strong>scroll wheels</strong>. With
-            VoiceOver, a wheel is an adjustable control:{" "}
-            <strong>you swipe up or down once for every step</strong>, on the
-            hour, the minute and AM or PM, and each value is read aloud as it
-            passes. The faded numbers above and below the selection were also
-            hard to read for players with low vision.
-          </Feature>
-          <Feature title="Solution">
-            Start and end times became <strong>text fields with an AM/PM
-            toggle</strong>. A player types the time like any other field, and
-            the toggle is just two buttons to choose from.
-          </Feature>
-          <MediaFrame
-            narrow
-            src="/dented-puck/time-input.png"
-            label="Event time before and after: two scroll wheels replaced by text fields for start and end time, each with an AM and PM toggle"
-            caption="Event time before and after: wheels out, typed time and an AM/PM toggle in."
-          />
-          <Feature title="Impact">
-            [What changed: e.g. setting a time went from many swipes to typing
-            four digits, and VoiceOver reads the whole field at once.]
-          </Feature>
-        </Section>
-
-        <Section id="signup" num="07" name="Decision 3">
-          <Heading>One sign-up for adults and for parents signing up a child.</Heading>
-          <Feature title="Problem">
-            Players range from <strong>12 to 65</strong>, and minors need a
-            guardian on their account. Registration had to work for an adult
-            signing up alone and for a parent signing up a child,{" "}
-            <strong>without making either path longer</strong>.
-          </Feature>
-          <Feature title="Solution">
-            I owned the registration flow. The first step asks one question:{" "}
-            <strong>who is this account for?</strong> Adults go straight to
-            their own info. Parents add their child’s info first, then fill in
-            their own with <strong>the same steps an adult sees</strong>. One
-            flow, one set of screens and annotations, with a single branch.
-          </Feature>
-          <MediaFrame
-            src="/dented-puck/signup-paths.png"
-            label="Sign-up screens: who is this account for, with Adult or Parent and child; then Child's info; then Parent's info"
-            caption="The parent path: choose who the account is for, add the child, then the same steps an adult fills in."
-          />
-          <Feature title="Impact">
-            [What changed: e.g. one flow for engineers to build and annotate
-            instead of two, and families sign up in one go.]
-          </Feature>
-        </Section>
-
-        <Section id="design" num="08" name="Final design">
+        <Section id="design" num="06" name="Final design">
           <Heading>[Final design: interactive hi-fi flows]</Heading>
           <Prose>
             <p>
@@ -394,7 +391,7 @@ export default function DentedPuck() {
           />
         </Section>
 
-        <Section id="next" num="09" name="Validation and next steps">
+        <Section id="next" num="07" name="Validation and next steps">
           <Heading>Checked with screen readers. Testing with players comes next.</Heading>
           <Prose>
             <p>
@@ -411,7 +408,7 @@ export default function DentedPuck() {
           </Prose>
         </Section>
 
-        <Section id="reflection" num="10" name="Reflection">
+        <Section id="reflection" num="08" name="Reflection">
           <Lead>
             [Reflection placeholder: 2–3 sentences on what designing for screen
             reader users taught you.]
