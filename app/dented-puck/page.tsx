@@ -472,7 +472,7 @@ export default function DentedPuck() {
             </p>
             <p>
               What I’d do differently: <strong>bring a VoiceOver user in from
-              the first sketch</strong>, not after launch. Our biggest decisions
+              the first sketch</strong>, not near the end. Our biggest decisions
               came from an audit and my own testing, and I want the next round
               to come from players.
             </p>
