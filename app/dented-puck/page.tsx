@@ -25,7 +25,6 @@ import { CaseNav } from "@/components/case/CaseNav";
 const sections = [
   { id: "context", label: "Context" },
   { id: "constraints", label: "Constraints" },
-  { id: "research", label: "What we learned" },
   { id: "handoff", label: "Accessibility handoff" },
   { id: "decisions", label: "Design decisions" },
   { id: "design", label: "Final design" },
@@ -46,9 +45,10 @@ export default function DentedPuck() {
       <CaseNav items={sections} />
       <main className={caseStyles.page}>
         <CaseHeader
-          category="Mobile app · Accessibility · 0 to 1"
-          title="Dented Puck"
-          subtitle="A team app built for hockey players who are visually impaired. Teams were running on group chats and scattered tools that weren’t made for screen readers, so we designed one accessible place to manage teams, plan events and stay in touch."
+          category="Dented Puck · Mobile app · Accessibility · 0 to 1"
+          longTitle
+          title="A team app that lets blind hockey players sign up, chat and RSVP on their own, with a screen reader."
+          subtitle="The Dented Puck Foundation runs blind hockey for about 30 teams in the U.S. and Canada. Its teams ran on tools screen readers couldn’t use, so we designed one accessible app for them, launching in April 2027."
           meta={[
             { label: "Role", value: "UX Designer" },
             { label: "Timeline", value: "Sep 2026 – Present" },
@@ -187,30 +187,18 @@ export default function DentedPuck() {
               },
             ]}
           />
-        </Section>
-
-        <Section id="research" num="03" name="What we learned">
-          <Heading>The apps teams already used weren’t built for players who can’t see the screen.</Heading>
-          <Prose>
-            <p>
-              <strong>We didn’t have time for formal research</strong> before design started, so
-              we learned from three places. I mapped the sign-up, home, roster
-              and schedule flows of <strong>TeamSnap</strong> and{" "}
-              <strong>SportsEngine</strong> screen by screen and read through
-              TeamSnap’s community requests. We studied how WhatsApp, Discord,
-              Slack, Meetup and Luma handle chat, settings and text size, and
-              worked from Apple’s VoiceOver guidelines and the Helen Keller National Center’s writing on
-              Braille users. And we talked informally with the client and with a
-              player who is visually impaired. [What did they tell you? One line.]
-            </p>
-          </Prose>
+          <Feature title="What the audit showed">
+            We didn’t run formal research. I audited{" "}
+            <strong>TeamSnap</strong> and <strong>SportsEngine</strong> screen
+            by screen, and we talked informally with the client and with a
+            player who is visually impaired. Three findings led straight to the
+            decisions below:
+          </Feature>
           <Insights
             items={[
-              "Key tasks hide behind pop-ups. RSVPing to practice meant several taps through modals and bottom sheets, which screen readers handle poorly.",
-              "Calendars scroll sideways and buttons are small, so they’re hard to find by touch or with zoom.",
-              "Urgent updates and team banter share one chat, with no way to mute one and keep the other.",
-              "Nothing reflects blind hockey itself: IBSF vision classifications (a line-up can’t exceed 14 points of vision on the ice) or the sighted guides who support players.",
-              "Braille input lives in the phone’s system settings (the VoiceOver rotor), so the app has to work with it, not rebuild it.",
+              <>Some players are color blind, so <strong>no answer or state can depend on color alone</strong>. → Decision 1</>,
+              <>Calendars and pickers scroll and use small targets, so they’re <strong>hard to use by touch, with zoom or with VoiceOver</strong>. → Decision 2</>,
+              <>Minors need a guardian on their account, so <strong>one family often signs up two people</strong>. → Decision 3</>,
             ]}
           />
           <MediaFrame
@@ -220,7 +208,7 @@ export default function DentedPuck() {
           />
         </Section>
 
-        <Section id="handoff" num="04" name="Accessibility handoff">
+        <Section id="handoff" num="03" name="Accessibility handoff">
           <Heading>How I handed off screen reader behavior to 10 engineers.</Heading>
           <Prose>
             <p>
@@ -286,7 +274,7 @@ export default function DentedPuck() {
           />
         </Section>
 
-        <Section id="decisions" num="05" name="Design decisions">
+        <Section id="decisions" num="04" name="Design decisions">
           <Heading>Three decisions where accessibility changed the design.</Heading>
           <Decision num="1" title="Color never carries the meaning on its own.">
             <Feature level={4} title="Problem">
@@ -370,7 +358,7 @@ export default function DentedPuck() {
           </Decision>
         </Section>
 
-        <Section id="design" num="06" name="Final design">
+        <Section id="design" num="05" name="Final design">
           <Heading>[Final design: interactive hi-fi flows]</Heading>
           <Prose>
             <p>
@@ -391,7 +379,7 @@ export default function DentedPuck() {
           />
         </Section>
 
-        <Section id="next" num="07" name="Validation and next steps">
+        <Section id="next" num="06" name="Validation and next steps">
           <Heading>Checked with screen readers. Testing with players comes next.</Heading>
           <Prose>
             <p>
@@ -408,7 +396,7 @@ export default function DentedPuck() {
           </Prose>
         </Section>
 
-        <Section id="reflection" num="08" name="Reflection">
+        <Section id="reflection" num="07" name="Reflection">
           <Lead>
             [Reflection placeholder: 2–3 sentences on what designing for screen
             reader users taught you.]

@@ -10,9 +10,11 @@ export function CaseHeader({
   title,
   subtitle,
   meta,
+  longTitle = false,
 }: {
   tag?: string;
   category: string;
+  longTitle?: boolean;
   title: string;
   subtitle: string;
   meta: { label: string; value: string }[];
@@ -31,7 +33,7 @@ export function CaseHeader({
         </div>
       </Reveal>
       <Reveal delay={0.08} as="span">
-        <h1 className={styles.title}>{title}</h1>
+        <h1 className={`${styles.title} ${longTitle ? styles.titleLong : ""}`}>{title}</h1>
       </Reveal>
       <Reveal delay={0.12} as="span">
         <p className={styles.subtitle}>{subtitle}</p>
@@ -220,7 +222,7 @@ export function Rows({
   );
 }
 
-export function Insights({ items }: { items: string[] }) {
+export function Insights({ items }: { items: ReactNode[] }) {
   return (
     <div className={styles.insights}>
       {items.map((t, i) => (
