@@ -312,9 +312,10 @@ export default function DentedPuck() {
               caption="Three secondary button options tested next to input fields. Dark yellow was chosen."
             />
             <Feature level={4} title="Impact">
-              [What changed: e.g. RSVP reads the same for color blind players and
-              to VoiceOver, and “never use color alone” became a design system
-              rule.]
+              An RSVP no longer depends on telling colors apart, so{" "}
+              <strong>color blind players and VoiceOver users get the same
+              answer</strong>. “Never use color alone” also became a{" "}
+              <strong>design system rule</strong> that every component follows.
             </Feature>
           </Decision>
           <Decision num="2" title="Typing a time instead of scrolling a wheel.">
@@ -338,8 +339,10 @@ export default function DentedPuck() {
               caption="Event time before and after: wheels out, typed time and an AM/PM toggle in."
             />
             <Feature level={4} title="Impact">
-              [What changed: e.g. setting a time went from many swipes to typing
-              four digits, and VoiceOver reads the whole field at once.]
+              Setting a time went from a swipe per step to{" "}
+              <strong>typing four digits</strong>. VoiceOver{" "}
+              <strong>reads the whole field at once</strong>, and players with low
+              vision no longer have to read faded numbers.
             </Feature>
           </Decision>
           <Decision num="3" title="One sign-up for adults and for parents signing up a child.">
@@ -362,8 +365,9 @@ export default function DentedPuck() {
               caption="The parent path: choose who the account is for, add the child, then the same steps an adult fills in."
             />
             <Feature level={4} title="Impact">
-              [What changed: e.g. one flow for engineers to build and annotate
-              instead of two, and families sign up in one go.]
+              Engineers build and annotate{" "}
+              <strong>one flow instead of two</strong>, and a parent can{" "}
+              <strong>sign up themselves and their child in one go</strong>.
             </Feature>
           </Decision>
         </Section>
