@@ -146,11 +146,32 @@ export default function DentedPuck() {
             items={[
               {
                 key: "Screen readers first",
-                val: "Every screen had to work with VoiceOver and the player’s own text size settings, and meet WCAG AA. Braille and audio descriptions were left as stretch goals.",
+                val: "Every screen had to work with VoiceOver and the player’s own text size settings. Braille and audio descriptions were left as stretch goals.",
+              },
+              {
+                key: "WCAG AA in every component",
+                val: (
+                  <>
+                    The design system had to pass before any screen could.{" "}
+                    <strong>Every text and color pair was contrast-checked</strong>{" "}
+                    (yellow on white fails at 1.46:1, so it’s never used), every
+                    tap target is <strong>at least 48px</strong>, focus rings sit
+                    2px off yellow buttons so they stay visible, and selected and
+                    error states use a thick border, not color alone.
+                  </>
+                ),
               },
               {
                 key: "18px minimum text",
-                val: "Large type leaves little room on a phone screen, so every screen had to earn its content. No decorative images, no dense detail.",
+                val: (
+                  <>
+                    Even captions are 18px, so a phone screen holds far less. For
+                    every screen we had to decide{" "}
+                    <strong>what core information a player needs to act</strong>,
+                    like the time, place and RSVP on an event, and cut or move the
+                    rest. No decorative images, no dense detail.
+                  </>
+                ),
               },
               {
                 key: "10 engineers building from specs",
