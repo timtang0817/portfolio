@@ -463,10 +463,20 @@ export default function DentedPuck() {
         </Section>
 
         <Section id="reflection" num="07" name="Reflection">
-          <Lead>
-            [Reflection placeholder: 2–3 sentences on what designing for screen
-            reader users taught you.]
-          </Lead>
+          <Prose>
+            <p>
+              Designing for screen readers taught me that{" "}
+              <strong>reading order is part of the design</strong>, not something
+              engineering adds at the end. The annotations were the most useful
+              thing I made, because they gave 10 engineers one source of truth.
+            </p>
+            <p>
+              What I’d do differently: <strong>bring a VoiceOver user in from
+              the first sketch</strong>, not after launch. Our biggest decisions
+              came from an audit and my own testing, and I want the next round
+              to come from players.
+            </p>
+          </Prose>
         </Section>
 
         <NextProject meta="Next project" name="Spendifique" href="/spendifique" />
