@@ -1005,3 +1005,67 @@
   margin-bottom: 0.15rem;
 }
 .iaGroup ul { list-style: none; margin: 0; padding: 0; color: var(--ink-2); line-height: 1.5; }
+
+/* ---------- Process (research → design) ---------- */
+.process { margin: 2rem 0 2.5rem; }
+.processPhases {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+.processPhase {
+  border-top: 2px solid var(--ink);
+  padding-top: 1rem;
+  position: relative;
+}
+.processPhase:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: -0.85rem;
+  right: -1rem;
+  font-size: 1rem;
+  color: var(--muted);
+  background: var(--bg, transparent);
+  padding: 0 0.15rem;
+}
+.processPhaseName {
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.processSteps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+.processStep {
+  display: grid;
+  grid-template-columns: 1.8rem 1fr;
+  row-gap: 0.25rem;
+}
+.processNum {
+  grid-row: span 2;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding-top: 0.2rem;
+}
+.processName { font-size: 1.05rem; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.processOut { font-size: 0.95rem; line-height: 1.5; color: var(--ink-2); }
+@media (max-width: 900px) {
+  .processPhases { grid-template-columns: repeat(2, 1fr); row-gap: 2rem; }
+  .processPhase:nth-child(2)::after { content: none; }
+}
+@media (max-width: 560px) {
+  .processPhases { grid-template-columns: 1fr; }
+  .processPhase::after { content: none !important; }
+}

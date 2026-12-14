@@ -589,3 +589,38 @@ export function IAMap({ root, rootNote, areas }: { root: string; rootNote?: stri
     </Reveal>
   );
 }
+
+export type ProcessPhase = {
+  phase: string;
+  steps: { name: string; out: ReactNode }[];
+};
+
+/** Research-to-design process: phases left to right, numbered steps with what each produced. */
+export function Process({ phases }: { phases: ProcessPhase[] }) {
+  let n = 0;
+  return (
+    <Reveal className={styles.process}>
+      <ol className={styles.processPhases}>
+        {phases.map((p) => (
+          <li key={p.phase} className={styles.processPhase}>
+            <h4 className={styles.processPhaseName}>{p.phase}</h4>
+            <ol className={styles.processSteps}>
+              {p.steps.map((s) => {
+                n += 1;
+                return (
+                  <li key={s.name} className={styles.processStep}>
+                    <span className={styles.processNum} aria-hidden>
+                      {String(n).padStart(2, "0")}
+                    </span>
+                    <span className={styles.processName}>{s.name}</span>
+                    <span className={styles.processOut}>{s.out}</span>
+                  </li>
+                );
+              })}
+            </ol>
+          </li>
+        ))}
+      </ol>
+    </Reveal>
+  );
+}

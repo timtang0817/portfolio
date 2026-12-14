@@ -15,6 +15,7 @@ import {
   Decision,
   FlowShowcase,
   IAMap,
+  Process,
 } from "@/components/case/Case";
 import caseStyles from "@/components/case/case.module.css";
 import { CaseNav } from "@/components/case/CaseNav";
@@ -153,19 +154,68 @@ export default function Treasora() {
           <Heading>Different tools, same skeleton.</Heading>
           <Prose>
             <p>
-              We ran <strong>11 semi-structured interviews</strong> with people
-              who build budgets, apply for grants and give them out, at a federal
-              health agency, a county budget office, a state green bank, a state
-              justice grants office, an environmental nonprofit and more. We also
-              interviewed the designer of the federal system Treasora was modeled
-              on.
+              We went from desktop research to hi-fi screens in eight steps.
+              Every insight and feature is traced back to the interviews it
+              came from.
             </p>
+          </Prose>
+          <Process
+            phases={[
+              {
+                phase: "Discover",
+                steps: [
+                  {
+                    name: "Desktop research",
+                    out: "Competitor analysis, a market assessment of two new markets, and how grants and contracts work at federal, state and county levels.",
+                  },
+                  {
+                    name: "11 interviews",
+                    out: "People who build budgets, apply for grants and give them out, plus the designer of the system Treasora was modeled on.",
+                  },
+                ],
+              },
+              {
+                phase: "Synthesize",
+                steps: [
+                  {
+                    name: "Interpretation sessions",
+                    out: "Each interview became a workflow column, with notes tagged by who, tools, pain points and workarounds.",
+                  },
+                  {
+                    name: "Workflow mapping",
+                    out: "9 workflows laid side by side to find the shared steps.",
+                  },
+                ],
+              },
+              {
+                phase: "Define",
+                steps: [
+                  {
+                    name: "Affinity diagram and feature brainstorm",
+                    out: "3 rounds of sorting: by role, by theme, then into features.",
+                  },
+                  {
+                    name: "One workflow and a priority list",
+                    out: "7 modules, and features ranked P0 to P2, each tied to the interviews behind it.",
+                  },
+                ],
+              },
+              {
+                phase: "Design",
+                steps: [
+                  { name: "Information architecture", out: "One Home, one page per grant." },
+                  { name: "Hi-fi screens", out: "28 screens for the applicant side." },
+                ],
+              },
+            ]}
+          />
+          <Prose>
             <p>
-              Each interview became a workflow column on a FigJam board, tagged
-              by who does what, tools, pain points and workarounds. I cleaned and
-              grouped the notes <strong>first by role</strong> (applying vs.
-              funding and reviewing), <strong>then by theme</strong>, and marked
-              which findings came from only one person.
+              We ran <strong>11 semi-structured interviews</strong> at a federal
+              health agency, a county budget office, a state green bank, a state
+              justice grants office, an environmental nonprofit and more. When
+              sorting, I marked which findings came from only one person, so the
+              team knew how much weight each one could carry.
             </p>
           </Prose>
           <Insights
