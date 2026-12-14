@@ -87,6 +87,7 @@ export type CaseStudy = {
   summary: string;
   meta: string[]; // role, timeline, team…
   kicker: string;
+  stats: { value: string; label: string }[]; // 1–2 numbers shown on the home card
   href: string | null; // null = page not written yet
   cover?: string;
   accent: string; // cover background when there is no image
@@ -103,7 +104,11 @@ export const caseStudies: CaseStudy[] = [
     file: "DentedPuck.case",
     index: "01",
     title: "Dented Puck",
-    kicker: "0-to-1 mobile app · Accessibility",
+    kicker: "0-to-1 mobile app · Launching Apr 2027",
+    stats: [
+      { value: "300–500", label: "Users at launch" },
+      { value: "80+", label: "Screens annotated for VoiceOver" },
+    ],
     headline: "A team app built for players who are visually impaired",
     summary:
       "6 flows and 80+ screens, each annotated with screen reader tags and reading order that engineers built from directly.",
@@ -119,6 +124,10 @@ export const caseStudies: CaseStudy[] = [
     index: "02",
     title: "Spendifique",
     kicker: "Fintech · Shipped",
+    stats: [
+      { value: "5", label: "Founder interviews" },
+      { value: "2 mo", label: "From research to ship" },
+    ],
     headline: "A calmer view of where a founder's money goes",
     summary: "5 founder interviews, 2 months, shipped.",
     meta: ["Product Designer", "2 months"],
@@ -133,6 +142,10 @@ export const caseStudies: CaseStudy[] = [
     index: "03",
     title: "HTC Creative Labs",
     kicker: "XR research · 2 years",
+    stats: [
+      { value: "6+", label: "Research projects" },
+      { value: "1,000+", label: "Users reached" },
+    ],
     headline: "How people really use VR headsets, XR platforms and AI wearables",
     summary: "6+ research projects, 1,000+ users, turned into product decisions across software, UX and hardware.",
     meta: ["UX Researcher", "Jul 2023 – Jun 2025"],
@@ -147,6 +160,10 @@ export const caseStudies: CaseStudy[] = [
     index: "04",
     title: "Blossom",
     kicker: "Interactive installation · CSCW 2022",
+    stats: [
+      { value: "Best Overall", label: "Award, 2,000+ visitors" },
+      { value: "2", label: "Conferences: CSCW, TAICHI" },
+    ],
     headline: "A flower pot that wilts as stress builds and blooms when you rest",
     summary: "An Arduino prototype that turns heart-rate signals into a flower remote workers can see and touch.",
     meta: ["Lead Designer", "Jul – Nov 2022"],

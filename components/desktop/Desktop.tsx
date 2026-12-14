@@ -177,6 +177,16 @@ function CaseWindow({
             {cs.title}
           </h2>
           <p className={styles.summary}>{cs.headline}</p>
+          {cs.stats.length > 0 && (
+            <dl className={styles.stats}>
+              {cs.stats.map((st) => (
+                <div key={st.label} className={styles.stat}>
+                  <dt className={styles.statLabel}>{st.label}</dt>
+                  <dd className={styles.statValue}>{st.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           {cs.href ? (
             <a href={cs.href} className={`${styles.link} ${styles.windowLink}`}>
               Read case study <span aria-hidden="true">→</span>
