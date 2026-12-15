@@ -154,78 +154,57 @@ export default function Treasora() {
           <Heading>Different tools, same skeleton.</Heading>
           <Prose>
             <p>
-              We went from desktop research to hi-fi screens in eight steps.
-              Every insight and feature is traced back to the interviews it
-              came from.
+              We interviewed <strong>11 people</strong> across the three places
+              money passes through: organizations that award it, organizations
+              that receive it, and offices that manage internal budgets. They
+              came from federal (3), state (3), county (2), nonprofit (2) and
+              higher education (1).
             </p>
           </Prose>
           <Process
-            phases={[
+            steps={[
               {
-                phase: "Discover",
-                steps: [
-                  {
-                    name: "Desktop research",
-                    out: "Competitor analysis, a market assessment of two new markets, and how grants and contracts work at federal, state and county levels.",
-                  },
-                  {
-                    name: "11 interviews",
-                    out: "People who build budgets, apply for grants and give them out, plus the designer of the system Treasora was modeled on.",
-                  },
-                ],
+                name: "Exploratory interviews",
+                out: "11 interviews across federal, state, county, nonprofit and higher education.",
               },
               {
-                phase: "Synthesize",
-                steps: [
-                  {
-                    name: "Interpretation sessions",
-                    out: "Each interview became a workflow column, with notes tagged by who, tools, pain points and workarounds.",
-                  },
-                  {
-                    name: "Workflow mapping",
-                    out: "9 workflows laid side by side to find the shared steps.",
-                  },
-                ],
+                name: "Individual workflows",
+                out: "Each interview mapped step by step: tools, handoffs, pain points.",
               },
               {
-                phase: "Define",
-                steps: [
-                  {
-                    name: "Affinity diagram and feature brainstorm",
-                    out: "3 rounds of sorting: by role, by theme, then into features.",
-                  },
-                  {
-                    name: "One workflow and a priority list",
-                    out: "7 modules, and features ranked P0 to P2, each tied to the interviews behind it.",
-                  },
-                ],
+                name: "Interpretation sessions",
+                out: "Team reviews of each workflow to fill gaps and record insights.",
               },
               {
-                phase: "Design",
-                steps: [
-                  { name: "Information architecture", out: "One Home, one page per grant." },
-                  { name: "Hi-fi screens", out: "28 screens for the applicant side." },
-                ],
+                name: "General workflow",
+                out: "All workflows combined into 9 shared phases, split into the side that gives money and the side that receives it.",
+              },
+              {
+                name: "Pain points",
+                out: "Two rounds of sorting into recurring pain-point themes.",
               },
             ]}
+            note="Desktop research supplemented every stage"
           />
           <Prose>
             <p>
-              We ran <strong>11 semi-structured interviews</strong> at a federal
-              health agency, a county budget office, a state green bank, a state
-              justice grants office, an environmental nonprofit and more. When
-              sorting, I marked which findings came from only one person, so the
-              team knew how much weight each one could carry.
+              Terms differed across organizations, but{" "}
+              <strong>the same 9 phases kept coming back</strong>: set up the
+              money, apply, build the budget, review, award, pay, track, modify,
+              and close out. Sorting the notes inside each phase surfaced{" "}
+              <strong>7 pain points that recur regardless of the organization
+              type</strong>.
             </p>
           </Prose>
           <Insights
             items={[
-              <><strong>Everyone waits on the number above them.</strong> 5 of the first 6 interviews said work stalls until the level above confirms the amount. → Home’s Needs Attention</>,
-              <><strong>Data lives between tools.</strong> Excel, state portals and grant software don’t connect, so people print, highlight, scan and retype. → Decision 2</>,
-              <><strong>The budget decides whether to apply.</strong> Applicants work out the money first, because they carry the financial risk. → Decision 3</>,
-              <><strong>Mistakes happen before submitting.</strong> One system designer estimated about 40% of filings have errors. → Checks before submit, dropdowns instead of free text</>,
-              <><strong>Approvals leave no trail.</strong> A budget change can pass through 5 levels of review, mostly over email. → Activity and change history on every grant</>,
-              <><strong>The skeleton is shared.</strong> Across agencies we found the same 7 data types, 5 roles, 9 transaction states and 5 checks. → Decision 1</>,
+              <><strong>Disconnected systems.</strong> 6 of 11. Data is retyped at every handoff, so numbers never fully match across systems. → Decision 2</>,
+              <><strong>Work outside the system.</strong> 5 of 11. Approvals, go/no-go calls and feedback live in email and on paper, so the reasoning is lost. → Activity and change history on every grant</>,
+              <><strong>Shadow spreadsheets.</strong> 5 of 11. No system shows the whole budget, so people keep personal trackers that only they understand. → Budget and sheets inside each grant</>,
+              <><strong>Errors caught late.</strong> 3 of 11. Wrong codes and missing documents surface further down the chain, so requests bounce back for days or weeks. → Checks before submit, dropdowns instead of free text</>,
+              <><strong>Limited visibility.</strong> 4 of 11. Once work is handed off, status is found by chasing people. → Home’s Needs Attention and the Status tab</>,
+              <><strong>Manual compliance.</strong> 4 of 11. Eligibility and allowable costs are checked line by line from memory. → Decision 3</>,
+              <><strong>Timing and funding uncertainty.</strong> 4 of 11. Budget guidance arrives late and awards come in below the request, so staff plan without reliable numbers. → Budget before applying</>,
             ]}
           />
         </Section>
