@@ -432,7 +432,7 @@ export default function Treasora() {
           </Prose>
         </Section>
 
-        <NextProject meta="Next project" name="FindMe" href="/find-me" />
+        <NextProject meta="Next project" name="Spendifique" href="/spendifique" />
       </main>
       <Footer />
     </>

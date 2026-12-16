@@ -87,7 +87,7 @@ export function MenuBar({ onFocusWindow }: { onFocusWindow?: (id: string) => voi
       aria: "Tim Tang menu",
       bold: true,
       items: [
-        { kind: "item", label: "About This Portfolio", onSelect: () => flash("Designed & built by Tim Tang · Next.js") },
+        { kind: "item", label: "About This Portfolio", onSelect: () => flash("Designed & built by Tim Tang · Next.js, Claude Code & Vercel") },
         { kind: "sep" },
         { kind: "item", label: "Contact Tim…", href: email },
         { kind: "item", label: "Download Résumé", href: resume },
