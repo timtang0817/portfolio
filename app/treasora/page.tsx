@@ -7,16 +7,27 @@ import {
   Heading,
   Prose,
   MediaFrame,
-  Rows,
-  Insights,
+  Cards,
   Feature,
   NextProject,
   Impact,
   Decision,
-  FlowShowcase,
   IAMap,
   Process,
 } from "@/components/case/Case";
+import {
+  MoneyFlow,
+  Tiers,
+  IconCards,
+  PhaseGrid,
+  PainCards,
+  ModuleMerge,
+  NavCompare,
+  Lifecycle,
+  Spotlights,
+  Timeline,
+  PullQuote,
+} from "@/components/case/Visuals";
 import caseStyles from "@/components/case/case.module.css";
 import { CaseNav } from "@/components/case/CaseNav";
 
@@ -62,6 +73,7 @@ export default function Treasora() {
             { value: "28", label: "Hi-fi screens covering every applicant feature" },
             { value: "1", label: "Information architecture, delivered to the client" },
           ]}
+          note="The IA went into PFF’s Fall 2026 deliverable. Prototyping, testing and the funder side continue in Spring 2027."
         />
 
         <MediaFrame
@@ -72,23 +84,19 @@ export default function Treasora() {
         />
 
         <Section id="tldr" num="00" name="TL;DR">
-          <Rows
+          <Cards
             items={[
               {
-                key: "Problem",
-                val: "Treasora was built for federal agencies. PFF wanted to know whether states, counties and nonprofits work the same way, and what the product would need to become to serve them all.",
+                title: "Problem",
+                body: "Treasora was built for federal agencies. PFF wanted to know whether states, counties and nonprofits work the same way, and what the product would need to become to serve them all.",
               },
               {
-                key: "What we found",
-                val: "Every agency uses different tools, but the way money moves is almost the same. The differences are in the rules, not the steps.",
+                title: "What we found",
+                body: "Every agency uses different tools, but the way money moves is almost the same. The differences are in the rules, not the steps.",
               },
               {
-                key: "My part",
-                val: "I ran research with the team, merged the workflow into 7 modules and owned 4 of them, then designed the information architecture and 28 hi-fi screens for the side that applies for and manages grants.",
-              },
-              {
-                key: "Result",
-                val: "The information architecture went into PFF’s Fall 2026 deliverable. Prototyping, testing and the funder side continue in Spring 2027.",
+                title: "My part",
+                body: "I ran research with the team, merged the workflow into 7 modules and owned 4 of them, then designed the information architecture and 28 hi-fi screens for the side that applies for and manages grants.",
               },
             ]}
           />
@@ -118,34 +126,34 @@ export default function Treasora() {
               other</strong>, and people move the data between them by hand.
             </p>
           </Prose>
+          <MoneyFlow
+            nodes={[
+              { name: "Federal agencies", note: "Budget, contracts and agreements with other agencies", tag: "Treasora today", current: true },
+              { name: "States", note: "Receive federal money and pass it on as grants", tag: "New market" },
+              { name: "Counties", note: "Apply for grants and run local budgets", tag: "New market" },
+              { name: "Nonprofits and universities", note: "Apply for, spend and report on restricted money", tag: "New market" },
+            ]}
+            caption="Restricted money passes down from federal agencies through states and counties to nonprofits. PFF wanted Treasora to work at every step, not just the first."
+          />
+          <Tiers
+            title="Where we recommended PFF expand first"
+            tiers={[
+              { level: "High priority", strength: 3, items: ["Federal health agency", "Local government grants office", "Local government budget office"] },
+              { level: "Medium–high", strength: 2, items: ["State grant-making agency", "State clean-energy grants manager", "Higher education"] },
+              { level: "Low–medium", strength: 1, items: ["Grant-making nonprofits"] },
+            ]}
+          />
         </Section>
 
         <Section id="constraints" num="02" name="Constraints">
           <Heading>Five constraints shaped the work.</Heading>
-          <Rows
-            keyLabel="Constraint"
-            valLabel="What it meant for the design"
+          <IconCards
             items={[
-              {
-                key: "About 10 weeks, two phases",
-                val: "The fall phase ends at information architecture and hi-fi drafts. Usability testing is planned for spring.",
-              },
-              {
-                key: "An existing design system",
-                val: "Screens follow the previous team’s handoff style (navy, Public Sans, white cards), so the work is about structure, not a new look.",
-              },
-              {
-                key: "A partner team",
-                val: "Agreements between agencies belong to the other module team. When our research touched them, we flagged it instead of designing it.",
-              },
-              {
-                key: "One or two people per role",
-                val: "Some findings came from a single interview, so every insight had to show how strong its evidence was.",
-              },
-              {
-                key: "Don’t replace their systems",
-                val: "Agencies’ accounting systems are set by law or by the level above them. Treasora fills the gaps between systems instead of becoming a new one.",
-              },
+              { icon: "clock", title: "About 10 weeks, two phases", body: "Fall ends at IA and hi-fi drafts. Usability testing is planned for spring." },
+              { icon: "palette", title: "An existing design system", body: "Screens follow the previous team’s style (navy, Public Sans, white cards). The work is structure, not a new look." },
+              { icon: "users", title: "A partner team", body: "Agreements between agencies belong to another module team. We flagged them instead of designing them." },
+              { icon: "scale", title: "One or two people per role", body: "Some findings came from a single interview, so every insight shows how strong its evidence is." },
+              { icon: "plug", title: "Don’t replace their systems", body: "Accounting systems are set by law or by the level above. Treasora fills the gaps between them." },
             ]}
           />
         </Section>
@@ -186,25 +194,48 @@ export default function Treasora() {
             ]}
             note="Desktop research supplemented every stage"
           />
+          <MediaFrame
+            src="/treasora/workflow.jpg"
+            label="A FigJam board with one interview's workflow: a row of step headers, each with a long pink note listing what happens, who, tools, next step, pain points, key features and open questions"
+            caption="One interview, rebuilt step by step. Every step answers the same questions: what happens, who, which tools, what's next, pain points, workarounds and open questions."
+          />
           <Prose>
             <p>
               Terms differed across organizations, but{" "}
-              <strong>the same 9 phases kept coming back</strong>: set up the
-              money, apply, build the budget, review, award, pay, track, modify,
-              and close out. Sorting the notes inside each phase surfaced{" "}
+              <strong>the same 9 phases kept coming back</strong>, on both the
+              side that gives money and the side that receives it.
+            </p>
+          </Prose>
+          <PhaseGrid
+            phases={[
+              { name: "Setup", note: "Define the money" },
+              { name: "Apply", note: "Ask for funds" },
+              { name: "Budget", note: "Build the numbers" },
+              { name: "Review", note: "Check and adjust" },
+              { name: "Award", note: "Commit the money" },
+              { name: "Pay", note: "Money moves" },
+              { name: "Track", note: "Monitor spending" },
+              { name: "Modify", note: "Adjust mid-stream" },
+              { name: "Close", note: "Report and close out" },
+            ]}
+          />
+          <Prose>
+            <p>
+              Sorting the notes inside each phase surfaced{" "}
               <strong>7 pain points that recur regardless of the organization
               type</strong>.
             </p>
           </Prose>
-          <Insights
+          <PainCards
+            total={11}
             items={[
-              <><strong>Disconnected systems.</strong> 6 of 11. Data is retyped at every handoff, so numbers never fully match across systems. → Decision 2</>,
-              <><strong>Work outside the system.</strong> 5 of 11. Approvals, go/no-go calls and feedback live in email and on paper, so the reasoning is lost. → Activity and change history on every grant</>,
-              <><strong>Shadow spreadsheets.</strong> 5 of 11. No system shows the whole budget, so people keep personal trackers that only they understand. → Budget and sheets inside each grant</>,
-              <><strong>Errors caught late.</strong> 3 of 11. Wrong codes and missing documents surface further down the chain, so requests bounce back for days or weeks. → Checks before submit, dropdowns instead of free text</>,
-              <><strong>Limited visibility.</strong> 4 of 11. Once work is handed off, status is found by chasing people. → Home’s Needs Attention and the Status tab</>,
-              <><strong>Manual compliance.</strong> 4 of 11. Eligibility and allowable costs are checked line by line from memory. → Decision 3</>,
-              <><strong>Timing and funding uncertainty.</strong> 4 of 11. Budget guidance arrives late and awards come in below the request, so staff plan without reliable numbers. → Budget before applying</>,
+              { icon: "unlink", title: "Disconnected systems", count: 6, body: "Data is retyped at every handoff, so numbers never fully match across systems.", to: "One page per grant (Decision 2)" },
+              { icon: "mail", title: "Work outside the system", count: 5, body: "Approvals, go/no-go calls and feedback live in email and on paper, so the reasoning is lost.", to: "Activity and change history on every grant" },
+              { icon: "grid", title: "Shadow spreadsheets", count: 5, body: "No system shows the whole budget, so people keep trackers only they understand.", to: "Budget and sheets inside each grant" },
+              { icon: "alert", title: "Errors caught late", count: 3, body: "Wrong codes and missing documents surface down the chain, so requests bounce back for days.", to: "Checks before submit, dropdowns instead of free text" },
+              { icon: "eye", title: "Limited visibility", count: 4, body: "Once work is handed off, status is found by chasing people.", to: "Home’s Needs Attention and the Status tab" },
+              { icon: "checklist", title: "Manual compliance", count: 4, body: "Eligibility and allowable costs are checked line by line from memory.", to: "Eligibility tab (Decision 3)" },
+              { icon: "hourglass", title: "Timing and funding uncertainty", count: 4, body: "Guidance arrives late and awards come in below the request, so staff plan without reliable numbers.", to: "Budget before applying" },
             ]}
           />
         </Section>
@@ -227,18 +258,17 @@ export default function Treasora() {
               workflow stages into <strong>7 modules</strong> plus a shared
               platform layer, and owned 4 of them.
             </Feature>
-            <Rows
-              keyLabel="Module"
-              valLabel="Owner"
-              items={[
-                { key: "M0 Setup", val: <strong>Me</strong> },
-                { key: "M1 Plan the money", val: <strong>Me</strong> },
-                { key: "M2 Request and review", val: <strong>Me</strong> },
-                { key: "M3 Award and fund", val: "Team" },
-                { key: "M4 Pay", val: "Team" },
-                { key: "M5 Manage the active grant", val: "Team" },
-                { key: "M6 Close out and audit", val: <strong>Me</strong> },
+            <ModuleMerge
+              rows={[
+                { phases: ["1 Setup"], module: "M0 Setup", mine: true },
+                { phases: ["3 Budget"], module: "M1 Plan the money", mine: true },
+                { phases: ["2 Apply", "4 Review"], module: "M2 Request and review", mine: true },
+                { phases: ["5 Award"], module: "M3 Award and fund" },
+                { phases: ["6 Pay"], module: "M4 Pay" },
+                { phases: ["7 Track", "8 Modify"], module: "M5 Manage the active grant" },
+                { phases: ["9 Close"], module: "M6 Close out and audit", mine: true },
               ]}
+              caption="Phases that happen on the same screen merged into one module. I owned 4 of the 7."
             />
             <Feature level={4} title="Impact">
               One product can serve a state, a county or a nonprofit{" "}
@@ -264,6 +294,10 @@ export default function Treasora() {
               revision dropped the Budget Plan entry, I added it back under
               Budget and Sheets and Create New.
             </Feature>
+            <NavCompare
+              before={{ label: "Not this: by feature", caption: "Each feature at the top level. One grant’s budget, reports and messages end up in four places, just like today." }}
+              after={{ label: "This: by grant", caption: "Home, then one page per grant. Everything about Grant A is one tab away." }}
+            />
             <IAMap
               root="Home"
               rootNote="Opens on Needs Attention"
@@ -312,6 +346,7 @@ export default function Treasora() {
               Budget</strong>, showing each of the funder’s rules, whether the
               organization meets it, and how to fix the ones it doesn’t.
             </Feature>
+            <Lifecycle caption="A grant moves from pending to active to finished, and each stage gets its own table and tabs. A project can be funded by many grants, and a grant can fund many projects." />
             <MediaFrame
               src="/treasora/eligibility.png"
               label="Pending grant Eligibility tab: a table of the funder's program rules, each marked Met or Not yet, and steps to resolve the unmet local cost match"
@@ -335,45 +370,44 @@ export default function Treasora() {
               and the features it covers.
             </p>
           </Prose>
-          <FlowShowcase
-            desktop
-            title="The life of a grant"
-            intro={
-              <>
-                Following one organization’s grants through Treasora, from
-                what needs attention today to the final report.
-              </>
-            }
-            screens={[
-              { src: "/treasora/home.png", name: "Home", alt: "Home: Needs Attention table with reports due, returned budget lines, missing documents, approvals and mentions across all grants, plus Create New and Next 30 Days", note: "Everything due, returned or waiting on you across all grants, in one list. It replaces a separate inbox." },
-              { src: "/treasora/pending.png", name: "Pending grants", alt: "Pending Grants table with four applications, their funder, request, deadline, stage and next step", note: "Applications not yet awarded, each with its stage and the next step to take." },
-              { src: "/treasora/status.png", name: "Returned for revision", alt: "Pending grant Status tab: a submission timeline at Returned for revision, and funder comments tied to budget lines with Revise line buttons", note: "Where the application is, without emailing the funder. Comments are tied to the exact budget line and stay on record." },
-              { src: "/treasora/active-overview.png", name: "Active grant", alt: "Active grant Overview: award, received, spent and remaining totals, spending by category, needs attention and key dates", note: "One page per grant: money in and out, what needs attention, and key dates, with every other task one tab away." },
-              { src: "/treasora/closeout.png", name: "Closeout", alt: "Closeout tab: a checklist from final billing to funder sign-off, outstanding invoices, and a final report assembled from deliverables", note: "A checklist to sign-off, with the final report assembled from what was tracked during the grant." },
+          <MediaFrame
+            src="/treasora/active-overview.png"
+            label="Active grant Overview: award, received, spent and remaining totals, spending by category, needs attention and key dates"
+            caption="One page per grant: money in and out, what needs attention, and key dates, with every other task one tab away."
+            bleed
+          />
+          <Spotlights
+            items={[
+              { src: "/treasora/home.png", alt: "Home: Needs Attention table with reports due, returned budget lines, missing documents, approvals and mentions across all grants, plus Create New and Next 30 Days", kicker: "Home", title: "Everything waiting on you, across every grant.", body: "Reports due, returned budget lines, missing documents and approvals in one list. It replaces a separate inbox." },
+              { src: "/treasora/pending.png", alt: "Pending Grants table with four applications, their funder, request, deadline, stage and next step", kicker: "Pending grants", title: "Each application shows its next step.", body: "Applications not yet awarded, with the funder, request, deadline and stage, so nothing stalls unnoticed." },
+              { src: "/treasora/status.png", alt: "Pending grant Status tab: a submission timeline at Returned for revision, and funder comments tied to budget lines with Revise line buttons", kicker: "Returned for revision", title: "Feedback tied to the exact budget line.", body: "Where the application is, without emailing the funder. Comments stay on record with the grant." },
+              { src: "/treasora/closeout.png", alt: "Closeout tab: a checklist from final billing to funder sign-off, outstanding invoices, and a final report assembled from deliverables", kicker: "Closeout", title: "The final report builds itself.", body: "A checklist to sign-off, with the final report assembled from what was tracked during the grant." },
             ]}
           />
         </Section>
 
         <Section id="next" num="06" name="Next steps">
           <Heading>Spring: test the structure, then design the funder side.</Heading>
-          <Prose>
-            <p>
-              The screens haven’t been tested yet. In Spring 2027 we’ll{" "}
-              <strong>finish the remaining screens</strong>, draft the{" "}
-              <strong>funder side</strong> on the same grant page with review
-              and approval actions added, and{" "}
-              <strong>ask applicants to walk through key tasks</strong>, like
-              submitting a quarterly report or requesting a budget change.
-            </p>
-            <p>
-              We also left open questions for PFF, the biggest being{" "}
-              <strong>whether applying for grants is in scope at all</strong>,
-              or whether Treasora starts once a grant is awarded.
-            </p>
-          </Prose>
+          <Timeline
+            items={[
+              {
+                when: "Fall 2026",
+                status: "done",
+                title: "Research to structure",
+                points: ["11 interviews and 7 pain points", "One workflow in 7 modules", "Applicant-side IA, delivered to PFF", "28 hi-fi draft screens"],
+              },
+              {
+                when: "Spring 2027",
+                status: "next",
+                title: "Test and extend",
+                points: ["Finish the remaining screens", "Design the funder side on the same grant page", <>Ask applicants to walk through key tasks, like submitting a quarterly report</>, <>Settle with PFF <strong>whether applying for grants is in scope</strong></>],
+              },
+            ]}
+          />
         </Section>
 
         <Section id="reflection" num="07" name="Reflection">
+          <PullQuote>I came in knowing nothing about government finance.</PullQuote>
           <Prose>
             <p>
               [Draft for Tim to confirm] I came in knowing nothing about
