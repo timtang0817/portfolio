@@ -70,8 +70,6 @@ export const toolGroups: DockGroup[] = [
 // Right of the divider: ways to reach Tim.
 export const contactItems: DockItem[] = [
   { label: "Email", icon: "/dock/mail.svg", href: "mailto:ttim817@umd.edu" },
-  // TODO(Tim): replace with your Instagram handle
-  { label: "Instagram", icon: "/dock/instagram.svg", href: "https://www.instagram.com/" },
   { label: "LinkedIn", icon: "/dock/linkedin.svg", href: "https://www.linkedin.com/in/tzutingtang/" },
 ];
 
