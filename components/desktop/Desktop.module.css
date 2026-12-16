@@ -198,7 +198,7 @@
 .frame {
   position: relative;
   /* thin satin-black wood moulding */
-  padding: clamp(4px, 0.42vw, 7px);
+  padding: clamp(2px, 0.2vw, 3px);
   background: linear-gradient(135deg, #3a3532 0%, #1a1816 35%, #0f0e0d 60%, #2c2825 100%);
   border-radius: 1px;
   box-shadow:
@@ -213,7 +213,7 @@
 .frame::after {
   content: "";
   position: absolute;
-  inset: clamp(4px, 0.42vw, 7px);
+  inset: clamp(2px, 0.2vw, 3px);
   pointer-events: none;
   background: linear-gradient(115deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.04) 28%, rgba(255, 255, 255, 0) 45%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, 0.06) 100%);
   mix-blend-mode: screen;
