@@ -105,3 +105,10 @@
   .toTop { transition: opacity 0.2s linear; transform: none; }
   .toTopVisible { transform: none; }
 }
+
+/* Editorial pass (12/16): sentence case, quiet, orange only on the active item */
+.list { gap: 0.45rem; }
+.link { font-family: var(--font-body); font-size: 0.88rem; letter-spacing: 0; text-transform: none; color: oklch(0.62 0.006 60); }
+.hook { width: 4px; height: 4px; font-size: 0; background: transparent; }
+.active { color: var(--accent-ink); }
+.active .hook { background: var(--accent-ink); }

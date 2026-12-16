@@ -1063,3 +1063,106 @@
   .processNum { grid-row: span 2; margin: 0; }
   .processStep:not(:last-child)::before { top: 2.4rem; bottom: -1.4rem; left: 1.2rem; right: auto; border-top: 0; border-left: 1.5px solid var(--line-soft); }
 }
+
+/* ============================================================
+   Editorial pass (12/16, ref: rachelchen.tech case pages)
+   Serif headings, quiet sans labels, flat images, no cards.
+   ============================================================ */
+.page { --font-display: var(--font-serif); }
+.page h1, .page h2, .page h3, .page h4 {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* Small labels: plain sans, muted, sentence case */
+.back, .kicker .cat, .kicker .tag, .meta dt, .mediaTag, .mediaSwap, .caption,
+.calloutLabel, .rowHint, .compareCol .colLabel, .nextMeta, .impactNote,
+.flowLegend, .flowMine, .flowBranchLabel, .cardNum, .decisionNum, .processNote {
+  font-family: var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.insight::before { font-family: var(--font-body); }
+.back { font-size: 0.9rem; }
+.back span { color: var(--muted); }
+.kicker .cat, .meta dt { font-size: 0.9rem; color: var(--muted); }
+.kicker .tag { border: 0; padding: 0; font-size: 0.9rem; color: var(--accent-ink); }
+.meta dt { margin-bottom: 0.25rem; }
+
+/* Header */
+.title { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.12; }
+.titleLong { font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.2; }
+.subtitle { font-size: clamp(1.02rem, 1.5vw, 1.12rem); line-height: 1.65; color: var(--ink-2); margin-top: 1.4rem; }
+
+/* Sections: hairline on top, quiet label, serif sentence heading */
+.section { padding-block: clamp(2.5rem, 6vh, 4rem); }
+.sectionLabel {
+  margin-bottom: 0.6rem;
+  padding-top: clamp(1.8rem, 4vh, 2.4rem);
+  border-top: 1px solid var(--line-soft);
+}
+.sectionLabel::after { content: none; }
+.sectionLabel .num { display: none; }
+.sectionLabel .name {
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+.heading { font-size: clamp(1.5rem, 2.6vw, 1.85rem); margin-bottom: 1.1rem; }
+.lead { font-size: clamp(1.25rem, 2.2vw, 1.55rem); line-height: 1.45; }
+.prose { gap: 1rem; }
+.prose p { font-size: clamp(1rem, 1.3vw, 1.06rem); line-height: 1.7; }
+
+/* Images: flat, square corners, no frame */
+.mediaFrame, .hasImage { border-radius: 0; box-shadow: none; }
+.mediaFrame { border: 0; }
+.caption { font-size: 0.92rem; line-height: 1.5; color: var(--muted); }
+.sidePhoto img { border-radius: 0; }
+
+/* Impact: serif numbers, no star */
+.impactValue { font-weight: 400; letter-spacing: -0.01em; }
+
+/* Cards become plain text columns */
+.card {
+  padding: 1rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.cardNum { display: none; }
+.cardTitle { font-size: clamp(1.1rem, 1.6vw, 1.25rem); font-weight: 400; }
+.cardBody { font-size: 1rem; }
+.callout { border-radius: 0; background: none; border: 0; border-left: 2px solid var(--line); }
+
+/* Decisions */
+.decisionNum { font-size: 0.95rem; color: var(--muted); }
+.featureTitle { font-weight: 400; letter-spacing: -0.01em; }
+
+/* Process: plain numbers, no circles */
+.processNum {
+  width: auto; height: auto; margin-bottom: 0.2rem;
+  border: 0; border-radius: 0; background: none;
+  place-items: start;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--muted);
+}
+.processStep:not(:last-child)::before { content: none; }
+.processStep { padding-top: 0.8rem; border-top: 1px solid var(--line); }
+.processNote { border-top: 0; padding-top: 0; font-size: 0.95rem; color: var(--muted); }
+
+/* Next project */
+.nextName { font-weight: 400; }
+.nextArrow { color: var(--ink-2); }
+
+/* Flow lanes */
+.flowLane, .flowStep { border-radius: 0; }
+.decisionTitle { font-size: clamp(1.35rem, 2.4vw, 1.7rem); font-weight: 400; letter-spacing: -0.01em; line-height: 1.25; }
+.iaRoot, .iaArea { border-radius: 2px; }
+.iaGroupLabel { font-family: var(--font-body); text-transform: none; letter-spacing: 0; color: var(--muted); }
+.insight::before { color: var(--muted); }
+.impactValue { white-space: nowrap; font-size: clamp(1.8rem, 3.4vw, 2.5rem); }
