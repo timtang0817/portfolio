@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Nav } from "@/components/Nav";
+import { MenuBar } from "@/components/desktop/MenuBar";
 import { Footer } from "@/components/Footer";
 import caseStyles from "@/components/case/case.module.css";
 import {
@@ -40,11 +40,10 @@ export const metadata: Metadata = {
 export default function Parallel() {
   return (
     <>
-      <Nav />
+      <MenuBar />
       <CaseNav items={sections} />
       <main className={caseStyles.page}>
         <CaseHeader
-          tag="Case Study"
           category="Accessibility · Mobile Product Design"
           title="Parallel"
           subtitle="Helping people with ADHD start tasks and stay focused through structured, reliable virtual co-working — turning informal “body doubling” into a mobile experience."

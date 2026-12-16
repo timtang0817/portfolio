@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Archivo, JetBrains_Mono, Anton } from "next/font/google";
+import { Inter, Archivo, JetBrains_Mono, Anton, Libre_Baskerville } from "next/font/google";
 import "./globals.css";
 
 const sans = Inter({
@@ -19,6 +19,15 @@ const grotesque = Archivo({
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+  display: "swap",
+});
+
+// Editorial serif for case-study headings
+const serif = Libre_Baskerville({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
   display: "swap",
 });
 
@@ -49,7 +58,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${grotesque.variable} ${mono.variable} ${anton.variable}`}
+      className={`${sans.variable} ${grotesque.variable} ${mono.variable} ${anton.variable} ${serif.variable}`}
     >
       <head>
         <noscript>

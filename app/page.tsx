@@ -1,19 +1,5 @@
-import { Nav } from "@/components/Nav";
-import { Hero } from "@/components/Hero";
-import { Work } from "@/components/Work";
-import { About } from "@/components/About";
-import { Footer } from "@/components/Footer";
+import { Desktop } from "@/components/desktop/Desktop";
 
 export default function Home() {
-  return (
-    <>
-      <Nav />
-      <main>
-        <Hero />
-        <Work />
-        <About />
-      </main>
-      <Footer />
-    </>
-  );
+  return <Desktop />;
 }

@@ -87,13 +87,13 @@ export const profile = {
   email: "ttim817@umd.edu",
   linkedin: "https://www.linkedin.com/in/tzutingtang/",
   resume:
-    "https://drive.google.com/file/d/1nJ_cswhpZr2LMx86PCvLeYIpsVRl-HBA/view?usp=drive_link",
+    "https://drive.google.com/file/d/1A3wY18nXhb0ccTkU8NvYhoKiXsI0VSEM/view?usp=sharing",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/tzutingtang/" },
     { label: "Email", href: "mailto:ttim817@umd.edu" },
     {
       label: "Resume",
-      href: "https://drive.google.com/file/d/1nJ_cswhpZr2LMx86PCvLeYIpsVRl-HBA/view?usp=drive_link",
+      href: "https://drive.google.com/file/d/1A3wY18nXhb0ccTkU8NvYhoKiXsI0VSEM/view?usp=sharing",
     },
   ],
   about: [

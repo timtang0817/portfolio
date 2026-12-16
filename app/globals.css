@@ -83,7 +83,7 @@ h1, h2, h3 {
   font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.02;
-  text-wrap: balance;
+  text-wrap: wrap;
   margin: 0;
 }
 

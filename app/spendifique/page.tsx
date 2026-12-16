@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Nav } from "@/components/Nav";
+import { MenuBar } from "@/components/desktop/MenuBar";
 import { Footer } from "@/components/Footer";
 import caseStyles from "@/components/case/case.module.css";
 import {
@@ -14,6 +14,7 @@ import {
   Insights,
   Feature,
   NextProject,
+  Impact,
 } from "@/components/case/Case";
 import { CaseNav } from "@/components/case/CaseNav";
 
@@ -37,11 +38,10 @@ export const metadata: Metadata = {
 export default function Spendifique() {
   return (
     <>
-      <Nav />
+      <MenuBar />
       <CaseNav items={sections} />
       <main className={caseStyles.page}>
         <CaseHeader
-          tag="Case Study"
           category="Fintech · Product Design · Shipped"
           title="Spendifique"
           subtitle="Helping founders understand their money without an accounting degree. Early users could see their numbers but didn’t know what to do with them, so I redesigned navigation, the dashboard, and onboarding around one question: what does a non-expert need to decide next?"
@@ -51,6 +51,16 @@ export default function Spendifique() {
             { label: "Team", value: "Designer (me), researcher, engineer, CEO" },
             { label: "Client", value: "Fingarde" },
           ]}
+        />
+
+        <Impact
+          items={[
+            { value: "Shipped", label: "Redesign launched to production" },
+            { value: "3", label: "Core areas redesigned: navigation, dashboard and onboarding" },
+            { value: "5", label: "Founder interviews behind every decision" },
+            { value: "3.5× faster", label: "Prototyping: 1 week down to 2 days with Lovable and ChatGPT" },
+          ]}
+          note="No usability study before launch, so there are no measured outcomes yet. See Validation for what I’d track."
         />
 
         <MediaFrame
@@ -93,12 +103,13 @@ export default function Spendifique() {
           <Prose>
             <p>
               Spendifique is an expense-management MVP by Fingarde. When I
-              joined, it had a working product and early beta users, but no UX
-              research behind it. Product decisions came from the team’s CPA
+              joined, it had a working product and early beta users, but{" "}
+              <strong>no UX research behind it</strong>. Product decisions came from the team’s CPA
               expertise.
             </p>
             <p>
-              Our job was to find where non-experts got stuck before the public
+              Our job was to find{" "}
+              <strong>where non-experts got stuck</strong> before the public
               launch, and fix the parts of the product they touched most.
             </p>
           </Prose>
@@ -275,7 +286,7 @@ export default function Spendifique() {
           </Callout>
           <Prose>
             <p>
-              We didn’t build it for this release. It was too large for the
+              <strong>We didn’t build it for this release.</strong> It was too large for the
               scope we had, and sharing financial information between businesses
               raises privacy risks we couldn’t design around in time.
             </p>
@@ -291,7 +302,7 @@ export default function Spendifique() {
           <Heading>Shipped, not yet measured.</Heading>
           <Prose>
             <p>
-              The redesign shipped to Spendifique’s users. We didn’t run a
+              <strong>The redesign shipped to Spendifique’s users.</strong> We didn’t run a
               formal usability study before launch, so I can’t claim measured
               results yet. Here is how I’d judge whether each decision worked:
             </p>
@@ -326,8 +337,8 @@ export default function Spendifique() {
 
         <NextProject
           meta="Next project"
-          name="HTC Creative Labs"
-          href="/#work"
+          name="Treasora"
+          href="/treasora"
         />
       </main>
       <Footer />
