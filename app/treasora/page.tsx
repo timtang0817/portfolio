@@ -267,15 +267,15 @@ export default function Treasora() {
             </Feature>
             <ModuleMerge
               rows={[
-                { phases: ["1 Setup"], module: "M0 Setup", mine: true },
-                { phases: ["3 Budget"], module: "M1 Plan the money", mine: true },
-                { phases: ["2 Apply", "4 Review"], module: "M2 Request and review", mine: true },
+                { phases: ["1 Setup"], module: "M0 Setup" },
+                { phases: ["3 Budget"], module: "M1 Plan the money" },
+                { phases: ["2 Apply", "4 Review"], module: "M2 Request and review" },
                 { phases: ["5 Award"], module: "M3 Award and fund" },
                 { phases: ["6 Pay"], module: "M4 Pay" },
                 { phases: ["7 Track", "8 Modify"], module: "M5 Manage the active grant" },
-                { phases: ["9 Close"], module: "M6 Close out and audit", mine: true },
+                { phases: ["9 Close"], module: "M6 Close out and audit" },
               ]}
-              caption="Phases that happen on the same screen merged into one module. I owned 4 of the 7."
+              caption="Phases that happen on the same screen merged into one module."
             />
             <Feature level={4} title="Impact">
               One product can serve a state, a county or a nonprofit{" "}
