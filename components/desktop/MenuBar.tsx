@@ -8,19 +8,30 @@ type Item =
   | { kind: "sep" }
   | { kind: "item"; label: string; shortcut?: string; href?: string; onSelect?: () => void; disabled?: boolean };
 
-type Menu = { id: string; label: React.ReactNode; aria: string; bold?: boolean; items: Item[] };
+type Menu = { id: string; label: React.ReactNode; aria: string; bold?: boolean; href?: string; items: Item[] };
 
 const email = contactItems.find((c) => c.label === "Email")?.href ?? "mailto:";
 const linkedin = contactItems.find((c) => c.label === "LinkedIn")?.href ?? "#";
 const resume = resumeLink;
 
-function AppleLogo() {
+// Wully (Tim's tabby) as a pixel head, in place of the Apple logo
+const WULLY = [
+  "X.......X",
+  "XX.....XX",
+  "XXXX.XXXX",
+  "XXXXXXXXX",
+  "XX.XXX.XX",
+  "XXXXXXXXX",
+  "XXXX.XXXX",
+  ".XXXXXXX.",
+  "..XXXXX..",
+];
+function TimLogo() {
   return (
-    <svg viewBox="0 0 17 20" width="14" height="16" aria-hidden="true">
-      <path
-        fill="currentColor"
-        d="M14.2 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.7 3c.7-.9 1.2-2 1-3.2-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1.1 3.1 1.1.1 2.3-.6 3-1.4z"
-      />
+    <svg viewBox="0 0 9 9" width="15" height="15" aria-hidden="true" shapeRendering="crispEdges">
+      {WULLY.flatMap((row, y) =>
+        [...row].map((c, x) => (c === "X" ? <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill="currentColor" /> : null)),
+      )}
     </svg>
   );
 }
@@ -65,14 +76,10 @@ export function MenuBar({ onFocusWindow }: { onFocusWindow?: (id: string) => voi
   const menus: Menu[] = [
     {
       id: "apple",
-      label: <AppleLogo />,
-      aria: "Apple menu",
-      items: [
-        { kind: "item", label: "About This Portfolio", onSelect: () => flash("Designed & built by Tim Tang · Next.js") },
-        { kind: "sep" },
-        { kind: "item", label: "Contact Tim…", href: email },
-        { kind: "item", label: "Download Résumé", href: resume },
-      ],
+      label: <TimLogo />,
+      aria: "Home",
+      href: "/",
+      items: [],
     },
     {
       id: "app",
@@ -80,7 +87,10 @@ export function MenuBar({ onFocusWindow }: { onFocusWindow?: (id: string) => voi
       aria: "Tim Tang menu",
       bold: true,
       items: [
-        { kind: "item", label: "About Tim", href: "/#about", disabled: true },
+        { kind: "item", label: "About This Portfolio", onSelect: () => flash("Designed & built by Tim Tang · Next.js") },
+        { kind: "sep" },
+        { kind: "item", label: "Contact Tim…", href: email },
+        { kind: "item", label: "Download Résumé", href: resume },
         { kind: "sep" },
         { kind: "item", label: "Replay Intro", onSelect: () => { sessionStorage.removeItem("tt-intro-seen"); if (onFocusWindow) location.reload(); else location.href = "/"; } },
       ],
@@ -161,6 +171,11 @@ export function MenuBar({ onFocusWindow }: { onFocusWindow?: (id: string) => voi
       <nav className={styles.left} aria-label="Menu bar">
         {menus.map((m) => (
           <div key={m.id} className={styles.menuWrap}>
+            {m.href ? (
+              <a href={m.href} className={`${styles.trigger} ${styles.apple}`} aria-label={m.aria}>
+                {m.label}
+              </a>
+            ) : (
             <button
               type="button"
               className={`${styles.trigger} ${m.bold ? styles.bold : ""} ${open === m.id ? styles.active : ""} ${m.id === "apple" ? styles.apple : ""}`}
@@ -172,6 +187,7 @@ export function MenuBar({ onFocusWindow }: { onFocusWindow?: (id: string) => voi
             >
               {m.label}
             </button>
+            )}
             {open === m.id && (
               <div className={styles.menu} role="menu" aria-label={m.aria}>
                 {m.items.map((it, i) =>
@@ -226,8 +242,11 @@ export function MenuBar({ onFocusWindow }: { onFocusWindow?: (id: string) => voi
           </svg>
         </a>
         <span className={styles.icon} aria-hidden="true">
-          <svg viewBox="0 0 18 14" width="16" height="13">
-            <path fill="currentColor" d="M9 13.2 6.6 10.6a3.4 3.4 0 0 1 4.8 0zM4.5 8.4a6.4 6.4 0 0 1 9 0l1.5-1.6a8.6 8.6 0 0 0-12 0zM.6 4.3l1.5 1.6a9.8 9.8 0 0 1 13.8 0l1.5-1.6a12 12 0 0 0-16.8 0z" />
+          <svg viewBox="0 0 18 14" width="16" height="13" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round">
+            <path d="M1.3 4.9a11 11 0 0 1 15.4 0" />
+            <path d="M4 7.7a7.1 7.1 0 0 1 10 0" />
+            <path d="M6.7 10.4a3.3 3.3 0 0 1 4.6 0" />
+            <circle cx="9" cy="12.6" r="0.6" fill="currentColor" />
           </svg>
         </span>
         <span className={styles.battery} aria-hidden="true">

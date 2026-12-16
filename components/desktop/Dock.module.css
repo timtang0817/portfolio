@@ -154,3 +154,34 @@ button.icon, a.icon { cursor: pointer; }
   .label { display: none; }
   .caption { max-width: 240px; }
 }
+
+/* Speech bubble to the left of the dock */
+.dock { position: relative; }
+.hint {
+  position: absolute;
+  right: calc(100% + 16px);
+  top: 50%;
+  transform: translateY(-50%) rotate(-3deg);
+  padding: 7px 12px;
+  border-radius: 14px;
+  background: #fffdf8;
+  color: #2b241d;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 8px 18px -8px rgba(40, 28, 16, 0.35);
+  pointer-events: none;
+}
+.hint::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: #fffdf8;
+  transform: translateY(-50%) rotate(45deg);
+  box-shadow: 1px -1px 0 0 rgba(0, 0, 0, 0.06);
+  border-radius: 2px;
+}
+@media (max-width: 900px) { .hint { display: none; } }
