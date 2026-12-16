@@ -97,7 +97,7 @@ export default function Treasora() {
               },
               {
                 title: "My part",
-                body: "I ran research with the team, merged the workflow into 7 modules and owned 4 of them, then designed the information architecture and 28 hi-fi screens for the side that applies for and manages grants.",
+                body: "I ran research with the team, merged the workflow into 7 modules, then designed the information architecture and 28 hi-fi screens for the side that applies for and manages grants.",
               },
             ]}
           />
@@ -263,7 +263,7 @@ export default function Treasora() {
               agency shares the same data types, roles, states and checks, and
               changes only its rules and dropdown options. I merged our 9
               workflow stages into <strong>7 modules</strong> plus a shared
-              platform layer, and owned 4 of them.
+              platform layer.
             </Feature>
             <ModuleMerge
               rows={[
