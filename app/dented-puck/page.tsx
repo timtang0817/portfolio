@@ -496,7 +496,7 @@ export default function DentedPuck() {
           </Prose>
         </Section>
 
-        <NextProject meta="Next project" name="Spendifique" href="/spendifique" />
+        <NextProject meta="Next project" name="Treasora" href="/treasora" />
       </main>
       <Footer />
     </>
