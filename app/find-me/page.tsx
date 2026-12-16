@@ -391,7 +391,7 @@ export default function FindMe() {
           <p className={fm.figcaption}>Self-initiated concept project · 2025</p>
         </Section>
 
-        <NextProject meta="Next project" name="Parallel" href="/parallel" />
+        <NextProject meta="Next project" name="Dented Puck" href="/dented-puck" />
       </main>
       <Footer />
     </>
