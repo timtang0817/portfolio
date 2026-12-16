@@ -168,7 +168,7 @@ export const caseStudies: CaseStudy[] = [
     headline: "Turning a digital business card into a 3-second first impression",
     summary: "An audit of the homepage experience, a redesigned web and mobile flow, and a design system to scale it.",
     meta: ["Product Designer", "Self-initiated", "WIP"],
-    href: "/find-me",
+    href: null, // WIP: card not clickable yet (page lives at /find-me)
     cover: "/find-me/cover-mockup.jpg",
     accent: "#1E63D6",
     accentInk: "#FFFFFF",
