@@ -110,7 +110,7 @@ export function Dock() {
         className={styles.dock}
         style={left === null ? undefined : { marginLeft: left, marginRight: "auto" }}
       >
-        <span className={styles.hint} aria-hidden="true">This is my toolkit!</span>
+        <span className={styles.hint} aria-hidden="true">This is my toolkit! <span className={styles.hintSub}>(hover to see more)</span></span>
         <ul className={styles.group} aria-label="Tools">
           {toolGroups.map((g) => (
             <ToolGroup key={g.name} group={g} />

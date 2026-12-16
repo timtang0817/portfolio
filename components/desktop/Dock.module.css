@@ -185,3 +185,4 @@ button.icon, a.icon { cursor: pointer; }
   border-radius: 2px;
 }
 @media (max-width: 900px) { .hint { display: none; } }
+.hintSub { font-weight: 400; color: #7a6f63; }
