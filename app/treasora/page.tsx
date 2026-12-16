@@ -97,7 +97,7 @@ export default function Treasora() {
               },
               {
                 title: "My part",
-                body: "I ran research with the team, merged the workflow into 7 modules and owned 4 of them, then designed the information architecture and 28 hi-fi screens for the side that applies for and manages grants.",
+                body: "I ran research with the team, merged the workflow into 7 modules, then designed the information architecture and 28 hi-fi screens for the side that applies for and manages grants.",
               },
             ]}
           />
@@ -263,19 +263,19 @@ export default function Treasora() {
               agency shares the same data types, roles, states and checks, and
               changes only its rules and dropdown options. I merged our 9
               workflow stages into <strong>7 modules</strong> plus a shared
-              platform layer, and owned 4 of them.
+              platform layer.
             </Feature>
             <ModuleMerge
               rows={[
-                { phases: ["1 Setup"], module: "M0 Setup", mine: true },
-                { phases: ["3 Budget"], module: "M1 Plan the money", mine: true },
-                { phases: ["2 Apply", "4 Review"], module: "M2 Request and review", mine: true },
+                { phases: ["1 Setup"], module: "M0 Setup" },
+                { phases: ["3 Budget"], module: "M1 Plan the money" },
+                { phases: ["2 Apply", "4 Review"], module: "M2 Request and review" },
                 { phases: ["5 Award"], module: "M3 Award and fund" },
                 { phases: ["6 Pay"], module: "M4 Pay" },
                 { phases: ["7 Track", "8 Modify"], module: "M5 Manage the active grant" },
-                { phases: ["9 Close"], module: "M6 Close out and audit", mine: true },
+                { phases: ["9 Close"], module: "M6 Close out and audit" },
               ]}
-              caption="Phases that happen on the same screen merged into one module. I owned 4 of the 7."
+              caption="Phases that happen on the same screen merged into one module."
             />
             <Feature level={4} title="Impact">
               One product can serve a state, a county or a nonprofit{" "}

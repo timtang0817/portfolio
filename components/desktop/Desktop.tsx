@@ -192,7 +192,7 @@ function CaseWindow({
               Read case study <span aria-hidden="true">→</span>
             </a>
           ) : (
-            <span className={styles.soon}>Case study coming soon</span>
+            <span className={styles.soon}>Work in progress</span>
           )}
         </div>
       </div>

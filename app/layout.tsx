@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Archivo, JetBrains_Mono, Anton } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const sans = Inter({
@@ -57,7 +58,10 @@ export default function RootLayout({
           <style>{`[data-animate]{opacity:1!important;transform:none!important;}`}</style>
         </noscript>
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }
