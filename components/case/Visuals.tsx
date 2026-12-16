@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Reveal } from "../Reveal";
 import s from "./visuals.module.css";
+import { CarouselClient } from "./CarouselClient";
 
 /* ---------- Icons (simple 24px strokes) ---------- */
 const paths: Record<string, ReactNode> = {
@@ -372,4 +373,15 @@ export function PullQuote({ children }: { children: ReactNode }) {
       {children}
     </Reveal>
   );
+}
+
+/* ---------- Image carousel with prev / next ---------- */
+export function Carousel({
+  title,
+  slides,
+}: {
+  title?: string;
+  slides: { src: string; alt: string; label: string; caption: ReactNode }[];
+}) {
+  return <CarouselClient title={title} slides={slides} />;
 }

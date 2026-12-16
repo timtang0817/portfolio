@@ -27,6 +27,7 @@ import {
   Spotlights,
   Timeline,
   PullQuote,
+  Carousel,
 } from "@/components/case/Visuals";
 import caseStyles from "@/components/case/case.module.css";
 import { CaseNav } from "@/components/case/CaseNav";
@@ -194,10 +195,16 @@ export default function Treasora() {
             ]}
             note="Desktop research supplemented every stage"
           />
-          <MediaFrame
-            src="/treasora/workflow.jpg"
-            label="A FigJam board with one interview's workflow: a row of step headers, each with a long pink note listing what happens, who, tools, next step, pain points, key features and open questions"
-            caption="One interview, rebuilt step by step. Every step answers the same questions: what happens, who, which tools, what's next, pain points, workarounds and open questions."
+          <Carousel
+            title="The full synthesis board in FigJam"
+            slides={[
+              { src: "/treasora/workflow.jpg", label: "Individual workflows", alt: "One interview's workflow on a FigJam board: step headers, each with a long pink note", caption: "One interview, rebuilt step by step: what happens, who, which tools, what's next, pain points, workarounds and open questions." },
+              { src: "/treasora/fj-1-phases.jpg", label: "9 phases", alt: "FigJam board with every participant's pink notes grouped under the 9 shared phases", caption: "Step 1. Every participant's steps placed under the 9 shared phases, with extra context pulled from the interpretation sessions." },
+              { src: "/treasora/fj-2-break-down.jpg", label: "Break it down", alt: "FigJam board where each pink note is split into single, color-coded sticky notes", caption: "Step 2. Each note broken into one point per sticky, color-coded by type: who, tools, pain points, workarounds and more." },
+              { src: "/treasora/fj-3-sort.jpg", label: "Sort", alt: "FigJam board with color-coded sticky notes sorted into clusters for each phase", caption: "Step 3. Two rounds of sorting inside each phase, from clusters to themes, with each insight tied to a feature idea." },
+              { src: "/treasora/fj-4-mini-ia.jpg", label: "Mini IAs", alt: "FigJam board with a small information architecture drafted for each phase", caption: "Step 4. A small IA for each phase, built from its features." },
+              { src: "/treasora/fj-5-one-ia.jpg", label: "One IA", alt: "FigJam board consolidating the phase IAs into one module-by-module information architecture", caption: "Step 5. The mini IAs consolidated into one IA, module by module, as a team." },
+            ]}
           />
           <Prose>
             <p>
