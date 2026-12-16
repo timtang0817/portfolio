@@ -230,8 +230,8 @@ export const playground: PlaygroundItem[] = [
     ink: "#a8394f",
     ratio: "16 / 9",
     x: 36,
-    y: 8,
-    w: 21,
+    y: 6,
+    w: 30,
   },
   {
     id: "lauguguei",
@@ -242,9 +242,9 @@ export const playground: PlaygroundItem[] = [
     tint: "#DDEFE3",
     ink: "#1f4a2f",
     ratio: "16 / 9",
-    x: 60,
-    y: 30,
-    w: 19,
+    x: 69,
+    y: 53,
+    w: 28,
   },
   {
     id: "mirror-mirror",
@@ -256,8 +256,8 @@ export const playground: PlaygroundItem[] = [
     ink: "#2a3160",
     ratio: "16 / 9",
     x: 5,
-    y: 62,
-    w: 26,
+    y: 59,
+    w: 30,
   },
   // TODO(Tim): replace this one with a real side project.
   {
@@ -270,9 +270,9 @@ export const playground: PlaygroundItem[] = [
     tint: "#EEE9DF",
     ink: "#1c1a17",
     ratio: "4 / 3",
-    x: 42,
-    y: 64,
-    w: 18,
+    x: 38,
+    y: 46,
+    w: 24,
   },
   {
     id: "blossom",
@@ -285,8 +285,8 @@ export const playground: PlaygroundItem[] = [
     ink: "#5a2e22",
     ratio: "3 / 4",
     x: 82,
-    y: 9,
-    w: 14,
+    y: 6,
+    w: 16,
   },
 ];
 
