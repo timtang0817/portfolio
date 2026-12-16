@@ -97,6 +97,9 @@ export type CaseStudy = {
 // Tim's images hosted on his Framer site
 const framer = (file: string) => `https://framerusercontent.com/images/${file}?scale-down-to=1024`;
 
+// Tim 12/16: hide the 2 stats on home cards until the numbers are stronger. Set true to show them again.
+export const showHomeStats = false;
+
 // First item is the featured (large) window.
 export const caseStudies: CaseStudy[] = [
   {
@@ -168,7 +171,7 @@ export const caseStudies: CaseStudy[] = [
     summary: "An audit of the homepage experience, a redesigned web and mobile flow, and a design system to scale it.",
     meta: ["Product Designer", "Self-initiated", "WIP"],
     href: "/find-me",
-    cover: "/find-me/cover-wip.jpg",
+    cover: "/find-me/cover-mockup.jpg",
     accent: "#1E63D6",
     accentInk: "#FFFFFF",
   },
