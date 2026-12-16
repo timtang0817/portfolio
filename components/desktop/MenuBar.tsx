@@ -8,7 +8,7 @@ type Item =
   | { kind: "sep" }
   | { kind: "item"; label: string; shortcut?: string; href?: string; onSelect?: () => void; disabled?: boolean };
 
-type Menu = { id: string; label: React.ReactNode; aria: string; bold?: boolean; items: Item[] };
+type Menu = { id: string; label: React.ReactNode; aria: string; bold?: boolean; href?: string; items: Item[] };
 
 const email = contactItems.find((c) => c.label === "Email")?.href ?? "mailto:";
 const linkedin = contactItems.find((c) => c.label === "LinkedIn")?.href ?? "#";
@@ -77,13 +77,9 @@ export function MenuBar({ onFocusWindow }: { onFocusWindow?: (id: string) => voi
     {
       id: "apple",
       label: <TimLogo />,
-      aria: "Tim menu",
-      items: [
-        { kind: "item", label: "About This Portfolio", onSelect: () => flash("Designed & built by Tim Tang · Next.js") },
-        { kind: "sep" },
-        { kind: "item", label: "Contact Tim…", href: email },
-        { kind: "item", label: "Download Résumé", href: resume },
-      ],
+      aria: "Home",
+      href: "/",
+      items: [],
     },
     {
       id: "app",
@@ -91,7 +87,10 @@ export function MenuBar({ onFocusWindow }: { onFocusWindow?: (id: string) => voi
       aria: "Tim Tang menu",
       bold: true,
       items: [
-        { kind: "item", label: "About Tim", href: "/#about", disabled: true },
+        { kind: "item", label: "About This Portfolio", onSelect: () => flash("Designed & built by Tim Tang · Next.js") },
+        { kind: "sep" },
+        { kind: "item", label: "Contact Tim…", href: email },
+        { kind: "item", label: "Download Résumé", href: resume },
         { kind: "sep" },
         { kind: "item", label: "Replay Intro", onSelect: () => { sessionStorage.removeItem("tt-intro-seen"); if (onFocusWindow) location.reload(); else location.href = "/"; } },
       ],
@@ -172,6 +171,11 @@ export function MenuBar({ onFocusWindow }: { onFocusWindow?: (id: string) => voi
       <nav className={styles.left} aria-label="Menu bar">
         {menus.map((m) => (
           <div key={m.id} className={styles.menuWrap}>
+            {m.href ? (
+              <a href={m.href} className={`${styles.trigger} ${styles.apple}`} aria-label={m.aria}>
+                {m.label}
+              </a>
+            ) : (
             <button
               type="button"
               className={`${styles.trigger} ${m.bold ? styles.bold : ""} ${open === m.id ? styles.active : ""} ${m.id === "apple" ? styles.apple : ""}`}
@@ -183,6 +187,7 @@ export function MenuBar({ onFocusWindow }: { onFocusWindow?: (id: string) => voi
             >
               {m.label}
             </button>
+            )}
             {open === m.id && (
               <div className={styles.menu} role="menu" aria-label={m.aria}>
                 {m.items.map((it, i) =>
