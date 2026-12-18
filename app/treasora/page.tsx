@@ -417,8 +417,7 @@ export default function Treasora() {
           <PullQuote>I came in knowing nothing about government finance.</PullQuote>
           <Prose>
             <p>
-              [Draft for Tim to confirm] I came in knowing nothing about
-              government finance. What got me up to speed was{" "}
+              What got me up to speed was{" "}
               <strong>walking through every interviewee’s workflow again</strong>{" "}
               and keeping a glossary, and{" "}
               <strong>tracing every insight and feature back to who said

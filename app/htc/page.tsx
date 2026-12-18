@@ -176,9 +176,11 @@ export default function HTC() {
 
         <Section id="reflection" num="04" name="Reflection">
           <Lead>
-            [Reflection placeholder: 2–3 sentences on what two years of XR
-            research taught you, for example how you got hardware and software
-            teams to act on the same findings.]
+            Two years of XR research taught me that a finding only matters if
+            the team that owns the fix can act on it. The same issue meant
+            different things to hardware, software and UX teams, so I learned
+            to frame each finding around the decision it changes for the people
+            reading it.
           </Lead>
           <Feature title="Balancing speed and quality">
             <p>

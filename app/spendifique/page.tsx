@@ -329,16 +329,18 @@ export default function Spendifique() {
 
         <Section id="reflection" num="08" name="Reflection">
           <Lead>
-            [Reflection placeholder: 2–3 sentences on what you actually learned,
-            for example how you convinced the client to hold off on the
-            community feature.]
+            The hardest part wasn’t the screens, it was saying no. Customization
+            and a founder community were both good ideas, and holding them back
+            only worked because I could point to what founders told us: fewer
+            steps before they see value. Next time I’d set up measurement
+            before launch, so “shipped” comes with a number.
           </Lead>
         </Section>
 
         <NextProject
           meta="Next project"
-          name="FindMe"
-          href="/find-me"
+          name="Dented Puck"
+          href="/dented-puck"
         />
       </main>
       <Footer />

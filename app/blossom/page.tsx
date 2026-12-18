@@ -207,9 +207,11 @@ export default function Blossom() {
 
         <Section id="reflection" num="05" name="Reflection">
           <Lead>
-            [Reflection placeholder: 2–3 sentences on what Blossom taught you,
-            for example how a physical prototype changed the way your team
-            talked about an abstract idea like stress.]
+            Blossom taught me that a physical object can carry an idea words
+            can’t. Stress was hard to discuss in the abstract, but once the team
+            could watch a flower wilt and bloom, the conversation turned into
+            concrete questions about timing, thresholds and what a break should
+            feel like.
           </Lead>
           <Feature title="Making abstract ideas concrete">
             <p>
