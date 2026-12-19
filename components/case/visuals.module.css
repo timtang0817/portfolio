@@ -550,3 +550,42 @@
   .carBtn { width: 2.2rem; height: 2.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .carImg { animation: none; } }
+
+/* ---------- Quieter treatment (12/19): keep icons, drop boxes, pills and meters ---------- */
+.iconCards, .painGrid, .tierCols { column-gap: 2rem; row-gap: 1.8rem; }
+.iconCard, .pain, .tier {
+  padding: 1.1rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.tier[data-strength="3"] { border-color: var(--accent-ink); }
+.iconBadge {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  justify-items: start;
+  color: var(--accent-ink);
+}
+.painCount { margin: 0; font-size: 0.875rem; font-weight: 500; color: var(--accent-ink); }
+.painTo { border-top: 0; padding-top: 0.2rem; }
+
+.mfTag { padding: 0; border-radius: 0; background: none; font-weight: 600; }
+.mfCurrent .mfTag { background: none; color: var(--accent); }
+
+.mergeRows { gap: 0; }
+.mergeRow {
+  padding: 0.7rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  border-radius: 0;
+  background: none;
+}
+.mergeChip { padding: 0; border: 0; border-radius: 0; background: none; font-size: 0.95rem; }
+.mergeChip + .mergeChip::before { content: "+ "; color: var(--muted); }
+
+.navBadge { padding: 0; border-radius: 0; background: none; font-weight: 600; }
+.badgeNo { background: none; color: var(--ink-2); }
+.badgeYes { background: none; color: var(--accent-ink); }

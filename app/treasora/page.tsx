@@ -85,7 +85,7 @@ export default function Treasora() {
         />
 
         <Section id="tldr" num="00" name="TL;DR">
-          <Cards
+          <Cards flat
             items={[
               {
                 title: "Problem",

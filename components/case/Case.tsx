@@ -452,16 +452,19 @@ export function FigmaEmbed({
   );
 }
 
+// `flat` drops the card boxes and numbers: columns under a hairline instead.
 export function Cards({
   items,
+  flat,
 }: {
   items: { title: string; body: ReactNode }[];
+  flat?: boolean;
 }) {
   return (
-    <Reveal className={styles.cards}>
+    <Reveal className={`${styles.cards} ${flat ? styles.cardsFlat : ""}`}>
       {items.map((it, i) => (
         <div key={it.title} className={styles.card}>
-          <span className={styles.cardNum}>{String(i + 1).padStart(2, "0")}</span>
+          {!flat && <span className={styles.cardNum}>{String(i + 1).padStart(2, "0")}</span>}
           <h3 className={styles.cardTitle}>{it.title}</h3>
           <p className={styles.cardBody}>{it.body}</p>
         </div>
