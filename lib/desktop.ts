@@ -175,6 +175,12 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
+// Sticky note on the desktop: who Tim is, readable at a glance (Tim 12/19).
+export const sticky = {
+  hello: "Hi, I'm Tim, a product designer.",
+  line: "I turn messy research into accessible, human-centered products.",
+};
+
 // Boot screen shown once per visit before the desktop appears.
 export const intro = {
   hello: "Hi! I'm Tim Tang.",
