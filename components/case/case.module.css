@@ -24,10 +24,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
   margin-bottom: 2.6rem;
   transition: gap 0.3s var(--ease-out-quint), color 0.3s var(--ease-out-quint);
@@ -42,20 +42,20 @@
   margin-bottom: 1.6rem;
 }
 .kicker .tag {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--accent-ink);
   border: 1px solid oklch(0.82 0.115 66 / 0.35);
   border-radius: 999px;
   padding: 0.3rem 0.7rem;
 }
 .kicker .cat {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 
@@ -88,10 +88,10 @@
   border-top: 1px solid var(--line-soft);
 }
 .meta dt {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
   margin-bottom: 0.4rem;
 }
@@ -122,8 +122,8 @@
 .sectionLabel .name {
   font-size: 1.05rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--ink);
 }
 .sectionLabel::after {
@@ -182,17 +182,6 @@
   display: grid;
   place-items: center;
 }
-.mediaFrame::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--line-soft) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.25;
-  mask-image: radial-gradient(120% 120% at 50% 50%, #000, transparent 75%);
-}
 .mediaInner {
   position: relative;
   display: flex;
@@ -203,10 +192,10 @@
   padding: 2rem;
 }
 .mediaTag {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--accent-ink);
   border: 1px solid oklch(0.82 0.115 66 / 0.3);
   border-radius: 999px;
@@ -311,10 +300,10 @@
   background: linear-gradient(160deg, oklch(0.985 0.001 90), oklch(0.945 0.006 55));
 }
 .calloutLabel {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--accent-ink);
   margin-bottom: 1rem;
   display: block;
@@ -327,6 +316,23 @@
   color: var(--ink);
   font-style: italic;
   margin: 0;
+}
+
+/* Quiet inline quote (Callout plain) */
+.quote {
+  margin: clamp(1.6rem, 4vh, 2.4rem) 0;
+  padding-left: 1.2rem;
+  border-left: 2px solid var(--line);
+}
+.quoteText {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.quoteBy {
+  font-size: 0.8125rem;
+  color: var(--muted);
 }
 
 /* ---------- Definition list / needs-offers ---------- */
@@ -353,10 +359,10 @@
   color: var(--ink-2);
 }
 .rowHint {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
   display: block;
   margin-bottom: 0.6rem;
@@ -416,10 +422,10 @@
   color: var(--ink);
 }
 .compareCol .colLabel {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
   display: block;
   margin-bottom: 0.4rem;
@@ -456,7 +462,7 @@
   transition: padding-inline 0.4s var(--ease-out-quint);
 }
 .nextLink:hover { padding-inline: 0.8rem; }
-.nextMeta { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.7rem; display: block; }
+.nextMeta { font-family: var(--font-body); font-size: 0.8125rem; letter-spacing: 0; text-transform: none; color: var(--muted); margin-bottom: 0.7rem; display: block; }
 .nextName {
   font-family: var(--font-display);
   font-size: clamp(2rem, 6vw, 3.5rem);
@@ -518,10 +524,10 @@
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
   margin: 0 0 0.2rem;
 }
@@ -560,10 +566,10 @@
 }
 .flowMine {
   margin-left: auto;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--accent-ink);
 }
 .flowSteps {
@@ -620,10 +626,10 @@
   border-top: 1px dashed var(--line);
 }
 .flowBranchLabel {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
   min-width: 6.5rem;
 }
@@ -761,10 +767,10 @@
 }
 .decisionNum {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--accent-ink);
   margin-bottom: 0.8rem;
 }
@@ -997,10 +1003,10 @@
 .iaGroup { margin-top: 0.3rem; }
 .iaGroupLabel {
   display: block;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--accent-ink);
   margin-bottom: 0.15rem;
 }

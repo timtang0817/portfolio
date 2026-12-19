@@ -401,10 +401,8 @@
 }
 .badge {
   margin-left: auto;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 11.5px;
+  font-weight: 600;
   padding: 3px 8px;
   border-radius: 999px;
   background: #FFD101;
@@ -435,10 +433,8 @@
 .text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 9px; padding: clamp(18px, 2.2vw, 30px); }
 .kicker {
   margin: 0;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  font-size: 12.5px;
+  font-weight: 500;
   color: #6a6a6e;
 }
 .title { margin: 0; font-size: clamp(20px, 1.9vw, 28px); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
@@ -522,7 +518,7 @@
   display: block;
 }
 .aboutText { display: flex; flex-direction: column; gap: 0.6em; font-size: 1.15cqw; line-height: 1.5; color: #3a3a3c; }
-.aboutRole { margin: 0; font-size: 0.78em; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: #8a857d; }
+.aboutRole { margin: 0; font-size: 0.85em; font-weight: 600; color: #8a857d; }
 .aboutName { margin: 0 0 0.2em; font-size: 2em; line-height: 1.1; letter-spacing: -0.02em; color: #1d1d1f; }
 .aboutIntro { margin: 0; }
 .aboutFacts {
@@ -566,7 +562,7 @@
 }
 .snap { position: relative; aspect-ratio: 1 / 1; overflow: hidden; display: grid; place-items: center; }
 .polaroidEmpty .snap { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
-.snapHint { font-size: clamp(10px, 1cqw, 12px); letter-spacing: 0.1em; text-transform: uppercase; color: rgba(0, 0, 0, 0.3); }
+.snapHint { font-size: clamp(11px, 1.1cqw, 13px); color: rgba(0, 0, 0, 0.3); }
 .snapCaption {
   padding: 0.6em 0 0.9em;
   text-align: center;
