@@ -37,22 +37,25 @@ function TimLogo() {
 }
 
 function Clock() {
-  const [now, setNow] = useState("");
+  const [now, setNow] = useState({ date: "", time: "" });
   useEffect(() => {
-    const fmt = () =>
-      new Date().toLocaleString("en-US", {
-        weekday: "short",
-        month: "short",
-        day: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-        timeZone: "America/New_York",
-      });
+    const fmt = () => {
+      const d = new Date();
+      const opts = { timeZone: "America/New_York" } as const;
+      return {
+        date: d.toLocaleDateString("en-US", { ...opts, weekday: "short", month: "short", day: "numeric" }),
+        time: d.toLocaleTimeString("en-US", { ...opts, hour: "numeric", minute: "2-digit" }),
+      };
+    };
     setNow(fmt());
     const t = setInterval(() => setNow(fmt()), 30_000);
     return () => clearInterval(t);
   }, []);
-  return <span suppressHydrationWarning>{now}</span>;
+  return (
+    <span className={styles.clock} suppressHydrationWarning>
+      <span className={styles.clockDate}>{now.date}</span> {now.time}
+    </span>
+  );
 }
 
 // On the desktop home page, onFocusWindow raises a case-study window. On other
@@ -170,7 +173,7 @@ export function MenuBar({ onFocusWindow }: { onFocusWindow?: (id: string) => voi
     <div className={styles.bar} ref={barRef}>
       <nav className={styles.left} aria-label="Menu bar">
         {menus.map((m) => (
-          <div key={m.id} className={styles.menuWrap}>
+          <div key={m.id} className={`${styles.menuWrap} ${["file", "window", "help"].includes(m.id) ? styles.desktopOnly : ""}`}>
             {m.href ? (
               <a href={m.href} className={`${styles.trigger} ${styles.apple}`} aria-label={m.aria}>
                 {m.label}

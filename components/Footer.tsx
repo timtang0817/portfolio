@@ -1,74 +1,53 @@
-"use client";
-
 import { profile } from "@/lib/content";
-import { Marquee } from "./Marquee";
-import { GeoBar } from "./GeoBar";
+import { resumeLink } from "@/lib/desktop";
 import styles from "./Footer.module.css";
 
-const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Work", href: "/#work" },
-  { label: "About", href: "/#about" },
-  { label: "Resume", href: profile.resume },
-];
-
+// Quiet sign-off at the end of every case study, in the same type and
+// hairline language as the case pages (no marquee, no all-caps link wall).
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
     <footer className={styles.footer} id="contact">
-      <div className={`shell ${styles.top}`}>
-        <div className={styles.col}>
-          <span className={styles.colLabel}>(Follow)</span>
-          <ul className={styles.list}>
-            {profile.socials.map((s) => (
-              <li key={s.label}>
-                <a
-                  href={s.href}
-                  className={styles.bigLink}
-                  target={s.href.startsWith("http") ? "_blank" : undefined}
-                  rel={s.href.startsWith("http") ? "noreferrer" : undefined}
-                >
-                  {s.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+      <div className={styles.inner}>
+        <div className={styles.signoff}>
+          <p className={styles.title}>Thanks for reading.</p>
+          <p className={styles.lede}>
+            I’m looking for product design roles. If this project sounds like
+            something your team needs, I’d love to hear from you.
+          </p>
         </div>
 
-        <a href="#top" className={styles.toTop}>
-          Back to top
-        </a>
+        <ul className={styles.links}>
+          <li>
+            <span className={styles.label}>Email</span>
+            <a href={`mailto:${profile.email}`} className={styles.link}>
+              {profile.email}
+            </a>
+          </li>
+          <li>
+            <span className={styles.label}>LinkedIn</span>
+            <a href={profile.linkedin} className={styles.link} target="_blank" rel="noreferrer">
+              in/tzutingtang <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+          <li>
+            <span className={styles.label}>Résumé</span>
+            <a href={resumeLink} className={styles.link} target="_blank" rel="noreferrer">
+              View PDF <span aria-hidden="true">↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        </ul>
 
-        <div className={`${styles.col} ${styles.right}`}>
-          <span className={styles.colLabel}>(Navigation)</span>
-          <ul className={styles.list}>
-            {navLinks.map((l) => {
-              const external = l.href.startsWith("http");
-              return (
-                <li key={l.label}>
-                  <a
-                    href={l.href}
-                    className={styles.bigLink}
-                    target={external ? "_blank" : undefined}
-                    rel={external ? "noreferrer" : undefined}
-                  >
-                    {l.label}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+        <div className={styles.bottom}>
+          <span>© {year} {profile.name}</span>
+          <nav aria-label="Footer" className={styles.bottomNav}>
+            <a href="/" className={styles.small}>Back to desktop</a>
+            <a href="#top" className={styles.small}>Back to top ↑</a>
+          </nav>
         </div>
-      </div>
-
-      <Marquee text="Let’s talk" href={`mailto:${profile.email}`} />
-
-      <div className={`shell ${styles.bottom}`}>
-        <GeoBar />
-        <span className={styles.copy}>
-          © {year} {profile.name} · All rights reserved
-        </span>
       </div>
     </footer>
   );

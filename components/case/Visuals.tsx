@@ -156,21 +156,13 @@ export function PainCards({
     <Reveal className={s.painGrid}>
       {items.map((it, i) => (
         <article key={it.title} className={s.pain}>
-          <div className={s.painTop}>
-            <span className={s.iconBadge}>
-              <Icon name={it.icon} />
-            </span>
-            <span className={s.painNum}>{String(i + 1).padStart(2, "0")}</span>
-          </div>
+          <span className={s.iconBadge}>
+            <Icon name={it.icon} />
+          </span>
           <h4 className={s.painTitle}>{it.title}</h4>
-          <div className={s.dots} role="img" aria-label={`${it.count} of ${total} participants`}>
-            {Array.from({ length: total }, (_, k) => (
-              <i key={k} className={k < it.count ? s.on : ""} />
-            ))}
-            <span className={s.dotLabel}>
-              {it.count} of {total}
-            </span>
-          </div>
+          <p className={s.painCount}>
+            {it.count} of {total} people
+          </p>
           <p className={s.painBody}>{it.body}</p>
           <p className={s.painTo}>
             <span aria-hidden>→</span> {it.to}

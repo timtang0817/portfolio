@@ -31,6 +31,7 @@
   cursor: default;
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
 }
 .apple { padding: 0 12px; }
 .bold { font-weight: 700; }
@@ -78,6 +79,7 @@
 .sep { height: 1px; margin: 5px 10px; background: rgba(0, 0, 0, 0.1); }
 
 .right { display: flex; align-items: center; gap: 14px; padding-right: 8px; color: #1d1d1f; }
+.clock { white-space: nowrap; }
 .status { display: inline-flex; align-items: center; gap: 7px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: #2DB84D; box-shadow: 0 0 0 3px rgba(45, 184, 77, 0.18); }
 .icon { display: inline-flex; color: inherit; }
@@ -116,7 +118,8 @@ a.icon:hover { opacity: 0.7; }
 }
 
 @media (max-width: 760px) {
-  .status, .right > .icon, .battery { display: none; }
+  /* Phone: cat + Tim Tang menu on the left, time only on the right. */
+  .status, .right > .icon, .battery, .desktopOnly, .clockDate { display: none; }
   .trigger { padding: 0 7px; }
   .menu { position: fixed; left: 8px; right: 8px; top: 32px; min-width: 0; }
 }

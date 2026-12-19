@@ -8,10 +8,10 @@
 }
 .blockTitle {
   margin: 0 0 1rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 .on {}
@@ -70,10 +70,10 @@
   border-radius: 999px;
   background: oklch(0.93 0.04 55);
   color: var(--accent-ink);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .mfName { font-weight: 600; font-size: 1.05rem; line-height: 1.3; color: var(--ink); }
 .mfNote { font-size: 0.9rem; line-height: 1.45; color: var(--ink-2); }
@@ -242,10 +242,10 @@
 }
 .mergeHead {
   padding-bottom: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--muted);
 }
 .mergeRows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
@@ -267,10 +267,10 @@
   border-radius: 999px;
   background: var(--accent-ink);
   color: var(--bg-2);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
 @media (max-width: 640px) {
   .mergeHead { display: none; }
@@ -300,10 +300,10 @@
   align-self: flex-start;
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .badgeNo { background: var(--line-soft); color: var(--ink-2); }
 .badgeYes { background: var(--accent-ink); color: var(--bg-2); }
@@ -424,7 +424,7 @@
 }
 .spotImg img { display: block; width: 100%; height: auto; }
 .spotText { display: flex; flex-direction: column; gap: 0.6rem; }
-.spotKicker { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-ink); }
+.spotKicker { font-family: var(--font-body); font-size: 0.8125rem; letter-spacing: 0; text-transform: none; color: var(--accent-ink); }
 .spotTitle { margin: 0; font-family: var(--font-display); font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
 .spotBody { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--ink-2); }
 @media (max-width: 820px) {
@@ -461,7 +461,7 @@
   box-shadow: 0 0 0 4px var(--bg);
 }
 .tlNext .tlDot { background: var(--bg); border: 1.5px solid var(--accent-ink); }
-.tlWhen { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent-ink); }
+.tlWhen { font-family: var(--font-body); font-size: 0.8125rem; letter-spacing: 0; text-transform: none; color: var(--accent-ink); }
 .tlTitle { margin: 0.5rem 0 0.8rem; font-size: 1.12rem; font-weight: 600; color: var(--ink); line-height: 1.3; }
 .tlItem ul { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; }
 .tlItem li { font-size: 0.95rem; line-height: 1.5; color: var(--ink-2); }
@@ -482,7 +482,7 @@
 /* ---------- Carousel ---------- */
 .carousel { margin: 2.2rem 0 2.5rem; }
 .carHead { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 0.9rem; }
-.carTitle { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.carTitle { font-family: var(--font-body); font-size: 0.8125rem; letter-spacing: 0; text-transform: none; color: var(--muted); }
 .carTabs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .carTabs button {
   display: inline-flex;
@@ -550,3 +550,42 @@
   .carBtn { width: 2.2rem; height: 2.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { .carImg { animation: none; } }
+
+/* ---------- Quieter treatment (12/19): keep icons, drop boxes, pills and meters ---------- */
+.iconCards, .painGrid, .tierCols { column-gap: 2rem; row-gap: 1.8rem; }
+.iconCard, .pain, .tier {
+  padding: 1.1rem 0 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.tier[data-strength="3"] { border-color: var(--accent-ink); }
+.iconBadge {
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  justify-items: start;
+  color: var(--accent-ink);
+}
+.painCount { margin: 0; font-size: 0.875rem; font-weight: 500; color: var(--accent-ink); }
+.painTo { border-top: 0; padding-top: 0.2rem; }
+
+.mfTag { padding: 0; border-radius: 0; background: none; font-weight: 600; }
+.mfCurrent .mfTag { background: none; color: var(--accent); }
+
+.mergeRows { gap: 0; }
+.mergeRow {
+  padding: 0.7rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-soft);
+  border-radius: 0;
+  background: none;
+}
+.mergeChip { padding: 0; border: 0; border-radius: 0; background: none; font-size: 0.95rem; }
+.mergeChip + .mergeChip::before { content: "+ "; color: var(--muted); }
+
+.navBadge { padding: 0; border-radius: 0; background: none; font-weight: 600; }
+.badgeNo { background: none; color: var(--ink-2); }
+.badgeYes { background: none; color: var(--accent-ink); }

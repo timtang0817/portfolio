@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { animate, motion, useDragControls, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import { resumeLink, about, aboutCard, albums, albumShelf, caseStudies, showHomeStats, playground, snapshots, type CaseStudy, type PlaygroundItem, type Snapshot } from "@/lib/desktop";
+import { resumeLink, sticky, about, aboutCard, albums, albumShelf, caseStudies, showHomeStats, playground, snapshots, type CaseStudy, type PlaygroundItem, type Snapshot } from "@/lib/desktop";
 import { Dock } from "./Dock";
 import { Intro } from "./Intro";
 import { MenuBar } from "./MenuBar";
@@ -670,6 +670,10 @@ export function Desktop() {
             </span>
           </a>
         </nav>
+        <aside className={styles.sticky} aria-label="About Tim">
+          <p className={styles.stickyHello}>{sticky.hello}</p>
+          <p className={styles.stickyLine}>{sticky.line}</p>
+        </aside>
         <div className={styles.stageWrap} data-view={view}>
           <div className={styles.stage} inert={view !== "cases"} aria-hidden={view !== "cases"}>
             {caseStudies.map((cs, i) => (

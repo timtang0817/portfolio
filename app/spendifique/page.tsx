@@ -127,7 +127,7 @@ export default function Spendifique() {
             “There’s a lot of data, but I don’t know what I’m supposed to do
             with it.”
           </Callout>
-          <Callout label="Founder interview">
+          <Callout label="Founder interview" plain>
             “There were so many options on the screen. I wasn’t sure where to
             start.”
           </Callout>
@@ -157,7 +157,7 @@ export default function Spendifique() {
               a long list to find the few things they used daily.
             </p>
           </Feature>
-          <Callout label="Founder interview">
+          <Callout label="Founder interview" plain>
             “I only use a few of these sections regularly. The rest just make it
             feel overwhelming.”
           </Callout>
@@ -185,7 +185,7 @@ export default function Spendifique() {
               step people put off.
             </p>
           </Feature>
-          <Callout label="Founder interview">
+          <Callout label="Founder interview" plain>
             “Sometimes I postpone logging expenses because it feels like too
             many steps.”
           </Callout>
@@ -206,7 +206,7 @@ export default function Spendifique() {
               or bad.
             </p>
           </Feature>
-          <Callout label="Founder interview">
+          <Callout label="Founder interview" plain>
             “I can see the numbers, but I’m not always sure what they mean for
             my business.”
           </Callout>
@@ -225,7 +225,7 @@ export default function Spendifique() {
             caption="Before (left) and after (right)."
             bleed
           />
-          <Callout label="Founder interview">
+          <Callout label="Founder interview" plain>
             “I don’t read the whole report… I just need a quick snapshot.”
           </Callout>
           <MediaFrame
@@ -280,7 +280,7 @@ export default function Spendifique() {
               create profiles, share opinions, and learn from peers.
             </p>
           </Prose>
-          <Callout label="Founder interview">
+          <Callout label="Founder interview" plain>
             “Sometimes I just wish I knew how other founders handle this. It
             feels like I’m figuring out everything alone.”
           </Callout>
@@ -329,16 +329,18 @@ export default function Spendifique() {
 
         <Section id="reflection" num="08" name="Reflection">
           <Lead>
-            [Reflection placeholder: 2–3 sentences on what you actually learned,
-            for example how you convinced the client to hold off on the
-            community feature.]
+            The hardest part wasn’t the screens, it was saying no. Customization
+            and a founder community were both good ideas, and holding them back
+            only worked because I could point to what founders told us: fewer
+            steps before they see value. Next time I’d set up measurement
+            before launch, so “shipped” comes with a number.
           </Lead>
         </Section>
 
         <NextProject
           meta="Next project"
-          name="FindMe"
-          href="/find-me"
+          name="Dented Puck"
+          href="/dented-puck"
         />
       </main>
       <Footer />
