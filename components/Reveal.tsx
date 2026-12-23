@@ -12,7 +12,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 export function Reveal({
   children,
   delay = 0,
-  y = 24,
+  y = 12,
   className,
   as = "div",
 }: {
@@ -32,7 +32,7 @@ export function Reveal({
       initial={reduce ? { opacity: 0 } : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}
-      transition={{ duration: 0.8, ease: EASE, delay }}
+      transition={{ duration: 0.45, ease: EASE, delay }}
     >
       {children}
     </MotionTag>

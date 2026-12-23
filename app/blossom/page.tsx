@@ -42,7 +42,7 @@ export default function Blossom() {
     <>
       <MenuBar />
       <CaseNav items={sections} />
-      <main className={caseStyles.page}>
+      <main id="main" tabIndex={-1} className={caseStyles.page}>
         <CaseHeader
           category="Interaction Design · Well-being · CSCW 2022"
           title="Blossom"

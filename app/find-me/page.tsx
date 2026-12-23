@@ -111,7 +111,7 @@ export default function FindMe() {
     <>
       <MenuBar />
       <CaseNav items={sections} />
-      <main className={caseStyles.page}>
+      <main id="main" tabIndex={-1} className={caseStyles.page}>
         <CaseHeader
           category="Product Design · Self-initiated"
           title="FindMe"

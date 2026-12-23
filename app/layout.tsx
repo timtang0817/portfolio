@@ -59,6 +59,9 @@ export default function RootLayout({
         </noscript>
       </head>
       <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
         {children}
         <SiteAnalytics />
       </body>

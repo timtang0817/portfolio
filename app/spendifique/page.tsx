@@ -40,7 +40,7 @@ export default function Spendifique() {
     <>
       <MenuBar />
       <CaseNav items={sections} />
-      <main className={caseStyles.page}>
+      <main id="main" tabIndex={-1} className={caseStyles.page}>
         <CaseHeader
           category="Fintech · Product Design · Shipped"
           title="Spendifique"
