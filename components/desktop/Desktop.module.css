@@ -518,7 +518,7 @@
   display: block;
 }
 .aboutText { display: flex; flex-direction: column; gap: 0.6em; font-size: 1.15cqw; line-height: 1.5; color: #3a3a3c; }
-.aboutRole { margin: 0; font-size: 0.85em; font-weight: 600; color: #8a857d; }
+.aboutRole { margin: 0; font-size: 0.85em; font-weight: 600; color: #6b665e; }
 .aboutName { margin: 0 0 0.2em; font-size: 2em; line-height: 1.1; letter-spacing: -0.02em; color: #1d1d1f; }
 .aboutIntro { margin: 0; }
 .aboutFacts {
@@ -531,7 +531,7 @@
   border-top: 1px solid rgba(0, 0, 0, 0.08);
   font-size: 1cqw;
 }
-.aboutFacts dt { color: #8a857d; font-size: 0.85em; margin-bottom: 2px; }
+.aboutFacts dt { color: #6b665e; font-size: 0.85em; margin-bottom: 2px; }
 .aboutFacts dd { margin: 0; color: #1d1d1f; font-weight: 550; }
 
 .polaroid {
@@ -562,7 +562,7 @@
 }
 .snap { position: relative; aspect-ratio: 1 / 1; overflow: hidden; display: grid; place-items: center; }
 .polaroidEmpty .snap { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06); }
-.snapHint { font-size: clamp(11px, 1.1cqw, 13px); color: rgba(0, 0, 0, 0.3); }
+.snapHint { font-size: clamp(11px, 1.1cqw, 13px); color: rgba(0, 0, 0, 0.6); }
 .snapCaption {
   padding: 0.6em 0 0.9em;
   text-align: center;
@@ -673,6 +673,7 @@
 }
 .stickyHello { margin: 0 0 6px; font-size: 15px; font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; }
 .stickyLine { margin: 0; font-size: 13.5px; line-height: 1.45; }
+.stickySub { margin: 6px 0 0; font-size: 12.5px; line-height: 1.4; font-weight: 600; }
 
 /* Stacked layout (tablet / phone): sit above the windows instead. */
 @media (max-width: 1023px) {

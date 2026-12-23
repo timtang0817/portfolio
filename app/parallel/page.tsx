@@ -42,7 +42,7 @@ export default function Parallel() {
     <>
       <MenuBar />
       <CaseNav items={sections} />
-      <main className={caseStyles.page}>
+      <main id="main" tabIndex={-1} className={caseStyles.page}>
         <CaseHeader
           category="Accessibility · Mobile Product Design"
           title="Parallel"

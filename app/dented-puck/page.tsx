@@ -44,7 +44,7 @@ export default function DentedPuck() {
     <>
       <MenuBar />
       <CaseNav items={sections} />
-      <main className={caseStyles.page}>
+      <main id="main" tabIndex={-1} className={caseStyles.page}>
         <CaseHeader
           category="Dented Puck · Mobile app · Accessibility · 0 to 1"
           longTitle

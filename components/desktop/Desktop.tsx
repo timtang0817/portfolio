@@ -634,6 +634,7 @@ export function Desktop() {
       />
 
       <main className={styles.desktop} ref={bounds} id="work">
+        <span id="main" tabIndex={-1} style={{ position: "absolute", width: 1, height: 1, overflow: "hidden" }} />
         <h1 className={styles.srOnly}>Tim Tang, product designer: selected case studies, playground and about</h1>
         <nav className={styles.folders} aria-label="Desktop folders">
           <Folder
@@ -673,6 +674,7 @@ export function Desktop() {
         <aside className={styles.sticky} aria-label="About Tim">
           <p className={styles.stickyHello}>{sticky.hello}</p>
           <p className={styles.stickyLine}>{sticky.line}</p>
+          <p className={styles.stickySub}>{sticky.sub}</p>
         </aside>
         <div className={styles.stageWrap} data-view={view}>
           <div className={styles.stage} inert={view !== "cases"} aria-hidden={view !== "cases"}>

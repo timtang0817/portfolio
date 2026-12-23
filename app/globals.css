@@ -11,7 +11,7 @@
   /* Ink ramp — near-black ink on paper */
   --ink:       oklch(0.245 0.006 60);   /* #1D1B18 primary text */
   --ink-2:     oklch(0.42 0.008 60);    /* secondary text (>=4.5:1) */
-  --muted:     oklch(0.52 0.007 60);    /* meta / labels (>=4.5:1 on bg) */
+  --muted:     oklch(0.48 0.007 60);    /* meta / labels (>=4.5:1 on bg) */
 
   /* Accent — tangerine. -ink is the darker, text-safe orange */
   --accent:    oklch(0.705 0.185 45);   /* #FF7A2F for fills / borders */
@@ -153,3 +153,21 @@ p { text-wrap: pretty; }
   white-space: nowrap;
   border: 0;
 }
+
+/* Skip link: hidden until focused with the keyboard */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #1d1d1f;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible { transform: none; outline: 2px solid #2F7CF6; outline-offset: 2px; }
+#main:focus { outline: none; }

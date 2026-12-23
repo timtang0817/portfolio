@@ -53,7 +53,7 @@ export default function Treasora() {
     <>
       <MenuBar />
       <CaseNav items={sections} />
-      <main className={caseStyles.page}>
+      <main id="main" tabIndex={-1} className={caseStyles.page}>
         <CaseHeader
           category="PFF · Treasora · B2G SaaS · Research to IA"
           longTitle

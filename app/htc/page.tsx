@@ -38,7 +38,7 @@ export default function HTC() {
     <>
       <MenuBar />
       <CaseNav items={sections} />
-      <main className={caseStyles.page}>
+      <main id="main" tabIndex={-1} className={caseStyles.page}>
         <CaseHeader
           category="XR · User Research · Work"
           title="HTC Creative Labs"
